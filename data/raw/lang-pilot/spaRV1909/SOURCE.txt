@@ -1,0 +1,6 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+spaRV1909_usfm.zip
+  from https://ebible.org/Scriptures/spaRV1909_usfm.zip
+  sha256 25da82e20aafba5a1c4e7bc3ab4805e098a72fcbe2ded4c05dc17539c9e7dfc1
+  bytes 2384894
+LICENCE-copr.htm: copr.htm copied out of spaRV1909_usfm.zip

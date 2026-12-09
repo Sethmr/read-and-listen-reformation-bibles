@@ -1,0 +1,32 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	149	9	g	text	Hereby God bindeth the hands and mindes of all his to enterprise no farther then he appointeth.	claude-p1	438
+PSA	150	1	a	add	That is, in the heauen.	claude-p1 add	438
+PSA	150	1	b	add	For his wonderfull power appeareth in the firmament, which in Hebrew is called a stretching out, or speading abroad, wherein the mightie worke of God shineth.	claude-p1 add (margin letter prints like q; text has b at firmament) unsure: speading	438
+PSA	150	3	c	text	Exhorting the people onely to reioyce in praysing God, he maketh mention of those instruments which by Gods commandement were appointed in the old Law, but vnder Christ the vse thereof is abolished in the Church.	claude-p1	438
+PSA	150	6	d	text	He sheweth that all the order of nature is bound to this duetie, and much more Gods children, who ought neuer to cease to prayse him, till they be gathered into that kingdome, which he hath prepared for his, where they shall sing euerlasting prayse.	claude-p1	438
+PRO				argument	The wonderfull loue of God toward his Church is declared in this booke: forasmuch as the summe and effect of the whole Scriptures is here set forth in these briefe sentences, which partly containe doctrine, and partly manners, and also exhortations to both: whereof the nine first Chapters are as a preface full of graue sentences and deepe mysteries, to allure the hearts of men to the diligent reading of the parables that follow: which are left as a most precious iewell to the Church, of those three thousand parables mentioned 1. King. 4. 32. and were gathered and committed to writing by Salomons seruants, and indited by him.	claude-p1	438
+PRO	1	2	a	add	That is, what we ought to know and follow, and what we ought to refuse.	claude-p1 add	438
+PRO	1	2	b	add	Meaning, the worde of God wherein is the onely true knowledge.	claude-p1 add	438
+PRO	1	3	c	add	To learne to submit our selues to the correction of those that are wise.	claude-p1 add	438
+PRO	1	3	d	add	By liuing iustly and rendring to euery man that which appertaineth vnto him.	claude-p1 add	438
+PRO	1	4	e	add	To such as haue no discretion to rule themselues.	claude-p1 add	438
+PRO	1	5	f	add	As he sheweth that these parables containing the effect of religion as touching maners and doctrine, doe appertaine to the simple people: so doeth he declare that the same is also necessarie for them that are wise and learned.	claude-p1 add	438
+PRO	1	8	g	add	He speaketh this in the Name of God, which is the vniuersal Father of all creatures, or in the name of the pastour of the Church, who is as a father.	claude-p1 add	438
+PRO	1	8	h	text	That is, of the Church, wherein the faithfull are begotten by the incorruptible seede of Gods worde.	claude-p1	438
+PRO	1	10	i	text	To wit, the wicked which haue not the feare of God.	claude-p1	438
+PRO	1	11	k	text	He speaketh not onely of the shedding of blood with hand, but of all craftie practises which tend to the detriment of our neighbour.	claude-p1	438
+PRO	1	12	l	text	As the graue is neuer satiate, so the auarice of the wicked and their crueltie hath none end.	claude-p1	438
+PRO	1	14	m	text	He sheweth whereby the wicked are allured to ioyne together, because they haue euery one part of the spoyle of the innocent.	claude-p1	438
+PRO	1	15	n	text	That is, haue nothing at all to doe with them.	claude-p1	438
+PRO	1	18	o	text	He sheweth that there is no cause to mooue these wicked to spoile the innocent, but their auarice and cruelty.	claude-p1	438
+PRO	1	19	p	text	Whereby he concludeth, that the couetous man is a murtherer.	claude-p1	438
+PRO	1	20	q	text	This wisedome is the eternall word of God.	claude-p1	438
+PRO	1	20	r	text	So that none can pretend ignorance.	claude-p1	438
+PRO	1	22	s	text	Wisedome reprooueth three kindes of men: the foolish or simple which erre of ignorance, and the mockers that cannot suffer to be taught, and the fooles which are drowned in worldly lusts, and hate the knowledge of godlinesse.	claude-p1	438
+PRO	1	26	t	text	This is spoken according to our capacitie, signifying that the wicked, which mocke and iest at Gods word, shall haue the iust reward of their mocking.	claude-p1	438
+PRO	1	27	u	text	That is, your destruction, which thing you feared.	claude-p1	438
+PRO	1	28	x	text	Because they sought not with an affection to God, but for ease of their owne griefe.	claude-p1	438
+PRO	1	30	y	text	Shewing that without faith and obedience, we can not call vpon God aright.	claude-p1	438
+PRO	1	31	z	text	They shall feele what commoditie their wicked life shall giue them.	claude-p1	438
+PRO	1	32	a	text	That is, the prosperity and sensualitie wherein they delight.	claude-p1	438
+# not on page: PSA 149 8 f, PRO 2 1 a, PRO 2 2 b, PRO 2 3 c, PRO 2 4 d, PRO 2 5 e

@@ -1,0 +1,2104 @@
+{
+  "id": "martin",
+  "language": "fr",
+  "edition": "Bible Martin 1744",
+  "notChecked": "Every French word in this file (book names, long names, abbreviations, aliases, spoken forms, headings, ordinals, pronunciations under spoken, attribution, store title) was written by Opus (Claude Opus 5.5) on 2026-12-08 and has NOT been checked by a native speaker. The doubts are listed under \"doubts\".",
+  "source": {
+    "module": "FreBDM1744",
+    "sha256": "96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628",
+    "line": "CrossWire SWORD module FreBDM1744, version 2.0 (public domain)",
+    "knownProblems": [
+      "walk out of step: slot for HAG 1 holds chapter Hag.2"
+    ]
+  },
+  "expect": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31166
+  },
+  "clean": {
+    "strip": [
+      "[",
+      "]",
+      "µ"
+    ],
+    "replace": [
+      [
+        "\\s*={3,}.*$",
+        ""
+      ],
+      [
+        "\\s*Retournez au [Dd]ébut.*$",
+        ""
+      ],
+      [
+        "\\s*This Website is Hosted by.*$",
+        ""
+      ],
+      [
+        "\\s*La seconde Epître à Timothée qui a été établi le premier Evêque.*$",
+        ""
+      ],
+      [
+        "\\s*Ecrite de Nicopolis en Macédoine à Tite.*$",
+        ""
+      ],
+      [
+        "",
+        "-"
+      ],
+      [
+        "'",
+        "’"
+      ],
+      [
+        "(?<=\\w)- (?=\\w)",
+        "-"
+      ],
+      [
+        "(?<=\\w) -(?=\\w)",
+        "-"
+      ],
+      [
+        "(?<=[^\\s])([;:!?])",
+        " \\1"
+      ],
+      [
+        "(?:(?<=^)|(?<=\\s))\\\"(?=\\S)",
+        "« "
+      ],
+      [
+        "(?<=\\S) ?\\\"(?=\\s|$)",
+        " »"
+      ],
+      [
+        "(?<![\\w’-])(qu|jusqu|lorsqu|puisqu|quoiqu|presqu|d|l|s|n|j|m|t|c) (?=[aeiouyhéèêëâàîïôûœAEIOUYHÉÈÊÂÎÔÛ])",
+        "\\1’"
+      ],
+      [
+        "\\(\\s+",
+        "("
+      ],
+      [
+        "\\s+\\)",
+        ")"
+      ]
+    ],
+    "rules": [
+      "french-spacing"
+    ]
+  },
+  "psalmTitles": "chapter",
+  "fixes": [
+    {
+      "ref": "EXO 35:21",
+      "find": "1’offrande",
+      "replace": "l’offrande",
+      "note": "digit 1 for the letter l; Ostervald: l'offrande"
+    },
+    {
+      "ref": "1SA 9:9",
+      "find": "0r c’était",
+      "replace": "Or c’était",
+      "note": "digit 0 for the letter O"
+    },
+    {
+      "ref": "1SA 11:13",
+      "find": "0n ne fera",
+      "replace": "On ne fera",
+      "note": "digit 0 for the letter O"
+    },
+    {
+      "ref": "PSA 136:17",
+      "find": "I1 a frappé",
+      "replace": "Il a frappé",
+      "note": "digit 1 for the letter l"
+    },
+    {
+      "ref": "JER 39:18",
+      "find": "dit 1’Eternel",
+      "replace": "dit l’Eternel",
+      "note": "digit 1 for the letter l"
+    },
+    {
+      "ref": "MRK 1:15",
+      "find": "1’Evangile",
+      "replace": "l’Evangile",
+      "note": "digit 1 for the letter l"
+    },
+    {
+      "ref": "ACT 8:9",
+      "find": "peup1e",
+      "replace": "peuple",
+      "note": "digit 1 for the letter l"
+    },
+    {
+      "ref": "1CO 3:15",
+      "find": "1’oeuvre",
+      "replace": "l’oeuvre",
+      "note": "digit 1 for the letter l"
+    },
+    {
+      "ref": "HEB 10:7",
+      "find": "voic1",
+      "replace": "voici",
+      "note": "digit 1 for the letter i"
+    },
+    {
+      "ref": "HEB 13:8",
+      "find": "aujourd’hu1",
+      "replace": "aujourd’hui",
+      "note": "digit 1 for the letter i"
+    },
+    {
+      "ref": "PSA 102:1",
+      "find": "l’Eternel. 2.Eternel",
+      "replace": "l’Eternel. Eternel",
+      "note": "the verse number \"2.\" left inside the text where the website ran the title and the first verse together; numbering left as the source has it"
+    },
+    {
+      "ref": "MAT 23:34",
+      "find": "et +vous",
+      "replace": "et vous",
+      "note": "stray plus sign"
+    },
+    {
+      "ref": "REV 3:15",
+      "find": "¨ô si",
+      "replace": " ô si",
+      "note": "stray diaeresis in place of the space before ô"
+    },
+    {
+      "ref": "DEU 24:8",
+      "find": "commandé..",
+      "replace": "commandé.",
+      "note": "doubled full stop"
+    },
+    {
+      "ref": "1CH 5:8",
+      "find": "Necò",
+      "replace": "Nébo",
+      "note": "\"Necò\" occurs nowhere else; Martin spells the town Nébo 11 times elsewhere; Ostervald: Nébo; KJV: Nebo"
+    },
+    {
+      "ref": "1CH 8:12",
+      "find": "Onò",
+      "replace": "Ono",
+      "note": "\"Onò\" occurs nowhere else; Martin has Ono 4 times; Ostervald: Ono"
+    },
+    {
+      "ref": "HAG 1:2",
+      "find": "l’Erternel",
+      "replace": "l’Eternel",
+      "note": "letter r doubled into the word; \"Eternel\" 6,438 times elsewhere"
+    },
+    {
+      "ref": "HAG 1:2",
+      "find": "ecore",
+      "replace": "encore",
+      "note": "missing n"
+    },
+    {
+      "ref": "HAG 1:5",
+      "find": "Maintenat",
+      "replace": "Maintenant",
+      "note": "missing n"
+    },
+    {
+      "ref": "HAG 1:9",
+      "find": "desssus",
+      "replace": "dessus",
+      "note": "tripled s"
+    },
+    {
+      "ref": "NUM 30:16",
+      "find": "après gu’il",
+      "replace": "après qu’il",
+      "note": "g for q"
+    },
+    {
+      "ref": "ACT 10:34",
+      "find": "que DIeu",
+      "replace": "que Dieu",
+      "note": "capital I for i"
+    },
+    {
+      "ref": "2CO 4:2",
+      "find": "de Dieul",
+      "replace": "de Dieu",
+      "note": "stray l after the word"
+    },
+    {
+      "ref": "LUK 23:3",
+      "find": "ss-tu",
+      "replace": "Es-tu",
+      "note": "\"ss\" for \"Es\"; Ostervald: Es-tu"
+    },
+    {
+      "ref": "ACT 16:28",
+      "find": "Mals Paul",
+      "replace": "Mais Paul",
+      "note": "l for i"
+    },
+    {
+      "ref": "NUM 4:37",
+      "find": "semon le commandement",
+      "replace": "selon le commandement",
+      "note": "m for l; Ostervald has \"suivant\" in another wording, Martin uses \"selon le commandement\" throughout"
+    },
+    {
+      "ref": "REV 3:9",
+      "find": "ceux dela Synagogue",
+      "replace": "ceux de la Synagogue",
+      "note": "missing space"
+    },
+    {
+      "ref": "GEN 29:12",
+      "find": "frére",
+      "replace": "frère",
+      "note": "wrong accent"
+    },
+    {
+      "ref": "3JN 1:1",
+      "find": "leque j’aime",
+      "replace": "lequel j’aime",
+      "note": "missing l"
+    },
+    {
+      "ref": "ACT 16:14",
+      "find": "nous ouit",
+      "replace": "nous ouït",
+      "note": "missing diaeresis; \"ouït\" 14 times elsewhere"
+    },
+    {
+      "ref": "ACT 4:20",
+      "find": "vues et ouies",
+      "replace": "vues et ouïes",
+      "note": "missing diaeresis; \"ouïes\" 12 times elsewhere"
+    },
+    {
+      "ref": "DEU 3:29",
+      "find": "vis à viss",
+      "replace": "vis à vis",
+      "note": "doubled s"
+    },
+    {
+      "ref": "ACT 28:6",
+      "find": "aucn mal",
+      "replace": "aucun mal",
+      "note": "missing u"
+    },
+    {
+      "ref": "ISA 48:20",
+      "find": "Bapylone",
+      "replace": "Babylone",
+      "note": "p for b"
+    },
+    {
+      "ref": "EZK 48:18",
+      "find": "du côlé",
+      "replace": "du côté",
+      "note": "l for t"
+    },
+    {
+      "ref": "EZK 48:18",
+      "find": "sanctitiée",
+      "replace": "sanctifiée",
+      "note": "t for f"
+    },
+    {
+      "ref": "ACT 12:20",
+      "find": "Chambel-lan",
+      "replace": "Chambellan",
+      "note": "line-break hyphen left inside the word"
+    },
+    {
+      "ref": "ACT 17:31",
+      "find": "cer-taine",
+      "replace": "certaine",
+      "note": "line-break hyphen left inside the word"
+    },
+    {
+      "ref": "ACT 13:41",
+      "find": "quel-qu’un",
+      "replace": "quelqu’un",
+      "note": "line-break hyphen left inside the word"
+    },
+    {
+      "ref": "1SA 11:4",
+      "find": "Guib-ha",
+      "replace": "Guibha",
+      "note": "line-break hyphen left inside the name; \"Guibha\" 37 times elsewhere"
+    },
+    {
+      "ref": "PSA 137:4",
+      "find": "d’étrangèrs",
+      "replace": "d’étrangers",
+      "note": "stray accent"
+    },
+    {
+      "ref": "ISA 7:13",
+      "find": "ecoutez maintenant",
+      "replace": "Ecoutez maintenant",
+      "note": "lower-case e without its accent at the head of the speech; Martin prints a capital E without accent (Ecoutez) elsewhere"
+    },
+    {
+      "ref": "LAM 3:61",
+      "find": "leur opprobe",
+      "replace": "leur opprobre",
+      "note": "missing r"
+    },
+    {
+      "ref": "JER 49:28",
+      "find": "Nébucanetsar",
+      "replace": "Nébucadnetsar",
+      "note": "missing d; \"Nébucadnetsar\" 86 times elsewhere"
+    },
+    {
+      "ref": "NUM 31:6",
+      "find": "d’Eiéazar",
+      "replace": "d’Eléazar",
+      "note": "i for l; \"Eléazar\" 71 times elsewhere"
+    },
+    {
+      "ref": "1SA 18:12",
+      "find": "rétiré",
+      "replace": "retiré",
+      "note": "stray accent"
+    },
+    {
+      "ref": "JER 52:16",
+      "find": "l’hôlel",
+      "replace": "l’hôtel",
+      "note": "l for t; Martin's title is \"prévôt de l’hôtel\" elsewhere in this chapter"
+    },
+    {
+      "ref": "NEH 12:36",
+      "find": "Esdras le cribe",
+      "replace": "Esdras le scribe",
+      "note": "missing s"
+    },
+    {
+      "ref": "ACT 17:26",
+      "find": "halbiter",
+      "replace": "habiter",
+      "note": "stray l"
+    },
+    {
+      "ref": "NAM 1:9",
+      "find": "retounera",
+      "replace": "retournera",
+      "note": "missing r"
+    },
+    {
+      "ref": "EXO 1:4",
+      "find": "Nephtali",
+      "replace": "Nephthali",
+      "note": "missing h; \"Nephthali\" 51 times elsewhere, this spelling nowhere else"
+    },
+    {
+      "ref": "1SA 25:29",
+      "find": "faisseau",
+      "replace": "faisceau",
+      "note": "s for c; Ostervald: faisceau"
+    },
+    {
+      "ref": "JAS 1:20",
+      "find": "n’acccomplit",
+      "replace": "n’accomplit",
+      "note": "tripled c"
+    },
+    {
+      "ref": "NAM 2:4",
+      "find": "couront",
+      "replace": "courront",
+      "note": "missing r"
+    },
+    {
+      "ref": "ACT 27:1",
+      "find": "Légionappelée",
+      "replace": "Légion appelée",
+      "note": "missing space"
+    },
+    {
+      "ref": "ACT 28:7",
+      "find": "possesions",
+      "replace": "possessions",
+      "note": "missing s"
+    },
+    {
+      "ref": "ISA 42:1",
+      "find": "manifestra",
+      "replace": "manifestera",
+      "note": "missing e"
+    },
+    {
+      "ref": "2KI 15:29",
+      "find": "Roi des. Assyriens",
+      "replace": "Roi des Assyriens",
+      "note": "stray full stop"
+    },
+    {
+      "ref": "NUM 26:16",
+      "find": "deHéri",
+      "replace": "de Héri",
+      "note": "missing space"
+    },
+    {
+      "ref": "NEH 7:45",
+      "find": "enfantsde",
+      "replace": "enfants de",
+      "note": "missing space"
+    },
+    {
+      "ref": "ZEC 14:5",
+      "find": "vous vous enfuites",
+      "replace": "vous vous enfuîtes",
+      "note": "missing circumflex (passé simple)"
+    },
+    {
+      "ref": "ISA 32:14",
+      "find": "inacceccibles",
+      "replace": "inaccessibles",
+      "note": "c for s twice"
+    },
+    {
+      "ref": "ISA 49:7",
+      "find": "dit lesernel",
+      "replace": "dit l’Eternel",
+      "note": "\"lesernel\" for \"l’Eternel\"; Ostervald: l'Éternel"
+    },
+    {
+      "ref": "1CH 4:28",
+      "find": "Hatsar-stuhal",
+      "replace": "Hatsar-suhal",
+      "note": "stray t; Martin spells the town Hatsar-suhal in Jos 15:28 and 19:3"
+    },
+    {
+      "ref": "MRK 14:65",
+      "find": "souffets",
+      "replace": "soufflets",
+      "note": "missing l"
+    },
+    {
+      "ref": "MIC 7:11",
+      "find": "tempslà",
+      "replace": "temps-là",
+      "note": "missing hyphen"
+    },
+    {
+      "ref": "EZR 2:58",
+      "find": "vingtdouze",
+      "replace": "vingt-douze",
+      "note": "missing hyphen"
+    },
+    {
+      "ref": "ISA 46:8",
+      "find": "voustransgresseurs",
+      "replace": "vous transgresseurs",
+      "note": "missing space"
+    },
+    {
+      "ref": "PSA 119:17",
+      "find": "que.je vive",
+      "replace": "que je vive",
+      "note": "stray full stop"
+    },
+    {
+      "ref": "1KI 22:22",
+      "find": "l’Eterneldit",
+      "replace": "l’Eternel dit",
+      "note": "missing space"
+    },
+    {
+      "ref": "2KI 2:24",
+      "find": "Eliséeregarda",
+      "replace": "Elisée regarda",
+      "note": "missing space"
+    },
+    {
+      "ref": "2KI 25:23",
+      "find": "savoirIsmaël",
+      "replace": "savoir Ismaël",
+      "note": "missing space"
+    },
+    {
+      "ref": "COL 4:7",
+      "find": "notreSeigneur",
+      "replace": "notre Seigneur",
+      "note": "missing space"
+    },
+    {
+      "ref": "EZK 48:11",
+      "find": "autresLévites",
+      "replace": "autres Lévites",
+      "note": "missing space"
+    },
+    {
+      "ref": "NAM 1:2",
+      "find": "LeDieu",
+      "replace": "Le Dieu",
+      "note": "missing space"
+    },
+    {
+      "ref": "PSA 95:3",
+      "find": "Dieu Fortet grand",
+      "replace": "Dieu Fort et grand",
+      "note": "missing space"
+    },
+    {
+      "ref": "EXO 14:15",
+      "find": "mArchent",
+      "replace": "marchent",
+      "note": "stray capital A (as if \"arche\" had been capitalised by a search-and-replace)"
+    },
+    {
+      "ref": "EXO 18:20",
+      "find": "mArcher",
+      "replace": "marcher",
+      "note": "stray capital A (same)"
+    },
+    {
+      "ref": "EXO 21:19",
+      "find": "mArche",
+      "replace": "marche",
+      "note": "stray capital A (same)"
+    },
+    {
+      "ref": "EXO 23:23",
+      "find": "mArchera",
+      "replace": "marchera",
+      "note": "stray capital A (same)"
+    },
+    {
+      "ref": "HEB 9:5",
+      "find": "gLoire",
+      "replace": "gloire",
+      "note": "stray capital L"
+    },
+    {
+      "ref": "JER 22:11",
+      "find": "iI n’y",
+      "replace": "il n’y",
+      "note": "capital I for l"
+    },
+    {
+      "ref": "EZK 7:20",
+      "find": "II avait",
+      "replace": "Il avait",
+      "note": "capital I for l"
+    },
+    {
+      "ref": "LEV 19:6",
+      "find": "II se mangera",
+      "replace": "Il se mangera",
+      "note": "capital I for l"
+    },
+    {
+      "ref": "NUM 9:14",
+      "find": "II y aura",
+      "replace": "Il y aura",
+      "note": "capital I for l"
+    },
+    {
+      "ref": "PRO 16:25",
+      "find": "II y a",
+      "replace": "Il y a",
+      "note": "capital I for l"
+    },
+    {
+      "ref": "GEN 29:8",
+      "find": "ait oté",
+      "replace": "ait ôté",
+      "note": "missing circumflex; \"ôté\" 47 times elsewhere"
+    },
+    {
+      "ref": "GEN 30:15",
+      "find": "m’avoir oté",
+      "replace": "m’avoir ôté",
+      "note": "missing circumflex"
+    },
+    {
+      "ref": "GEN 30:15",
+      "find": "m’otes",
+      "replace": "m’ôtes",
+      "note": "missing circumflex"
+    },
+    {
+      "ref": "GEN 37:21",
+      "find": "otons",
+      "replace": "ôtons",
+      "note": "missing circumflex"
+    },
+    {
+      "ref": "GEN 31:16",
+      "find": "otées",
+      "replace": "ôtées",
+      "note": "missing circumflex"
+    },
+    {
+      "ref": "PSA 133:1",
+      "find": "Voici, oh",
+      "replace": "Cantique de Mahaloth, de David. Voici, oh",
+      "note": "the psalm's title was lost from verse 1: the source holds it only, scrambled (\"Cantique de serviteur, rends-moi Mahaloth, de David.\"), in the chapter-heading slot the reader drops; restored in the form Martin gives the other Mahaloth psalms of David (122:1, 124:1, 131:1)"
+    },
+    {
+      "ref": "GEN 30:23",
+      "find": "a oté mon",
+      "replace": "a ôté mon",
+      "note": "missing circumflex"
+    }
+  ],
+  "index": {
+    "searchFold": "accents",
+    "modernLetters": false,
+    "ordinals": {
+      "1": "1",
+      "i": "1",
+      "premier": "1",
+      "premiere": "1",
+      "1er": "1",
+      "1re": "1",
+      "1ere": "1",
+      "2": "2",
+      "ii": "2",
+      "second": "2",
+      "seconde": "2",
+      "deuxieme": "2",
+      "2e": "2",
+      "2eme": "2",
+      "2nd": "2",
+      "2nde": "2",
+      "2d": "2",
+      "3": "3",
+      "iii": "3",
+      "troisieme": "3",
+      "3e": "3",
+      "3eme": "3"
+    }
+  },
+  "books": {
+    "GEN": {
+      "name": "Genèse",
+      "longName": "Le Premier Livre de Moïse, dit Genèse",
+      "abbrev": "Gn",
+      "aliases": [
+        "gn",
+        "gen",
+        "ge"
+      ]
+    },
+    "EXO": {
+      "name": "Exode",
+      "longName": "Le Second Livre de Moïse, dit l’Exode",
+      "abbrev": "Ex",
+      "aliases": [
+        "ex",
+        "exo",
+        "exod"
+      ]
+    },
+    "LEV": {
+      "name": "Lévitique",
+      "longName": "Le Troisième Livre de Moïse, dit Lévitique",
+      "abbrev": "Lv",
+      "aliases": [
+        "lv",
+        "lev",
+        "le"
+      ]
+    },
+    "NUM": {
+      "name": "Nombres",
+      "longName": "Le Quatrième Livre de Moïse, dit Nombres",
+      "abbrev": "Nb",
+      "aliases": [
+        "nb",
+        "nomb",
+        "no",
+        "nbr"
+      ]
+    },
+    "DEU": {
+      "name": "Deutéronome",
+      "longName": "Le Cinquième Livre de Moïse, dit Deutéronome",
+      "abbrev": "Dt",
+      "aliases": [
+        "dt",
+        "deut",
+        "de"
+      ]
+    },
+    "JOS": {
+      "name": "Josué",
+      "longName": "Le Livre de Josué",
+      "abbrev": "Jos",
+      "aliases": [
+        "jos",
+        "js"
+      ]
+    },
+    "JDG": {
+      "name": "Juges",
+      "longName": "Le Livre des Juges",
+      "abbrev": "Jg",
+      "aliases": [
+        "jg",
+        "jug",
+        "juges"
+      ]
+    },
+    "RUT": {
+      "name": "Ruth",
+      "longName": "Le Livre de Ruth",
+      "abbrev": "Rt",
+      "aliases": [
+        "rt",
+        "ru",
+        "ruth"
+      ]
+    },
+    "1SA": {
+      "name": "1 Samuel",
+      "longName": "Le Premier Livre de Samuel",
+      "abbrev": "1 S",
+      "aliases": [
+        "1s",
+        "1sa",
+        "1sam",
+        "1sm"
+      ],
+      "spoken": "Premier livre de Samuel"
+    },
+    "2SA": {
+      "name": "2 Samuel",
+      "longName": "Le Second Livre de Samuel",
+      "abbrev": "2 S",
+      "aliases": [
+        "2s",
+        "2sa",
+        "2sam",
+        "2sm"
+      ],
+      "spoken": "Second livre de Samuel"
+    },
+    "1KI": {
+      "name": "1 Rois",
+      "longName": "Le Premier Livre des Rois",
+      "abbrev": "1 R",
+      "aliases": [
+        "1r",
+        "1ro",
+        "1rois"
+      ],
+      "spoken": "Premier livre des Rois"
+    },
+    "2KI": {
+      "name": "2 Rois",
+      "longName": "Le Second Livre des Rois",
+      "abbrev": "2 R",
+      "aliases": [
+        "2r",
+        "2ro",
+        "2rois"
+      ],
+      "spoken": "Second livre des Rois"
+    },
+    "1CH": {
+      "name": "1 Chroniques",
+      "longName": "Le Premier Livre des Chroniques",
+      "abbrev": "1 Ch",
+      "aliases": [
+        "1ch",
+        "1chr",
+        "1chron"
+      ],
+      "spoken": "Premier livre des Chroniques"
+    },
+    "2CH": {
+      "name": "2 Chroniques",
+      "longName": "Le Second Livre des Chroniques",
+      "abbrev": "2 Ch",
+      "aliases": [
+        "2ch",
+        "2chr",
+        "2chron"
+      ],
+      "spoken": "Second livre des Chroniques"
+    },
+    "EZR": {
+      "name": "Esdras",
+      "longName": "Le Livre d’Esdras",
+      "abbrev": "Esd",
+      "aliases": [
+        "esd",
+        "esdr"
+      ]
+    },
+    "NEH": {
+      "name": "Néhémie",
+      "longName": "Le Livre de Néhémie",
+      "abbrev": "Né",
+      "aliases": [
+        "ne",
+        "neh"
+      ]
+    },
+    "EST": {
+      "name": "Esther",
+      "longName": "Le Livre d’Esther",
+      "abbrev": "Est",
+      "aliases": [
+        "est",
+        "esth"
+      ]
+    },
+    "JOB": {
+      "name": "Job",
+      "longName": "Le Livre de Job",
+      "abbrev": "Jb",
+      "aliases": [
+        "jb",
+        "job"
+      ]
+    },
+    "PSA": {
+      "name": "Psaumes",
+      "longName": "Le Livre des Psaumes",
+      "abbrev": "Ps",
+      "aliases": [
+        "ps",
+        "psa",
+        "psaume",
+        "psm"
+      ],
+      "chapterName": "Psaume"
+    },
+    "PRO": {
+      "name": "Proverbes",
+      "longName": "Les Proverbes de Salomon",
+      "abbrev": "Pr",
+      "aliases": [
+        "pr",
+        "prov",
+        "prv"
+      ]
+    },
+    "ECC": {
+      "name": "Ecclésiaste",
+      "longName": "L’Ecclésiaste",
+      "abbrev": "Ec",
+      "aliases": [
+        "ec",
+        "eccl",
+        "ecc",
+        "qo"
+      ]
+    },
+    "SNG": {
+      "name": "Cantique des cantiques",
+      "longName": "Le Cantique des cantiques",
+      "abbrev": "Ct",
+      "aliases": [
+        "ct",
+        "cant",
+        "cantique",
+        "ca"
+      ]
+    },
+    "ISA": {
+      "name": "Esaïe",
+      "longName": "Le Livre d’Esaïe le Prophète",
+      "abbrev": "Es",
+      "aliases": [
+        "es",
+        "esa",
+        "isaie"
+      ]
+    },
+    "JER": {
+      "name": "Jérémie",
+      "longName": "Le Livre de Jérémie le Prophète",
+      "abbrev": "Jr",
+      "aliases": [
+        "jr",
+        "jer"
+      ]
+    },
+    "LAM": {
+      "name": "Lamentations",
+      "longName": "Les Lamentations de Jérémie",
+      "abbrev": "La",
+      "aliases": [
+        "la",
+        "lam",
+        "lm"
+      ]
+    },
+    "EZK": {
+      "name": "Ezéchiel",
+      "longName": "Le Livre d’Ezéchiel le Prophète",
+      "abbrev": "Ez",
+      "aliases": [
+        "ez",
+        "eze",
+        "ezec",
+        "ezech"
+      ]
+    },
+    "DAN": {
+      "name": "Daniel",
+      "longName": "Le Livre de Daniel le Prophète",
+      "abbrev": "Dn",
+      "aliases": [
+        "dn",
+        "dan",
+        "da"
+      ]
+    },
+    "HOS": {
+      "name": "Osée",
+      "longName": "Le Livre d’Osée le Prophète",
+      "abbrev": "Os",
+      "aliases": [
+        "os",
+        "osee"
+      ]
+    },
+    "JOL": {
+      "name": "Joël",
+      "longName": "Le Livre de Joël le Prophète",
+      "abbrev": "Jl",
+      "aliases": [
+        "jl",
+        "joe",
+        "joel"
+      ]
+    },
+    "AMO": {
+      "name": "Amos",
+      "longName": "Le Livre d’Amos le Prophète",
+      "abbrev": "Am",
+      "aliases": [
+        "am",
+        "amo"
+      ]
+    },
+    "OBA": {
+      "name": "Abdias",
+      "longName": "Le Livre d’Abdias le Prophète",
+      "abbrev": "Ab",
+      "aliases": [
+        "ab",
+        "abd"
+      ]
+    },
+    "JON": {
+      "name": "Jonas",
+      "longName": "Le Livre de Jonas le Prophète",
+      "abbrev": "Jon",
+      "aliases": [
+        "jon",
+        "jnas"
+      ]
+    },
+    "MIC": {
+      "name": "Michée",
+      "longName": "Le Livre de Michée le Prophète",
+      "abbrev": "Mi",
+      "aliases": [
+        "mi",
+        "mic",
+        "mich"
+      ]
+    },
+    "NAM": {
+      "name": "Nahum",
+      "longName": "Le Livre de Nahum le Prophète",
+      "abbrev": "Na",
+      "aliases": [
+        "na",
+        "nah"
+      ]
+    },
+    "HAB": {
+      "name": "Habacuc",
+      "longName": "Le Livre d’Habacuc le Prophète",
+      "abbrev": "Ha",
+      "aliases": [
+        "ha",
+        "hab"
+      ]
+    },
+    "ZEP": {
+      "name": "Sophonie",
+      "longName": "Le Livre de Sophonie le Prophète",
+      "abbrev": "So",
+      "aliases": [
+        "so",
+        "soph"
+      ]
+    },
+    "HAG": {
+      "name": "Aggée",
+      "longName": "Le Livre d’Aggée le Prophète",
+      "abbrev": "Ag",
+      "aliases": [
+        "ag",
+        "agg"
+      ]
+    },
+    "ZEC": {
+      "name": "Zacharie",
+      "longName": "Le Livre de Zacharie le Prophète",
+      "abbrev": "Za",
+      "aliases": [
+        "za",
+        "zac",
+        "zach"
+      ]
+    },
+    "MAL": {
+      "name": "Malachie",
+      "longName": "Le Livre de Malachie le Prophète",
+      "abbrev": "Ml",
+      "aliases": [
+        "ml",
+        "mal"
+      ]
+    },
+    "MAT": {
+      "name": "Matthieu",
+      "longName": "Le Saint Evangile de notre Seigneur Jésus-Christ selon saint Matthieu",
+      "abbrev": "Mt",
+      "aliases": [
+        "mt",
+        "mat",
+        "matt"
+      ]
+    },
+    "MRK": {
+      "name": "Marc",
+      "longName": "Le Saint Evangile de notre Seigneur Jésus-Christ selon saint Marc",
+      "abbrev": "Mc",
+      "aliases": [
+        "mc",
+        "mr",
+        "marc"
+      ]
+    },
+    "LUK": {
+      "name": "Luc",
+      "longName": "Le Saint Evangile de notre Seigneur Jésus-Christ selon saint Luc",
+      "abbrev": "Lc",
+      "aliases": [
+        "lc",
+        "lu",
+        "luc"
+      ]
+    },
+    "JHN": {
+      "name": "Jean",
+      "longName": "Le Saint Evangile de notre Seigneur Jésus-Christ selon saint Jean",
+      "abbrev": "Jn",
+      "aliases": [
+        "jn",
+        "jea"
+      ]
+    },
+    "ACT": {
+      "name": "Actes",
+      "longName": "Les Actes des saints Apôtres",
+      "abbrev": "Ac",
+      "aliases": [
+        "ac",
+        "act",
+        "actes"
+      ]
+    },
+    "ROM": {
+      "name": "Romains",
+      "longName": "Epître de saint Paul Apôtre aux Romains",
+      "abbrev": "Rm",
+      "aliases": [
+        "rm",
+        "ro",
+        "rom"
+      ]
+    },
+    "1CO": {
+      "name": "1 Corinthiens",
+      "longName": "Première Epître de saint Paul Apôtre aux Corinthiens",
+      "abbrev": "1 Co",
+      "aliases": [
+        "1co",
+        "1cor"
+      ],
+      "spoken": "Première épître aux Corinthiens"
+    },
+    "2CO": {
+      "name": "2 Corinthiens",
+      "longName": "Seconde Epître de saint Paul Apôtre aux Corinthiens",
+      "abbrev": "2 Co",
+      "aliases": [
+        "2co",
+        "2cor"
+      ],
+      "spoken": "Seconde épître aux Corinthiens"
+    },
+    "GAL": {
+      "name": "Galates",
+      "longName": "Epître de saint Paul Apôtre aux Galates",
+      "abbrev": "Ga",
+      "aliases": [
+        "ga",
+        "gal"
+      ]
+    },
+    "EPH": {
+      "name": "Ephésiens",
+      "longName": "Epître de saint Paul Apôtre aux Ephésiens",
+      "abbrev": "Ep",
+      "aliases": [
+        "ep",
+        "eph"
+      ]
+    },
+    "PHP": {
+      "name": "Philippiens",
+      "longName": "Epître de saint Paul Apôtre aux Philippiens",
+      "abbrev": "Ph",
+      "aliases": [
+        "ph",
+        "php",
+        "phil",
+        "phi"
+      ]
+    },
+    "COL": {
+      "name": "Colossiens",
+      "longName": "Epître de saint Paul Apôtre aux Colossiens",
+      "abbrev": "Col",
+      "aliases": [
+        "col"
+      ]
+    },
+    "1TH": {
+      "name": "1 Thessaloniciens",
+      "longName": "Première Epître de saint Paul Apôtre aux Thessaloniciens",
+      "abbrev": "1 Th",
+      "aliases": [
+        "1th",
+        "1thes",
+        "1thess"
+      ],
+      "spoken": "Première épître aux Thessaloniciens"
+    },
+    "2TH": {
+      "name": "2 Thessaloniciens",
+      "longName": "Seconde Epître de saint Paul Apôtre aux Thessaloniciens",
+      "abbrev": "2 Th",
+      "aliases": [
+        "2th",
+        "2thes",
+        "2thess"
+      ],
+      "spoken": "Seconde épître aux Thessaloniciens"
+    },
+    "1TI": {
+      "name": "1 Timothée",
+      "longName": "Première Epître de saint Paul Apôtre à Timothée",
+      "abbrev": "1 Tm",
+      "aliases": [
+        "1tm",
+        "1ti",
+        "1tim"
+      ],
+      "spoken": "Première épître à Timothée"
+    },
+    "2TI": {
+      "name": "2 Timothée",
+      "longName": "Seconde Epître de saint Paul Apôtre à Timothée",
+      "abbrev": "2 Tm",
+      "aliases": [
+        "2tm",
+        "2ti",
+        "2tim"
+      ],
+      "spoken": "Seconde épître à Timothée"
+    },
+    "TIT": {
+      "name": "Tite",
+      "longName": "Epître de saint Paul Apôtre à Tite",
+      "abbrev": "Tt",
+      "aliases": [
+        "tt",
+        "tit"
+      ]
+    },
+    "PHM": {
+      "name": "Philémon",
+      "longName": "Epître de saint Paul Apôtre à Philémon",
+      "abbrev": "Phm",
+      "aliases": [
+        "phm",
+        "philem",
+        "phlm"
+      ]
+    },
+    "HEB": {
+      "name": "Hébreux",
+      "longName": "Epître de saint Paul Apôtre aux Hébreux",
+      "abbrev": "Hé",
+      "aliases": [
+        "he",
+        "heb",
+        "hebr"
+      ]
+    },
+    "JAS": {
+      "name": "Jacques",
+      "longName": "Epître catholique de saint Jacques Apôtre",
+      "abbrev": "Jc",
+      "aliases": [
+        "jc",
+        "jac",
+        "jq"
+      ]
+    },
+    "1PE": {
+      "name": "1 Pierre",
+      "longName": "Première Epître catholique de saint Pierre Apôtre",
+      "abbrev": "1 P",
+      "aliases": [
+        "1p",
+        "1pi",
+        "1pe",
+        "1pier"
+      ],
+      "spoken": "Première épître de Pierre"
+    },
+    "2PE": {
+      "name": "2 Pierre",
+      "longName": "Seconde Epître catholique de saint Pierre Apôtre",
+      "abbrev": "2 P",
+      "aliases": [
+        "2p",
+        "2pi",
+        "2pe",
+        "2pier"
+      ],
+      "spoken": "Seconde épître de Pierre"
+    },
+    "1JN": {
+      "name": "1 Jean",
+      "longName": "Première Epître catholique de saint Jean Apôtre",
+      "abbrev": "1 Jn",
+      "aliases": [
+        "1jn",
+        "1je"
+      ],
+      "spoken": "Première épître de Jean"
+    },
+    "2JN": {
+      "name": "2 Jean",
+      "longName": "Seconde Epître catholique de saint Jean Apôtre",
+      "abbrev": "2 Jn",
+      "aliases": [
+        "2jn",
+        "2je"
+      ],
+      "spoken": "Deuxième épître de Jean"
+    },
+    "3JN": {
+      "name": "3 Jean",
+      "longName": "Troisième Epître catholique de saint Jean Apôtre",
+      "abbrev": "3 Jn",
+      "aliases": [
+        "3jn",
+        "3je"
+      ],
+      "spoken": "Troisième épître de Jean"
+    },
+    "JUD": {
+      "name": "Jude",
+      "longName": "Epître catholique de saint Jude Apôtre",
+      "abbrev": "Jud",
+      "aliases": [
+        "jud",
+        "jude",
+        "jd"
+      ]
+    },
+    "REV": {
+      "name": "Apocalypse",
+      "longName": "Apocalypse ou Révélation de saint Jean le Théologien",
+      "abbrev": "Ap",
+      "aliases": [
+        "ap",
+        "apo",
+        "apoc",
+        "apc"
+      ]
+    }
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "ff_siwis",
+    "langCode": "f",
+    "sounds": "fr-fr",
+    "speed": 1.0
+  },
+  "spoken": {
+    "headings": {
+      "chapter": "{book}, chapitre {n}.",
+      "singleChapter": "{book}.",
+      "psalm": "Psaume {n}."
+    },
+    "respell": [],
+    "words": {
+      "abagtha": "abagta",
+      "abel-beth-mahaca": "abel-bette-mahaca",
+      "abel-bethmahaca": "abel-betmahaca",
+      "abiathar": "abiatar",
+      "absinthe": "absinte",
+      "achithophel": "achitophel",
+      "admatha": "admata",
+      "agathe": "agate",
+      "ahimoth": "ahimote",
+      "ahoah": "ahoa",
+      "al-tasheth": "al-tachette",
+      "allon-bacuth": "allon-bacute",
+      "altasheth": "altachette",
+      "améthyste": "amétiste",
+      "anaharath": "anaharate",
+      "aridatha": "aridata",
+      "arpad": "arpade",
+      "arubboth": "arubbote",
+      "asdoth": "asdote",
+      "asenath": "asenate",
+      "aspatha": "aspata",
+      "assieds-toi": "assié-toi",
+      "attirsatha": "attirsata",
+      "aznoth-tabor": "aznote-tabor",
+      "baalath": "baalate",
+      "bahal-bérith": "bahal-bérite",
+      "bahalath": "bahalate",
+      "bajith": "bajite",
+      "balath-béer": "balate-béère",
+      "bamoth": "bamote",
+      "bamoth-bahal": "bamote-bahal",
+      "barthélemy": "bartélémi",
+      "baruch": "barouk",
+      "basemath": "basemate",
+      "basmath": "basmate",
+      "bath": "bate",
+      "bath-sebah": "bate-seba",
+      "bathrabbim": "batrabbime",
+      "baths": "bates",
+      "bathsebah": "batseba",
+      "bathsuah": "batsua",
+      "batslith": "batslite",
+      "batsluth": "batslute",
+      "becorad": "bécorade",
+      "beer-sebah": "béer-séba",
+      "beer-sébah": "béer-séba",
+      "beeroth": "béérote",
+      "beersebah": "béerséba",
+      "beersébah": "béerséba",
+      "behestera": "béhestéra",
+      "ben-zoheth": "bène-zohette",
+      "benath": "benate",
+      "beth": "bette",
+      "beth-abel": "bette-abel",
+      "beth-aven": "bette-avène",
+      "beth-bahal-mehon": "bette-bahal-mehon",
+      "beth-bara": "bette-bara",
+      "beth-birei": "bette-birei",
+      "beth-dagon": "bette-dagon",
+      "beth-dahon": "bette-dahon",
+      "beth-gader": "bette-gadère",
+      "beth-gamul": "bette-gamul",
+      "beth-hanan": "bette-hanan",
+      "beth-hanath": "bette-hanate",
+      "beth-hanoth": "bette-hanote",
+      "beth-haraba": "bette-haraba",
+      "beth-haram": "bette-harame",
+      "beth-haran": "bette-haran",
+      "beth-hazmaveth": "bette-hazmavette",
+      "beth-hemek": "bette-émeque",
+      "beth-hogla": "bette-hogla",
+      "beth-horon": "bette-horon",
+      "beth-jesimoth": "bette-jesimote",
+      "beth-jésimoth": "bette-jésimote",
+      "beth-kérem": "bette-kérème",
+      "beth-lebaoth": "bette-lebaote",
+      "beth-lehem": "bette-lehème",
+      "beth-mahaca": "bette-mahaca",
+      "beth-marcaboth": "bette-marcabote",
+      "beth-méhon": "bette-méhon",
+      "beth-nimra": "bette-nimra",
+      "beth-nimrah": "bette-nimra",
+      "beth-oron": "bette-oron",
+      "beth-patsets": "bette-patsètse",
+      "beth-pelet": "bette-pelette",
+      "beth-péhor": "bette-péhor",
+      "beth-pélet": "bette-pélette",
+      "beth-rapha": "bette-rapha",
+      "beth-réhob": "bette-réhobe",
+      "beth-san": "bette-san",
+      "beth-semes": "bette-semèsse",
+      "beth-shémèsh": "bette-chémèch",
+      "beth-sittah": "bette-sitta",
+      "beth-séan": "bette-séan",
+      "beth-sémes": "bette-sémèsse",
+      "beth-sémite": "bette-sémite",
+      "beth-tappuah": "bette-tappua",
+      "beth-tsur": "bette-tsur",
+      "bethabara": "bétabara",
+      "bethaven": "bétavène",
+      "bethcar": "betcar",
+      "bethdiblathajim": "betdiblatajime",
+      "bethel": "bétel",
+      "bethharaba": "betharaba",
+      "bethhogla": "bettogla",
+      "bethjoab": "betjoabe",
+      "bethjésimoth": "betjésimote",
+      "bethkérem": "betkérème",
+      "bethphagé": "betphagé",
+      "bethsaléël": "betsaléël",
+      "bethsan": "betsan",
+      "bethsaïda": "betsaïda",
+      "bethséan": "betséan",
+      "bethsémes": "betsémèsse",
+      "bethuel": "bétuel",
+      "bethul": "bétul",
+      "beéroth": "béérote",
+      "bigtha": "bigta",
+      "bigthan": "bigtan",
+      "bigthana": "bigtana",
+      "bikhath-aven": "bikhate-avène",
+      "birzavith": "birzavite",
+      "bithia": "bitia",
+      "bithron": "bitron",
+      "bithynie": "bitinie",
+      "bizjotheja": "bizjoteja",
+      "bled": "blé",
+      "bleds": "blés",
+      "boaz": "boaze",
+      "booz": "bohoze",
+      "botskath": "botskate",
+      "béeroth": "béerote",
+      "béhaloth": "béhalote",
+      "béhémoth": "béhémote",
+      "béker": "békère",
+      "béred": "bérède",
+      "bérith": "bérite",
+      "béroth": "bérote",
+      "bérothite": "bérotite",
+      "béth-el": "bét-el",
+      "béthanie": "bétanie",
+      "béthel": "bétel",
+      "béthesda": "bétesda",
+      "béthuel": "bétuel",
+      "bééroth": "béérote",
+      "béérothite": "béérotite",
+      "carkémish": "carkémich",
+      "chathuant": "chatuant",
+      "chrysolithe": "chrysolite",
+      "chrysolithes": "chrysolites",
+      "coos": "côsse",
+      "corinthe": "corinte",
+      "coud": "cou",
+      "cun": "cune",
+      "cusan-rischathajim": "cusan-rischatajime",
+      "cuth": "cute",
+      "d'abiathar": "d'abiatar",
+      "d'absbéath": "d'absbéate",
+      "d'absinthe": "d'absinte",
+      "d'achithophel": "d'achitophel",
+      "d'ahathel": "d'ahatel",
+      "d'améthyste": "d'amétiste",
+      "d'arpad": "d'arpade",
+      "d'asdoth": "d'asdote",
+      "d'aujourd'hui": "d'aujourdui",
+      "d'eben-hézer": "d'ébène-ézère",
+      "d'elath": "d'élate",
+      "d'elisabeth": "d'élisabette",
+      "d'elnathan": "d'élnatan",
+      "d'eloth": "d'élote",
+      "d'esel": "d'ézèl",
+      "d'estemoah": "d'éstemoa",
+      "d'esther": "d'éstère",
+      "d'eth-bahal": "d'étte-bahal",
+      "d'etham": "d'étam",
+      "d'ethan": "d'étan",
+      "d'ethanim": "d'étanime",
+      "d'ethiopie": "d'étiopie",
+      "d'ezel": "d'ézèl",
+      "d'habed-nego": "d'abède-nego",
+      "d'hamath": "d'amate",
+      "d'hammédatha": "d'ammédata",
+      "d'hanath": "d'anate",
+      "d'hanathoth": "d'anatote",
+      "d'hazmaveth": "d'azmavette",
+      "d'hobed-edom": "d'obède-edom",
+      "d'hyacinthe": "d'iyacinte",
+      "d'is-boseth": "d'isse-bossette",
+      "d'ithamar": "d'itamar",
+      "d'izebel": "d'izébèl",
+      "d'obed": "d'obède",
+      "d'obed-édom": "d'obède-édom",
+      "d'oboth": "d'obote",
+      "d'oded": "d'odède",
+      "d'uphaz": "d'ufaze",
+      "d'éthiopie": "d'étiopie",
+      "d'éthiopiens": "d'étiopiens",
+      "dabbeseth": "dabbesette",
+      "dabrath": "dabrate",
+      "daleth": "dalète",
+      "dalmanutha": "dalmanouta",
+      "dathan": "datan",
+      "diphath": "diphate",
+      "dobrath": "dobrate",
+      "dos": "dau",
+      "dothan": "dotan",
+      "déker": "déquère",
+      "ebets": "ébètse",
+      "edit": "édit",
+      "elath": "elate",
+      "eleph": "éleph",
+      "elijatha": "elijata",
+      "elisabeth": "élisabette",
+      "elizabeth": "élisabette",
+      "elnathan": "elnatan",
+      "enter": "anté",
+      "ephphatha": "éffata",
+      "erec": "erèque",
+      "estemoab": "estemoabe",
+      "estemoah": "estemoa",
+      "esther": "estère",
+      "etends": "étends",
+      "etes-vous": "êtes-vous",
+      "etham": "etam",
+      "ethan": "etan",
+      "ethiopie": "etiopie",
+      "ethiopien": "etiopiène",
+      "ethiopienne": "etiopienne",
+      "ethiopiens": "etiopiens",
+      "eve": "ève",
+      "gabbatha": "gabbata",
+      "gahtham": "gahtame",
+      "gal-hed": "gal-hède",
+      "gath": "gate",
+      "gath-rimmon": "gate-rimmon",
+      "gathhépher": "gathéphère",
+      "gethsémané": "guetsémané",
+      "golgotha": "golgota",
+      "goliath": "goliate",
+      "grand'chère": "grand-chère",
+      "guederoth": "guederote",
+      "guederothajim": "guederotajime",
+      "gueliloth": "guelilote",
+      "guerson": "guèrson",
+      "guibbath-saül": "guibbate-saül",
+      "guibea": "guibéa",
+      "guibhath": "guibhate",
+      "guilboah": "guilboa",
+      "guinath": "guinate",
+      "guinnethoï": "guinnetoï",
+      "guittith": "guittite",
+      "guédéroth": "guédérote",
+      "guédérothite": "guédérotite",
+      "guénubath": "guénubate",
+      "guéruth-kimham": "guérute-kimhame",
+      "guéther": "guétère",
+      "génézareth": "génézarette",
+      "habed-négo": "habède-négo",
+      "hadithajim": "haditajime",
+      "haggith": "haggite",
+      "hagguith": "hagguite",
+      "hajath": "hajate",
+      "halamoth": "halamote",
+      "halemeth": "halemette",
+      "haloth": "halote",
+      "ham": "ame",
+      "hamath": "hamate",
+      "hammath": "hammate",
+      "hammoth-dor": "hammote-dor",
+      "hammédatha": "hammédata",
+      "hanath": "hanate",
+      "hanathot": "hanatote",
+      "hanathoth": "hanatote",
+      "hanathothite": "hanatotite",
+      "hantothija": "hantotija",
+      "har": "ar",
+      "har-hérés": "ar-érèsse",
+      "harbathite": "harbatite",
+      "haroseth": "harosette",
+      "hasmaveth": "hasmavette",
+      "hastareth": "hastarette",
+      "hastaroth": "hastarote",
+      "hastérathite": "hastératite",
+      "hastéroth": "hastérote",
+      "hasvath": "hasvate",
+      "hataroth": "hatarote",
+      "hathac": "hataque",
+      "hathaja": "hataja",
+      "hathath": "hatate",
+      "hatroth": "hatrote",
+      "hatroth-addar": "hatrote-addar",
+      "hatroth-sophan": "hatrote-sophan",
+      "hatsar-sual": "hatsar-souale",
+      "hatsarmaveth": "hatsarmavette",
+      "hatsatson-thamar": "hatsatson-tamar",
+      "hatsi-menuhoth": "hatsi-menuhote",
+      "hatsimenuhoth": "hatsimenuhote",
+      "hatséroth": "hatsérote",
+      "havith": "havite",
+      "hazmaveth": "hazmavette",
+      "he": "hé",
+      "hebed-mélec": "hebède-mélèque",
+      "hed": "hède",
+      "heker": "équère",
+      "helkath": "helkate",
+      "helkath-hatsurim": "helkate-hatsurime",
+      "her": "ère",
+      "heth": "hète",
+      "hether": "hetère",
+      "hikkes": "ikèsse",
+      "hobed": "hobède",
+      "hobed-edom": "hobède-edom",
+      "hotham": "hotame",
+      "hothir": "hotir",
+      "hothni": "hotni",
+      "hothniel": "hotniel",
+      "hothniël": "hotniël",
+      "husathite": "husatite",
+      "hutsoth": "hutsote",
+      "hébed": "hébède",
+      "héled": "hélède",
+      "hésed": "hésède",
+      "hétham": "hétame",
+      "héthiènes": "hétiènes",
+      "insipide": "insippide",
+      "is-boseth": "isse-bossette",
+      "ithamar": "itamar",
+      "izebel": "izébèl",
+      "jachath": "jachate",
+      "jahath": "jahate",
+      "jahnaï": "janaï",
+      "janoah": "janoa",
+      "japheth": "japhette",
+      "jared": "jarède",
+      "jarmuth": "jarmute",
+      "jaroah": "jaroa",
+      "jathniël": "jatniël",
+      "jathsa": "jatsa",
+      "jigueal": "jiguéale",
+      "jithma": "jitma",
+      "jithnan": "jitnan",
+      "jithra": "jitra",
+      "jithran": "jitran",
+      "jithriens": "jitriens",
+      "jithrite": "jitrite",
+      "joab": "joabe",
+      "joach": "joaque",
+      "joachaz": "joakaze",
+      "joah": "joa",
+      "joatham": "joatame",
+      "johed": "johède",
+      "jokébed": "jokébède",
+      "jonathan": "jonatan",
+      "jonathelem-rehokim": "jonatelème-rehokime",
+      "joseb-basebeth": "josèbe-basebette",
+      "joshabath": "jochabate",
+      "jotbath": "jotbate",
+      "jotham": "jotame",
+      "judith": "judite",
+      "jusab-hesed": "jusabe-hesède",
+      "jéduthun": "jédutun",
+      "jégar-sahadutha": "jégar-sahaduta",
+      "jéhoachaz": "jéhoakaze",
+      "jéhonathan": "jéhonatan",
+      "jéred": "jérède",
+      "jérihoth": "jérihote",
+      "jérimoth": "jérimote",
+      "jéroboam": "jéroboame",
+      "jérubbeseth": "jérubbesette",
+      "jérémoth": "jérémote",
+      "jésurun": "jésuroune",
+      "jéteth": "jétette",
+      "jéther": "jétère",
+      "jétheth": "jétette",
+      "jéthro": "jétro",
+      "jéthur": "jétur",
+      "jéush": "jéuche",
+      "kamath": "kamate",
+      "karéath": "karéate",
+      "kattath": "kattate",
+      "kehélath": "kehélate",
+      "kesulloth": "kesullote",
+      "kibroth-taava": "kibrote-taava",
+      "kibrothtaava": "kibrottaava",
+      "kinnaroth": "kinnarote",
+      "kinnereth": "kinnerette",
+      "kinneroth": "kinnerote",
+      "kinnéreth": "kinnérette",
+      "kir-haréseth": "kir-harésette",
+      "kiriath-arbah": "kiriate-arba",
+      "kiriath-harim": "kiriate-harime",
+      "kiriath-jéharim": "kiriate-jéharime",
+      "kiriathajim": "kiriatajime",
+      "kirjath": "kirjate",
+      "kirjath-arbah": "kirjate-arba",
+      "kirjath-bahal": "kirjate-bahal",
+      "kirjath-jearim": "kirjate-jearime",
+      "kirjath-jéharim": "kirjate-jéharime",
+      "kirjath-sanna": "kirjate-sanna",
+      "kirjath-sépher": "kirjate-séphère",
+      "kirjathajim": "kirjatajime",
+      "kislothtabor": "kislottabor",
+      "koah": "koa",
+      "kédémoth": "kédémote",
+      "kéhath": "kéhate",
+      "kéhathites": "kéhatites",
+      "kénath": "kénate",
+      "kérijoth": "kérijote",
+      "kérith": "kérite",
+      "késed": "késède",
+      "l'absinthe": "l'absinte",
+      "l'aneth": "l'anette",
+      "l'epee": "l'épée",
+      "l'éthiopien": "l'étiopiène",
+      "lamed": "lamède",
+      "lappidoth": "lappidote",
+      "lebaoth": "lebaote",
+      "litharge": "litarje",
+      "luhith": "luhite",
+      "luth": "lute",
+      "léviathan": "léviatan",
+      "m'assieds": "m'assié",
+      "maath": "maate",
+      "machath": "machate",
+      "mahacathite": "mahacatite",
+      "mahachathite": "mahachatite",
+      "mahalath": "mahalate",
+      "mahalath-lehannoth": "mahalate-lehannote",
+      "mahaloth": "mahalote",
+      "maharath": "maharate",
+      "mahazioth": "mahaziote",
+      "mahersalal-has-baz": "mahère-chalal-hache-baze",
+      "makath": "makate",
+      "makheloth": "makhelote",
+      "malloth": "mallote",
+      "manahath": "manahate",
+      "manoah": "manoa",
+      "maranatha": "maranata",
+      "maroth": "marote",
+      "marthe": "marte",
+      "masréphoth": "masréphote",
+      "mathusala": "matusala",
+      "matred": "matrède",
+      "menthe": "mante",
+      "meshillémoth": "mechillémote",
+      "methegamma": "metegamma",
+      "micmethah": "micmeta",
+      "mikloth": "miklote",
+      "minnith": "minnite",
+      "misham": "michame",
+      "mithka": "mitka",
+      "mithnite": "mitnite",
+      "mithredat": "mitredate",
+      "mithredath": "mitredate",
+      "mitspéreth": "mitspérette",
+      "moab": "moabe",
+      "moleketh": "molekette",
+      "moreseth": "moresette",
+      "moséroth": "mosérote",
+      "muth-labben": "mute-labbène",
+      "méholathite": "méholatite",
+      "mékérathite": "mékératite",
+      "méphahath": "méphahate",
+      "méphiboseth": "méphibosette",
+      "mérajoth": "mérajote",
+      "méred": "mérède",
+      "méronothite": "méronotite",
+      "mérémoth": "mérémote",
+      "mésillémith": "mésillémite",
+      "mésillémoth": "mésillémote",
+      "méthusaël": "métusaël",
+      "méthuséla": "métuséla",
+      "méthusélah": "métuséla",
+      "naboth": "nabote",
+      "nachath": "nachate",
+      "naharath": "naharate",
+      "nahath": "nahate",
+      "najoth": "najote",
+      "naphoth-dor": "naphote-dor",
+      "nathan": "natan",
+      "nathanaël": "natanaël",
+      "nazareth": "nazarette",
+      "neguinoth": "neguinote",
+      "nephtoah": "nephtoa",
+      "noah": "noa",
+      "nun": "noune",
+      "nébajoth": "nébajote",
+      "néguinoth": "néguinote",
+      "néhiloth": "néhilote",
+      "néthania": "nétania",
+      "néthanmélec": "nétanmélèque",
+      "néthinien": "nétiniène",
+      "néthiniens": "nétiniens",
+      "nétophathite": "nétophatite",
+      "obed": "obède",
+      "oboth": "obote",
+      "oded": "odède",
+      "pahath-moab": "pahate-moabe",
+      "parmastha": "parmasta",
+      "parthes": "partes",
+      "pathros": "patrosse",
+      "pathrusim": "patrusime",
+      "pi-hahiroth": "pi-hahirote",
+      "pibeseth": "pibesette",
+      "pockereth-hatsébajim": "pockerette-hatsébajime",
+      "pokéreth-hatsébajim": "pokérette-hatsébajime",
+      "poratha": "porata",
+      "péhath-moab": "péhate-moabe",
+      "péleth": "pélette",
+      "péthahia": "pétahia",
+      "péthahja": "pétahja",
+      "péthor": "pétor",
+      "péthuel": "pétuel",
+      "qu'absinthe": "qu'absinte",
+      "qu'achithophel": "qu'achitophel",
+      "qu'asenath": "qu'asenate",
+      "qu'aujourd'hui": "qu'aujourdui",
+      "qu'elisabeth": "qu'élisabette",
+      "qu'esther": "qu'estère",
+      "qu'ethan": "qu'etan",
+      "qu'habacuc": "qu'abacuque",
+      "qu'habitent": "qu'abitent",
+      "qu'hachar": "qu'achar",
+      "qu'hamalec": "qu'amalèque",
+      "qu'haman": "qu'aman",
+      "qu'hazaria": "qu'azaria",
+      "qu'hazaël": "qu'azaël",
+      "qu'héli": "qu'éli",
+      "qu'héman": "qu'éman",
+      "qu'hénoc": "qu'énoque",
+      "qu'hérode": "qu'érode",
+      "qu'izebel": "qu'izébèl",
+      "rabbith": "rabbite",
+      "rakkath": "rakkate",
+      "ramath-léhi": "ramate-léhi",
+      "ramath-mitspé": "ramate-mitspé",
+      "ramathajim": "ramatajime",
+      "ramathite": "ramatite",
+      "ramoth": "ramote",
+      "reaja": "rééja",
+      "rehoboth": "rehobote",
+      "remeth": "remette",
+      "riblatha": "riblata",
+      "rimmon-methoar": "rimmon-métoare",
+      "riphath": "riphate",
+      "rithma": "ritma",
+      "roboam": "roboame",
+      "ruth": "rute",
+      "réhoboth": "réhobote",
+      "s'assied": "s'assié",
+      "sabachthani": "sabaktani",
+      "salathiël": "salatiël",
+      "salleketh": "sallekette",
+      "samhuth": "samhute",
+      "sammoth": "sammote",
+      "samothrace": "samotrace",
+      "schibboleth": "schibbolette",
+      "scythe": "cite",
+      "seings": "seins",
+      "semailles": "semaïe",
+      "semed": "semède",
+      "seminith": "seminite",
+      "seth": "sette",
+      "shaphan": "chaphan",
+      "shimeath": "chiméate",
+      "shimrith": "chimrite",
+      "shélomith": "chélomite",
+      "shémiramoth": "chémiramote",
+      "shéphatia": "chéphatia",
+      "sibboleth": "sibbolette",
+      "sied": "sié",
+      "sied-il": "sié-til",
+      "simhath": "simhate",
+      "simrath": "simrate",
+      "siphamoth": "siphamote",
+      "siphthan": "siphtan",
+      "sithri": "sitri",
+      "soah": "soa",
+      "sophereth": "sopherette",
+      "sophéreth": "sophérette",
+      "sosannim-héduth": "sosannime-hédute",
+      "succoth": "succote",
+      "succoth-benoth": "succote-benote",
+      "susan-heduth": "susan-hedute",
+      "sélah-hammahlekoth": "séla-hammahlekote",
+      "séled": "sélède",
+      "sélomith": "sélomite",
+      "sélomoth": "sélomote",
+      "sémathia": "sématia",
+      "séminith": "séminite",
+      "sémiramoth": "sémiramote",
+      "séred": "sérède",
+      "séthar": "sétar",
+      "sétharboznaï": "sétarboznaï",
+      "séthur": "sétur",
+      "t'assieds": "t'assié",
+      "tabbahoth": "tabbahote",
+      "tabitha": "tabita",
+      "tahanath-silo": "tahanate-silo",
+      "tahath": "tahate",
+      "talitha": "talita",
+      "tanhumeth": "tanhumette",
+      "taphath": "taphate",
+      "teth": "tète",
+      "thaddée": "tadée",
+      "thadmor": "tadmor",
+      "thamar": "tamar",
+      "thammus": "tammusse",
+      "tharsis": "tarsisse",
+      "thau": "tau",
+      "thessaloniciens": "tessaloniciens",
+      "thessalonique": "tessalonique",
+      "theudas": "teudasse",
+      "thilgath-pilnéser": "tilgate-pilnésère",
+      "thimna": "timna",
+      "thryphose": "tryphose",
+      "thummim": "tummime",
+      "thummims": "tummimes",
+      "thyatire": "tiatire",
+      "tibhath": "tibhate",
+      "tiglath-pilhéser": "tiglate-pilhésère",
+      "tiglath-piléser": "tiglate-pilésère",
+      "timnath": "timnate",
+      "timnath-hérés": "timnate-hérésse",
+      "timnath-sérah": "timnate-séra",
+      "timnatha": "timnata",
+      "toah": "toa",
+      "token": "toquène",
+      "tokhath": "tokhate",
+      "topheth": "tophette",
+      "tsaphenath-pahanéah": "tsaphenate-pahanéa",
+      "tsarthan": "tsartan",
+      "tsephath": "tsephate",
+      "tséphatha": "tséphata",
+      "tséreth": "tsérette",
+      "tébeth": "tébette",
+      "tékoah": "tékoa",
+      "upharsin": "ufarsine",
+      "vajezatha": "vajezata",
+      "vécut": "vécu",
+      "zanoah": "zanoa",
+      "zeker": "zéquère",
+      "zetham": "zetame",
+      "zethan": "zetan",
+      "zoheth": "zohette",
+      "zohéleth": "zohélette",
+      "zéred": "zérède",
+      "zétham": "zétame",
+      "zéthar": "zétar",
+      "élishaphat": "élichaphate",
+      "éloth": "élote",
+      "éthiopiens": "étiopiens"
+    },
+    "phonemes": {}
+  },
+  "attribution": {
+    "sections": [
+      {
+        "heading": "LE TEXTE",
+        "paragraphs": [
+          "Source : CrossWire Bible Society, module SWORD « FreBDM1744 » (version 2.0, 2021) : la Sainte Bible, version de David Martin (révision de 1744), en orthographe modernisée, d’après le texte publié sur le site earnestlycontending.com.",
+          "Licence : domaine public, selon le module.",
+          "Le texte est donné tel que la source le fournit, sauf sur ces points : les restes du site web d’où il a été copié (lignes de séparation, liens « Retournez au Début », mention d’hébergement) sont retirés ; les crochets autour des mots ajoutés par les traducteurs sont retirés ; les apostrophes, les guillemets et les espaces devant la ponctuation sont uniformisés ; les souscriptions finales de deux épîtres (2 Timothée, Tite), seules restées dans cette copie, sont omises ; le titre du Psaume 133, perdu dans la copie, est rétabli ; des fautes de frappe évidentes (un chiffre à la place d’une lettre, une lettre en trop, manquante ou intervertie, une espace ou une apostrophe oubliée) sont corrigées, chacune vérifiée contre le contexte et la Bible d’Ostervald. Les mots et l’orthographe ancienne de Martin ne sont pas modernisés.",
+          "Dans la copie utilisée, le chapitre 10 de l’Exode, tout le second livre des Chroniques et tout le livre de Job ne sont pas le texte de Martin : ils reproduisent mot pour mot une version d’Ostervald (celle que publie eBible.org sous le code fra_fob, domaine public selon eBible.org). Ils sont gardés tels quels en attendant le texte de Martin pour ces passages."
+        ]
+      },
+      {
+        "heading": "LA VOIX",
+        "paragraphs": [
+          "Narration : générée pour cette application avec la synthèse vocale Kokoro (modèle Kokoro-82M de hexgrad, Apache-2.0), voix {voice}, à partir du texte même de cette application. Voix de synthèse ; ce n’est pas une personne qui lit. Les noms propres sont réécrits pour la voix seulement ; les mots affichés et les mots prononcés sont les mêmes. Encodée en HE-AAC pour cette application.",
+          "La voix {voice} a été entraînée sur « The SIWIS French Speech Synthesis Database » de Junichi Yamagishi, Pierre-Edouard Honnet, Philip N. Garner et Alexandros Lazaridis (University of Edinburgh, School of Informatics, The Centre for Speech Technology Research, 2017), https://doi.org/10.7488/ds/1705, sous licence Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Cette application ne contient pas ces enregistrements, seulement la voix tirée d’eux. La base est fournie telle quelle, sans garantie. Ses auteurs et l’université ne sont pas associés à cette application et ne la cautionnent pas."
+        ]
+      }
+    ],
+    "android": [
+      {
+        "heading": "LES CARACTÈRES",
+        "paragraphs": [
+          "EB Garamond, Crimson Pro, Lora et Libre Baskerville sont inclus sous la SIL Open Font License 1.1 ; leurs mentions de droits d’auteur et la licence figurent plus bas, sous Licences. Les deux autres polices sont celles de cet appareil."
+        ]
+      },
+      {
+        "heading": "LE LOGICIEL",
+        "paragraphs": [
+          "Cette application est construite avec AndroidX, Jetpack Compose et Media3 (The Android Open Source Project, Apache License 2.0) et avec kotlinx.serialization et kotlinx.coroutines (JetBrains, Apache License 2.0). Ses symboles de commande viennent de Material Symbols (Google, Apache License 2.0)."
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "target": "Martin",
+    "bundleId": "com.manugames.martin",
+    "displayName": "Bible Martin"
+  },
+  "android": {
+    "flavor": "martin",
+    "applicationId": "com.manugames.martin"
+  },
+  "icon": {
+    "word": "BIBLE",
+    "year": "1744"
+  },
+  "store": {
+    "title": "Bible Martin : Lire et Écouter",
+    "characters": 30,
+    "titleAlternatives": [
+      {
+        "title": "Bible Martin : lire et écouter",
+        "characters": 30,
+        "why": "French titles capitalise only the first word and proper names; a French reader would expect this form."
+      },
+      {
+        "title": "La Bible Martin en audio",
+        "characters": 24,
+        "why": "Says what is different about the app; 'Bible Martin' is how French Protestants name this Bible."
+      },
+      {
+        "title": "Bible David Martin 1744",
+        "characters": 23,
+        "why": "The full name and year, as the text is usually cited; no description."
+      },
+      {
+        "title": "Bible Martin – Lire, écouter",
+        "characters": 28,
+        "why": "Avoids the space-colon question entirely."
+      }
+    ]
+  },
+  "doubts": [
+    "SOURCE: Exodus 10, all of 2 Chronicles (822 verses) and all of Job (1,070 verses) in CrossWire's FreBDM1744 are not Martin: they are word for word the Ostervald text eBible publishes as fra_fob (every verse identical after spacing and apostrophes; no other book is more than 15% identical). The edition of that Ostervald is not stated by eBible; if it is a 20th-century revision, those 1,921 verses may not be public domain. They are kept and disclosed in the credits until a Martin text for them is found. Seth's call.",
+    "SOURCE: Psalm 69 runs its first two verses together under number 2 (verse 1 is the title alone, slot 37 empty); Psalm 102 ran the title and verse 1 together with a stray '2.' (the '2.' is removed); Psalms 108 and 140 put the title in verse 1. Numbering is left as the source has it, as the recipe asks.",
+    "SOURCE: Psalm 133's title is restored from the scrambled chapter-heading text ('Cantique de serviteur, rends-moi Mahaloth, de David.') in the form Martin gives Psalms 122, 124 and 131 ('Cantique de Mahaloth, de David.'). Check against a printed Martin.",
+    "SOURCE: the subscriptions after 2 Timothy 4:22 and Titus 3:15 (the only two left in this copy) are removed with the website junk; Martin printed them after every Pauline epistle. Restore all fourteen from a printed copy, or none.",
+    "SOURCE: the 2 Peter text uses straight apostrophes, brackets round supplied words and no space before ; : ! ? (another typist); its wording is Martin's (it differs from Ostervald). Normalised like the rest.",
+    "PROOFREADING: 92 typing slips corrected, the title of Psalm 133 restored, and 43 missing apostrophes restored by one rule (qu il -> qu’il); each is listed under 'fixes' and in CORRECTIONS.md. Words that are real French but wrong in context (the pilot's 'crut' for 'cru' in John 3:18) cannot be found this way; none was searched for beyond the candidates. Left as they are because they may be Martin's: 'assoli' (2 Sam 15:31, probably 'assoti'), 'porteaux' (Zeph 2:14), 'déchée' (2 Cor 4:16), 'tû' (Rom 16:25).",
+    "BOOK NAMES follow Martin's own spelling without an accent on a capital E (Esaïe, Ezéchiel, Ephésiens, Epître, Evangile), as the text does. Modern French readers write Ésaïe, Ézéchiel, Éphésiens; search finds either.",
+    "ABBREVIATIONS follow the ecumenical (TOB) and Segond 21 style (Gn, Ex, Lv, Nb, Dt, 1 S, 1 R, Es, Jr, Ez, Mt, Mc, Lc, Jn, Rm, 1 Co, Ep, Ph, Hé, Jc, 1 P, Ap). The older Segond style (Ge, Lé, No, De, Ésa, Jé, Mat, Ro) is accepted in search where it does not collide.",
+    "SPOKEN numbered books: 'Premier livre de Samuel', 'Second livre des Rois', 'Première épître aux Corinthiens', 'Deuxième épître de Jean' (Deuxième because John wrote three; Seconde where there are two). Many readers would say just 'Premier Samuel' or 'Première aux Corinthiens'; check what sounds natural.",
+    "HEADINGS: '{book}, chapitre {n}.' gives 'chapitre un' for chapter 1; older usage reads 'chapitre premier'.",
+    "EDITION NAME: 'Bible Martin 1744' (how the text is usually named); 'La Sainte Bible, version David Martin (1744)' is the formal form.",
+    "NAME UNDER THE ICON: 'Bible Martin' (12 characters).",
+    "PRONUNCIATION: 652 words (2,758 places), mostly Hebrew names, are respelt for the voice under spoken.words so the phonemiser reads them by French rules (th as t, a sounded final consonant, final -eth as -ette, silent h). The rules were checked by phonemes only, never by ear. Doubtful: whether 'im'/'in' before a consonant in names (Timnath, Simhath) should be nasal; Jéduthun; Booz (bo-oze).",
+    "CREDITS: 'synthèse vocale Kokoro' for 'Kokoro text-to-speech', and the SIWIS paragraph, are Opus renderings; the SIWIS credit names the dataset, its creators, the DOI, the licence and the no-warranty notice, as CC BY 4.0 section 3(a) asks."
+  ]
+}

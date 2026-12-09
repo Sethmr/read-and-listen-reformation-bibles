@@ -1,0 +1,41 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	50	2	c	text	Because God had chosen it to haue his Name there called vpon, and also his image shined there in the doctrine of the Law.	claude-p1	401
+PSA	50	3	d	text	As when God gaue his Law in mount Sinai, he appeared terrible with thunder and tempest, so will he appeare terrible to take account for the keeping thereof.	claude-p1	401
+PSA	50	4	e	text	As witnesses against the hypocrits.	claude-p1	401
+PSA	50	5	f	text	God in respect of his elect, calleth the whole body holy, Saints, and his people.	claude-p1	401
+PSA	50	5	g	text	Which should know that sacrifices are seales of the couenant betweene God and his people, and not set religion therein,	claude-p1	401
+PSA	50	8	h	text	For I passe not for sacrifices, except the true vse be there, which is to confirme your faith in my promises.	claude-p1	401
+PSA	50	10	i	text	Though he did delight in sacrifice, yet had he no need of mans help therevnto.	claude-p1	401
+PSA	50	13	k	text	Though mans life for the infirmity thereof hath neede of food, yet God whose life quickeneth all the world, hath no neede of such meanes.	claude-p1	401
+PSA	50	14	l	text	Shew thy selfe mindfull of Gods benefits by thankesgiuing.	claude-p1	401
+PSA	50	16	m	text	Why doest thou faine to be of my people, and talkest of my couenant, seeing thou art but an hypocrite?	claude-p1	401
+PSA	50	17	n	text	And to liue according to my word.	claude-p1	401
+PSA	50	18	o	text	Hee sheweth what are the fruits of them that contemne Gods word.	claude-p1	401
+PSA	50	20	p	text	Hee noteth the cruelty of hypocrites, which spare not in their talke or iudgement their owne mothers sonnes.	claude-p1	401
+PSA	50	21	q	text	I will write all thy wicked deeds in a rol, and make thee to reade and acknowledge them, whither thou wilt or no.	claude-p1	401
+PSA	50	23	r	text	Vnder the which is contained faith and inuocation.	claude-p1	401
+PSA	50	23	s	text	As God hath appointed.	claude-p1	401
+PSA	50	23	t	text	That is, declare my selfe to be his Sauiour.	claude-p1	401
+PSA	51	1	a	add	To reprooue him because he had committed so horrible sinnes, and lyen in the same without repentance more then a whole yeere.	claude-p1 add	401
+PSA	51	1	b	add	As his sinnes were manifold and great, so he requireth that God would giue him the feeling of his excellent and abundant mercies.	claude-p1 add	401
+PSA	51	2	c	text	My sinnes sticke so fast in me, that I haue need of some singular kind of washing.	claude-p1	401
+PSA	51	3	d	text	My conscience accuseth me so, that I can haue no rest till I be reconciled.	claude-p1	401
+PSA	51	4	e	text	When thou giuest sentence against sinners, they must needes confesse thee to be iust, and themselues sinners.	claude-p1	401
+PSA	51	6	f	text	He confesseth that God who loueth purenesse of heart, may iustly destroy man, who of nature is a sinner, much more him, whom he had instructed in his heauenly wisdome.	claude-p1	401
+PSA	51	8	g	text	He meaneth Gods comfortable mercies toward repentant sinners.	claude-p1	401
+PSA	51	8	h	text	By the bones he vnderstandeth all strength of soule and body which by cares and mourning are consumed.	claude-p1	401
+PSA	51	10	i	text	He confesseth that when Gods Spirit is cold in vs, to haue it againe reuiued, is as a new creation.	claude-p1	401
+PSA	51	12	k	text	Which may assure me that I am drawen out of the slauery of sinne.	claude-p1	401
+PSA	51	13	l	text	He promiseth to endeuor that others by his example may turne to God.	claude-p1	401
+PSA	51	14	m	text	From the murder of Vriah, and the others that were slaine with him, 2. Sam. 11. 17.	claude-p1	401
+PSA	51	17	o	verse	15	claude-p1	401
+PSA	51	15	o	k	n	claude-p1	401
+PSA	51	15	n	text	By giuing me occasion to praise thee, when thou shalt forgiue my sinnes.	claude-p1	401
+PSA	51	17	o	add	Which is a wounding of the heart, proceeding of faith, which seeketh vnto God for mercy.	claude-p1 add	401
+PSA	51	18	p	text	He prayeth for the whole Church, because through his sinne it was in danger of Gods iudgement.	claude-p1	401
+PSA	51	19	q	text	That is, iust and lawfull, applied to the right end, which is the exercise of faith and repentance.	claude-p1	401
+PSA	52	1	a	text	O Doeg, which hast credit with the tyrant Saul, and hast power to murther the Saints of God.	claude-p1	401
+PSA	52	2	b	text	Thy malice mooueth thee by craftie flatteries and lies to accuse and destroy the innocents.	claude-p1	401
+PSA	52	5	c	text	Though God forbeare for a time, yet at length he will recompense thy falsehood.	claude-p1 cut: hood of falsehood from 1561	401
+# PSA 51 a stands in the psalm title; put at verse 1. PSA 51 17 o of staging is the page's n at verse 15; the page's o at 17 is added.
+# not on page: PSA 48 11 k, PSA 48 12 l, PSA 49 1 a, PSA 49 5 b, PSA 49 6 c, PSA 49 8 d, PSA 49 8 e, PSA 49 10 f, PSA 49 10 g, PSA 49 12 h, PSA 49 13 i, PSA 49 14 k, PSA 49 14 l, PSA 49 14 m, PSA 49 18 m, PSA 49 19 n, PSA 49 19 o, PSA 49 20 p, PSA 50 1 b, PSA 52 5 d

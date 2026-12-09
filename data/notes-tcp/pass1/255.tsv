@@ -1,0 +1,19 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1KI	11	14	h	text	Of the king of Edoms stocke.	claude-p1	255
+1KI	11	15	i	add	Of the Edomites.	claude-p1 add	255
+1KI	11	17	k	text	Thus God reserued this idolater to be a scourge to punish his peoples sinnes.	claude-p1	255
+1KI	11	19	l	text	God brought him to honor, that his power might be more able to compasse his enterprises against Salomons house.	claude-p1	255
+1KI	11	23	m	text	When Dauid had disconfited Hadadezar and his armie.	claude-p1 unsure: Hadadezar	255
+1KI	11	24	n	text	To wit, the men whom hee had gathered vnto him.	claude-p1	255
+1KI	11	28	o	text	He was ouerseer of Salomons workes, for the tribe of Ephraim and Manasseh.	claude-p1	255
+1KI	11	30	p	text	By these visible signes the Prophets would more deeply print their message into their hearts to whom they were sent.	claude-p1	255
+1KI	11	36	q	add	He hath respect vnto the Messiah which should be the bright starre that should shine thorow all the world.	claude-p1 add	255
+1KI	11	39	f	k	r	claude-p1	255
+1KI	11	39	r	text	For this idolatry that Salomon hath committed.	claude-p1	255
+# staging has two notes 1KI 11 39 f; the page prints them as r and s. The k row above renames the first; a second k row for f would be skipped by the build (one row per note and field), so the second f is dropped and s added
+1KI	11	39	f	drop		claude-p1	255
+1KI	11	39	s	add	For the whole spirituall kingdome was restored in Messiah.	claude-p1 add	255
+1KI	11	41	t	text	Which booke as is thought, was lost in their captiuitie.	claude-p1	255
+1KI	12	4	a	text	Oppresse vs not with so great charges, which we are not able to sustaine.	claude-p1	255
+1KI	12	7	b	text	They shewed him that there was no way to win the peoples hearts, but to grant them their iust petition.	claude-p1 unsure: grant	255
+# not on page: 1KI 11 13 g

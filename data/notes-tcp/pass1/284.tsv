@@ -1,0 +1,19 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+2KI	20	2	a	text	That his minde might not be troubled.	claude-p1	284
+2KI	20	3	b	text	Meaning, without all hypocrisie.	claude-p1	284
+2KI	20	3	c	text	Not so much for his owne death, as for feare that idolatrie should be restored, which he had destroyed, and so Gods Name be dishonoured.	claude-p1	284
+2KI	20	5	d	text	Because of his vnfained repentance and prayer, God turned away his wrath.	claude-p1	284
+2KI	20	5	e	text	To giue thanks for thy deliuerance.	claude-p1	284
+2KI	20	7	f	text	He declareth that albeit God can heale without other medicines, yet hee sheweth that he will not haue these inferiour meanes contemned.	claude-p1 unsure: medicines	284
+2KI	20	10	g	text	Let the sunne goe so many degrees backe, that the houres may be so many the fewer in the kings diall.	claude-p1	284
+2KI	20	11	h	text	Which diall was set in the top of the staires that Ahaz had made.	claude-p1	284
+2KI	20	12	i	text	Mooued with the the fauour that God shewed to Hezekiah, and also because he had declared himselfe enemie to Saneherib his enemie which was now destroyed.	claude-p1	284
+2KI	20	13	k	text	Being mooued with ambition and vaine glory, and also because hee seemed to reioyce in the friendship of him that was Gods enemy and an infidel.	claude-p1	284
+2KI	20	19	l	text	He acknowledgeth Isaiah to be the true Prophet of God, and therefore humbleth himselfe to his word.	claude-p1	284
+2KI	20	19	m	text	Seeing that God hath shewed me this fauour to graunt me quietnesse during my life: for he was afraid least the enemies should haue had occasion to reioyce, if the Church had decayed in his time, because he had restored religion.	claude-p1	284
+2KI	21	6	a	text	Reade Chap. 16. 3.	claude-p1	284
+2KI	21	8	b	text	Therefore seeing they obeyed not the commandement of God, they were iustly cast forth of that land, which they had but on condition.	claude-p1	284
+2KI	21	12	c	text	Meaning, that whosoeuer shall heare of this great plague, shall be astonished.	claude-p1	284
+2KI	21	13	d	text	As I haue destroyed Samaria and the house of Ahab, so will I destroy Iudah.	claude-p1	284
+# 2KI 20 12 i: the page prints "the" twice across a line break ("with the / the fauour"); kept as printed.
+# not on page: 2KI 19 37 y, 2KI 21 14 e

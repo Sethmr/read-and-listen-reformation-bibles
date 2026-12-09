@@ -1,0 +1,27 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	7	3	b	text	Wherewith Chush chargeth me.	claude-p1	385
+PSA	7	4	c	text	If I reuerenced not Saul for affinities sake and preserued his life, 1. Sam. 26, 8. 9.	claude-p1	385
+PSA	7	5	d	add	Let me not only die, but be dishonoured for euer.	claude-p1 add	385
+PSA	7	6	e	text	In promising me the kingdome.	claude-p1	385
+PSA	7	7	f	text	Not onely for mine, but for thy Church sake, declare thy power.	claude-p1	385
+PSA	7	8	g	add	As touching my behauiour toward Saul and mine enemies.	claude-p1 add	385
+PSA	7	9	h	text	Though they pretend a iust cause against me: yet God shall iudge their hypocrisie.	claude-p1	385
+PSA	7	11	i	text	Hee doth continually call the wicked to repentance by some signes of his iudgements.	claude-p1	385
+PSA	7	12	k	text	Except Saul turne his minde, I die: for he hath both men and weapons to destroy me. Thus considering his great danger, he magnifieth Gods grace.	claude-p1	385
+PSA	7	17	l	text	In keeping faithfully his promise with me.	claude-p1 unsure: me	385
+PSA	8	2	a	text	Though the wicked would hide Gods praises, yet the very babes are sufficient witnesses of the same.	claude-p1	385
+PSA	8	4	b	text	It had beene sufficient for him to haue set forth his glory by the heauens, though he had not come so low as to man, which is but dust.	claude-p1	385
+PSA	8	5	c	text	Touching his first creation.	claude-p1	385
+PSA	8	7	d	text	By the temporall gifts of mans creation, he is led to consider the benefits which he hath by his regeneration through Christ.	claude-p1	385
+PSA	9	1	a	text	God is not praised, except the whole glory be giuen to him alone.	claude-p1	385
+PSA	9	4	b	text	Howsoeuer the enemie seeme for a time to preuaile, yet God preserueth the iust.	claude-p1 unsure: enemie	385
+PSA	9	6	c	text	A derision of the enemy, that mindeth nothing but destruction: but the Lord will deliuer his, and bring him into iudgement.	claude-p1	385
+PSA	9	9	d	text	Our miseries are meanes to cause vs to feele Gods present care ouer vs.	claude-p1	385
+PSA	9	12	e	text	Though God reuengeth not suddenly the wrong done to his, yet hee suffereth not the wicked vnpunished.	claude-p1	385
+PSA	9	14	f	text	In the open assembly of the Church.	claude-p1	385
+PSA	9	15	g	text	For God ouerthroweth the wicked in their enterprises.	claude-p1	385
+PSA	9	16	h	text	The mercie of God toward his Saints must be declared, and the fall of the wicked must alwayes be considered.	claude-p1	385
+PSA	9	18	i	text	God promiseth not to helpe vs before we haue felt the crosse.	claude-p1	385
+PSA	9	20	k	text	Which they cannot learne without the feare of thy iudgement.	claude-p1	385
+# left margin beside the Psalm 8 heading: a faint unlettered line "That is, sha[ll] be cast forth [of the] Church", no key letter seen and no letter in the body near it: ink offset of PSA 15 5 d from another sheet; no row
+# not on page: PSA 6 10 f, PSA 7 2 a, PSA 10 1 a

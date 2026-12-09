@@ -1,0 +1,20 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1CH	6	8	a	text	Which was hie Priest after that Abiathar was deposed, according to the prophecie of Eli the Priest, 1. Sam. 2. 31, 35.	claude-p1 unsure: hie, 1. (the reference stands on its own line, with no visible * mark)	293
+1CH	6	10	b	text	And did valiantly resist king Vzziah, who would haue vsurped the Priests office, 2. Chr. 26. 17, 18.	claude-p1	293
+1CH	6	15	c	add	That is, he was led into captiuitie with his father Seraiah the hie Priest, 2. King. 25. 18.	claude-p1 add	293
+1CH	6	22	d	text	Who seemeth to be called Izhar, Exod. 6. 21.	claude-p1	293
+1CH	6	28	e	text	Who is also called Ioel 1. Sam. 8. 2. and the 33. verse of this chapter.	claude-p1	293
+1CH	6	31	f	text	After it was brought to that place where the Temple shoulde be built, and was no more caried to and fro.	claude-p1	293
+1CH	6	32	g	text	Reade Exod. 27. 21.	claude-p1	293
+1CH	6	39	h	text	Meaning, the cousin of Heman, verse 33.	claude-p1	293
+1CH	6	48	i	text	The Leuites are called the singers brethren because they came of the same stocke.	claude-p1	293
+1CH	6	48	k	text	Reade Numb. 4. 4.	claude-p1	293
+1CH	6	54	l	text	Or, cities which were giuen to the Leuites.	claude-p1	293
+1CH	6	54	m	text	They were first appointed and prepared for.	claude-p1	293
+1CH	6	55	n	text	Which was also called Kiriatharba, Gen. 23. 2. Iosh. 21. 11.	claude-p1 unsure: Kiriatharba, 11	293
+1CH	6	57	o	text	That he that had killed a man might flee thereunto for succour till his cause were tried, Deut. 19. 2.	claude-p1 unsure: 2	293
+1CH	6	58	p	text	Which Ioshua calleth Holon Iosh. 15. 51. and 21. 15.	claude-p1	293
+1CH	6	60	q	text	Or, Almon, Iosh. 21. 18.	claude-p1	293
+1CH	6	61	r	text	That is, they gaue a portion to the Kohathites, which were the remnant of the tribe of Leui, out of the halfe tribe of Manasseh and out of Ephraim, verse 66.	claude-p1	293
+1CH	6	9	a	drop		claude-p1 drop: a second staging row for the 6:8 a note; the page prints one note a, at verse 8 (so does the 1594 leaf)	293
+# not on page: 1CH 5 26 l (page 292)

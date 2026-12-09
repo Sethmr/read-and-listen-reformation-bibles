@@ -1,0 +1,268 @@
+# The English glossary, written by hand: word, meaning, forms in the text (modern letters), Webster 1913 headword(s), phrases that confirm the sense (;), verses the entry is limited to, and 'inflects' for a verb whose other old endings (-eth, -est, -ed) may be found by taking the ending off.
+# tools/build_glossary.py adds the 1599 spellings, counts, checks every form and verse against the text, checks the sense in Webster 1913, and writes glossary.json.
+abase	bring low, humble	abase abased abaseth	Abase	bring low;humble;lower		inflects
+abide	stay, remain; also endure	abide abideth abiding	Abide	to remain;to stay;endure		inflects
+abject	outcast, a person of no account	abject abjects	Abject	outcast;castaway
+abode	stayed, remained	abode abodest	Abode	stayed;remained;abide
+abroad	out, far and wide	abroad abroade	Abroad	widely;at large;without
+adjure	charge under oath, earnestly command	adjure	Adjure	charge;oath		inflects
+admiration	wonder, astonishment	admiration	Admiration	wonder
+advertise	tell, inform	advertise	Advertise	inform;notify		inflects
+afore	before	afore	Afore	before
+aforetime	in former times	aforetime	Aforetime	former time;formerly
+agone	ago	agone	Agone	ago
+albeit	although	albeit	Albeit	although
+alms	gifts to the poor	almes	Alms	poor;charity
+almug	a costly wood (almuggim)	almuggim	Almug	tree;wood
+anon	at once, soon	anon	Anon	immediately;at once;soon
+apothecary	maker of perfumes and ointments	apothecarie apothecaries	Apothecary	drugs;medicines;compounds
+apparel	clothing	apparel apparell apparelled apparelling	Apparel	clothing;dress;garments
+artificer	craftsman	artificer artificers	Artificer	artisan;mechanic;skilled
+assay	try, attempt	assay assayed assaied	Assay	to try;attempt;endeavor		inflects
+asswage	grow less, subside	asswage asswaged	Assuage	abate;subside;lessen;mitigate		inflects
+astonied	stunned, dismayed	astonied	Astonied	astonished;stunned
+asunder	apart, in pieces	asunder	Asunder	apart;pieces
+audience	hearing (in the audience of: in the hearing of)	audience	Audience	hearing
+backbiter	slanderer	backbiter backbiters	Backbiter	calumniator;detractor;slander
+baken	baked	baken	Baken	bake
+bands	companies of soldiers; also bonds	bands bandes	Band	company;troop;bond
+bason	basin	basons	Bason	basin
+beeves	oxen, cattle	beeves	Beeves	beef;cattle;oxen
+begat	became the father of	begat begate	Begat/Beget	procreate;generate;beget
+behoved	was necessary, was fitting	behoved	Behoove	necessary;fit;proper
+besom	broom	besome besomes besoms	Besom	broom
+besought	begged, pleaded	besought	Besought	beseech
+betimes	early, in good time	betimes	Betimes	early;in good time;seasonably
+bewail	weep over, lament	bewaile bewayle bewailed bewaileth bewayled	Bewail	lament;mourn		inflects
+bewray	reveal, give away	bewray bewrayeth bewraieth	Bewray	disclose;reveal;betray;expose		inflects
+bier	frame for carrying the dead	bier	Bier	corpse;dead
+bolled	in seed	bolled	Bolled/Boll	pod;seed vessel;pericarp;capsule
+botch	boil, sore	botch botche	Botch	swelling;boil;sore;ulcer
+bowels	inward parts; also tender feelings	bowels	Bowel	intestines;inner part;compassion;pity;tenderness
+brake	broke	brake brakest	Brake	imp. of Break
+brigandine	coat of mail	brigandine brigandines	Brigandine	armor;mail
+bruit	report, rumour	bruite	Bruit	report;rumor
+buckler	small shield	buckler bucklers buckeler	Buckler	shield
+bulrush	tall reed (papyrus)	bulrushes	Bulrush	rush;reed;papyrus
+carriage	baggage	cariage	Carriage	That which is carried
+chapiter	the head of a pillar	chapiter chapiters	Chapiter	capital
+charger	large dish	charger chargers	Charger	dish;platter
+chode	quarrelled, scolded	chode	Chode	chide
+churl	rude, mean man; churlish: rude	churle churlish	Churl	rude;surly;ill-bred;miser
+clave	clung to; also split	clave	Clave	cleave
+cleave	cling to; also split apart	cleave cleaveth cleaved cleaving	Cleave	adhere;cling;split;divide		inflects
+clift	cleft, crack in a rock	clift	Clift	cleft
+clouted	patched	clouted cloutes	Clouted/Clout	patch;patched
+coast	border, territory	coast coastes coasts	Coast	border;frontier;limit
+cockatrice	deadly serpent	cockatrice cockatrices	Cockatrice	serpent;adder
+collops	folds of fat	colloppes	Collop	slice;flesh;fat
+comely	beautiful, fitting	comely comelinesse	Comely	handsome;graceful;becoming;suitable
+comfortable	comforting; comfortably: kindly	comfortable comfortably	Comfortable	consoling;comforting;cheering
+communicate	share	communicate comunicate communicated	Communicate	share;partake;impart
+conceit	opinion, own idea	conceite conceit	Conceit	opinion;fancy;notion
+concupiscence	strong desire, lust	concupiscence	Concupiscence	lust;desire
+coney	rock badger, a small animal living in rocks	conies conie cony	Coney/Cony	cony of Scripture;Hyrax
+contemn	despise, scorn	contemne contemned contemneth	Contemn	despise;scorn		inflects
+conversation	conduct, way of life	conversation	Conversation	behavior;conduct;manner of living
+convenient	fitting, proper	convenient conveniently	Convenient	fit;suitable;proper
+corn	grain	corne	Corn	farinaceous grains;cereal grasses
+covert	shelter, hiding place	covert	Covert	shelter;covering;hiding
+cracknels	hard biscuits	craknels	Cracknel	biscuit
+cruse	small jar	cruse	Cruse	cup;bottle;jar;vessel
+cubit	measure of length, about a foot and a half	cubite cubites cubits	Cubit	forearm;elbow;length
+cumbered	burdened, distracted	cumbred	Cumber	burden;trouble;distract
+cunning	skilful	cunning	Cunning	skillful;skilful;skill
+curious	skilfully made; of arts: magical	curious	Curious	elaborate;nicely;artful;wrought
+daub	plaster, smear	daube daubed daubers daubing	Daub	smear;plaster		inflects
+dearth	famine	dearth	Dearth	famine;scarcity
+delicate	luxurious, dainty; delicates: delicacies	delicate delicately delicates	Delicate	luxurious;dainty;delicacies
+discomfit	defeat, rout	discomfited discomfiture	Discomfit	defeat;rout		inflects
+discover	uncover, lay bare	discover discovered discovereth discoveredst discovering	Discover	uncover;lay bare;expose		inflects
+dissemble	pretend, deceive	dissembled dissemblers dissembleth dissembling	Dissemble	pretend;feign;disguise		inflects
+divers	various, several	divers	Divers	various;several;sundry
+doctor	teacher	doctour doctours	Doctor	teacher;instructor
+dote	love foolishly; act foolishly	dote doted doteth	Dote	foolish;excessive		inflects
+draught	privy, drain	draught	Draught	privy;sink;drain	MAT 15:17 MRK 7:19	
+draught	a haul of fish	draught	Draught	fish;drag
+drave	drove	drave	Drave	drive
+dropsy	swelling from water in the body	dropsie	Dropsy	watery;fluid;dropsy
+dulcimer	a musical instrument	dulcimer	Dulcimer	instrument
+duke	chief, head of a clan	duke dukes	Duke	A leader; a chief
+durst	dared	durst	Durst	dare
+earing	ploughing	earing	Earing	plowing;ploughing	GEN 45:6 EXO 34:21	
+eared	ploughed	eared	Ear	plow;till	DEU 21:4	
+eared	in the ear, with grain formed	eared	Eared	ears;spike	EXO 9:31	
+earnest	a pledge, a first payment	earnest	Earnest	pledge;money;payment	2CO 1:22 2CO 5:5 EPH 1:14	
+emerods	tumours, piles	emerods	Emerods	hemorrhoids
+ensample	example	ensample ensamples	Ensample	example
+ephah	a measure for grain or flour	ephah	Ephah	measure
+eschew	shun, avoid	eschew eschewe eschewed escheweth	Eschew	shun;avoid		inflects
+espy	catch sight of; spy out	espie espied espyed	Espy	catch sight;see;spy		inflects
+estate	condition, rank	estate estates	Estate	condition;rank;state
+fain	gladly	faine	Fain	gladly;glad	JOB 27:22 LUK 15:16	
+feign	pretend	faine fayne fained fayned fainedly faining faineth	Feign	pretend;dissemble;counterfeit		inflects
+fallow	unploughed ground	fallowe	Fallow	plowed;untilled;fallow
+fan	winnowing fork	fanne fanners	Fan	An instrument for winnowing;To winnow
+fatlings	fattened animals	fatlings	Fatling	fattened
+fenced	walled, fortified	fenced	Fence	fortify;wall;defend
+firmament	the sky, the vault of heaven	firmament	Firmament	sky;heavens;vault
+fitches	a kind of grain or seed	fitches	Fitch	vetch;seed
+flagon	jug for wine	flagon flagons	Flagon	vessel;liquors
+fleshhook	fork for meat	fleshhooke fleshhookes	Fleshhook/Flesh	flesh hook;flesh-hook;fleshhook
+fold	pen for sheep	folde foldes folds	Fold	inclosure;sheep
+fowls	birds	foules	Fowl	bird
+fray	frighten	fray	Fray	frighten;scare
+fret	worry, be vexed; eat away	fret fretted fretting	Fret	vex;worry;gnaw;eat away		inflects
+froward	perverse, contrary	froward frowarde frowardnes frowardnesse	Froward	perverse;refractory;disobedient
+furlong	an eighth of a mile	furlongs	Furlong	eighth;mile
+gainsaying	speaking against	gainsaying gainesaying	Gainsay	contradict;deny;oppose
+garner	granary, store for grain	garner garners	Garner	granary
+gender	breed	gender gendreth	Gender	beget;breed;engender		inflects
+ghost	spirit; gave up the ghost: died	ghost	Ghost	The spirit; the soul;spirit
+gin	trap, snare	ginne	Gin	snare;trap
+girdle	belt, sash	girdle girdles girdels girdell	Girdle	belt;band
+glister	shine, glitter	glister glistered	Glister	glitter;shine		inflects
+goad	pointed stick for driving oxen	goade goades goads	Goad	pointed;stick;cattle
+graven	carved	graven	Graven	grave
+habergeon	coat of mail	habergeon habbergions	Habergeon	hauberk;coat of mail;mail
+haft	handle	hafte	Haft	handle
+harrow	toothed frame for breaking up soil	harowes	Harrow	implement;soil;teeth
+hart	male deer	hart harte hartes harts	Hart	stag;deer
+heady	rash, headstrong	headie	Heady	rash;headstrong;willful
+hin	a measure for oil or wine	hin	Hin	measure
+hind	female deer	hinde hindes	Hind	female;deer
+hireling	hired worker	hireling hyreling hirelings	Hireling	hire;wages
+hoised	hoisted	hoised	Hoise	hoist
+holden	held	holden	Holden/Hold	holden
+holpen	helped	holpen holpe	Holpen	help
+homer	a large measure for grain	homer homers	Homer	measure
+host	army	host hostes hoste hosts	Host	number of men gathered for war
+hough	hamstring, cut the leg sinews	hough houghed	Hough	hamstring		inflects
+howbeit	however, nevertheless	howbeit howebeit	Howbeit	nevertheless;however;although
+husbandman	farmer	husbandman husbandmen	Husbandman	farmer;tills
+husbandry	farming, tilled land	husbandrie	Husbandry	farming;tillage;agriculture
+importunity	persistent asking	importunitie	Importunity	urgent;solicitation;importunate
+incontinently	at once, immediately	incontinently	Incontinently	immediately;at once
+instant	urgent, earnest; instantly: earnestly	instant instantly	Instant	urgent;earnest;pressing
+issue	offspring; also a flow (of blood)	issue issues	Issue	progeny;offspring;discharge;flux
+jangling	idle talk	jangling	Jangling	wrangling;babbling;jangle
+jot	the least part	jote	Jot	iota;least
+kine	cows	kine	Kine	cows
+knop	knob, ornamental bud	knop knops knoppes	Knop	knob;bud;button
+laver	basin for washing	laver	Laver	basin;washing
+leaven	yeast	leaven leavened leaveneth	Leaven	ferment;yeast;dough
+lewd	wicked, base	lewde lewdenes lewdnes	Lewd	idle and lawless;bad; vicious
+lien	lain	lien lyen	Lien	p. p. of Lie
+list	wished, chose; listeth: pleases	list listeth listed	List	please;choose;desire
+loins	hips and lower back	loynes loines	Loin	reins;lower;back
+lucre	gain, money	lucre lucres	Lucre	gain;profit;money
+magnifical	magnificent	magnificall	Magnifical	magnificent
+maw	stomach	maw mawe	Maw	stomach
+meat	food	meate meat meates	Meat	Food, in general;anything eaten;flesh of animals used as food
+mete	measure (out)	mete	Mete	To find the quantity;To measure		inflects
+mite	small coin	mite mites	Mite	coin
+mitre	priest's headdress	miter	Miter	head;cap;headdress
+mote	speck	mote	Mote	speck;particle
+munition	fortress	munition munitions	Munition	fortification;stronghold;fortress
+naught	bad, worthless; naughty: wicked	naught naughtie	Naught	bad;worthless;wicked
+nephew	grandson, descendant	nephew nephewe nephewes	Nephew	A grandson or grandchild;lineal descen
+nether	lower	nether nethermost	Nether	lower
+noisome	harmful, deadly	noysome	Noisome	noxious;harmful;destructive
+nought	nothing; set at nought: despised	nought	Nought/Naught	nothing
+occupy	use; trade, do business	occupie occupied occupieth occupiers occupying	Occupy	use;trade;traffic;employ		inflects
+offscouring	refuse, filth	ofscouring	Offscouring	refuse;rejected
+omer	a measure for grain (a tenth of an ephah)	omer omers	Omer	measure
+ouches	settings for gems	ouches	Ouch	socket;setting
+outlandish	foreign	outlandish	Outlandish	foreign
+palsy	paralysis	palsie palsey palsies	Palsy	paralysis
+pate	crown of the head	pate	Pate	head
+peculiar	one's own, specially chosen	peculiar	Peculiar	own;particular
+penny	silver coin, a day's wage	penie peny pence	Penny	coin;denarius
+pilled	peeled	pilled	Pill	To peel; to make
+pitiful	compassionate	pitifull	Pitiful	compassion;tender;merciful
+pottage	thick soup, stew	pottage potage	Pottage	boiled;broth;soup
+prevent	go before, come before	prevent prevented	Prevent	go before;precede;anticipate		inflects
+privily	secretly	privily privilie	Privily	secretly;privately
+privy	secret; privy to: knowing in secret	privie	Privy	secret;private;privity
+proselyte	foreigner who joined the Jewish faith	proselyte proselytes	Proselyte	convert
+psaltery	stringed instrument	psalterie psalteries	Psaltery	instrument
+publican	tax collector	publican publicane publicanes	Publican	collector;taxes
+quaternion	group of four (soldiers)	quaternions	Quaternion	four
+quick	living, alive	quicke quick	Quick	alive;living
+quicken	bring to life, revive	quicken quickened quickeneth quickening	Quicken	alive;revive;life		inflects
+raca	empty fellow, a word of contempt	raca	Raca	worthless;contempt
+raiment	clothing	raiment rayment rayments	Raiment	clothing;garments
+ravin	prey	ravine	Ravin	prey;plunder
+reins	kidneys; inmost mind	reines reynes	Reins	kidneys
+rent	tore; also a tear (in cloth)	rent renteth	Rent	rend;opening
+rude	unskilled	rude	Rude	unskilled;untaught;ignorant
+scrip	small bag	scrip scrippe	Scrip	bag;satchel;wallet
+seethe	boil	seethe seething	Seethe	boil		inflects
+selah	a word in the Psalms, thought to mark a pause	selah	Selah	pause;rest
+shambles	meat market	shambles	Shambles/Shamble	butcher's meat;slaughtering;meat market
+shew	show	shew shewe shewed sheweth shewing shewest shewedst	Shew	show
+shewbread	the loaves set out in the sanctuary	shewbread shewebread	Showbread	bread;loaves
+shekel	a weight of silver, used as money	shekel shekels shekell	Shekel	weight;coin
+sith	since	sith	Sith	since
+skill	know how	skill	Skill	know;understand
+slime	bitumen, pitch	slime slimie	Slime	bitumen;asphalt
+snuffers	trimmers for lamp wicks	snuffers	Snuffer	snuff;candle
+sod	boiled	sod	Sod	seethe
+sodden	boiled	sodden	Sodden	seethe;boiled
+sojourn	stay as a foreigner	sojourne sojourned sojourneth sojourner sojourners	Sojourn	dwell;stranger;temporary		inflects
+soothsayer	fortune-teller	soothsayer soothsayers southsayers soothsaier soothsaiers sothsayers southsaiers	Soothsayer	foretells;predicts
+sop	bit of bread dipped	soppe	Sop	dipped;steeped
+sore	greatly, severely; also painful	sore sorer	Sore	severely;grievously;greatly;painful
+spake	spoke	spake spakest spakedst	Spake	speak
+spikenard	fragrant ointment	spikenard spikenarde	Spikenard	ointment;aromatic
+stablish	establish, make firm	stablish stablished stablisheth stablishing	Stablish	establish		inflects
+straightway	at once	straightway straightwayes	Straightway	immediately;directly
+strake	struck; lowered (a sail)	strake	Strake	strike
+suborned	secretly got (men) to lie	suborned	Suborn	procure;induce;secretly
+suffer	allow; also endure	suffer suffered suffereth sufferest	Suffer	allow;permit;endure
+superscription	inscription	superscription	Superscription	inscription;written or engraved
+sware	swore	sware swarest	Sware	swear
+swaddling	wrapping (a newborn) in bands	swadled swadeling swadling	Swaddle	bind;bands;infant
+tabret	small drum, tambourine	tabret tabrets	Tabret	tabor;drum
+taches	clasps, loops	taches	Tache	catch;loop;button;clasp
+talent	a large weight of silver or gold	talent talents talentes	Talent	weight and denomination of money;a weight and a denomination of money
+tare	tore	tare tarest	Tare	tear		inflects
+tares	weeds among grain	tares	Tare	weed;darnel
+thence	from there; thenceforth: from then on	thence thenceforth	Thence	from that place
+thither	to that place	thither	Thither	to that place
+thitherward	toward that place	thitherward	Thitherward	that place;that direction
+timbrel	tambourine	timbrel timbrels timbrell tymbrell	Timbrel	tabor;tambourine
+tire	dress, adorn (the head)	tire tired tireth	Tire	dress;adorn;attire
+translate	move, carry over	translated	Translate	remove;transfer
+trow	think, suppose	trowe	Trow	believe;think;suppose		inflects
+twain	two	twaine twayne	Twain	two
+unleavened	made without yeast	unleavened	Unleavened	leaven
+unwittingly	without knowing	unwittingly	Unwittingly/Unwitting	ignorantly;without knowledge;unknowingly;unconscious
+usurer	lender at interest	usurer	Usurer	interest;lends
+usury	interest on a loan	usurie usury	Usury	paid, or stipulated to be paid, for a loan;practice of taking interest
+vagabond	wanderer	vagabond vagabonds	Vagabond	wanderer;wandering
+vaunt	boast	vaunt	Vaunt	boast		inflects
+verily	truly	verily	Verily	truly;certainly
+vesture	clothing	vesture vestures	Vesture	garment;garments;clothing
+vex	trouble, torment	vexe vexed vexeth	Vex	trouble;torment;harass;afflict		inflects
+vial	flask, bowl	viall vials	Vial	vessel;bottle;phial
+wax	grow, become	waxe waxed waxen	Wax	grow;become		inflects
+whelp	young of a lion or dog, cub	whelp whelpe whelpes whelps	Whelp	young;cub
+whence	from where	whence	Whence	from what place
+wherefore	why; therefore	wherefore wherfore	Wherefore	why;therefore
+whit	bit (every whit: wholly)	whit	Whit	particle;bit
+whither	to what place, where	whither	Whither	what place
+wimples	shawls	wimples	Wimple	covering
+wist	knew	wist	Wist	know;wit
+wit	to wit: that is to say, namely	wit	Wit	to wit;namely;that is to say
+withal	also, besides; with it	withall withal	Withal	besides;likewise;with
+wont	accustomed	wont	Wont	accustomed;custom
+wot	know	wot wote	Wot	know;wit		inflects
+wroth	angry	wroth	Wroth	Full of wrath
+wrought	worked, made, did	wrought wroughtest	Wrought	work
+yesternight	last night	yesternight	Yesternight	last night
+hither	to this place; hitherto: until now	hither hitherto	Hither	to this place
+hence	from here; henceforth: from now on	hence henceforth	Hence	from this place
+lest	so that not, for fear that	lest	Lest	for fear that;that not
+yea	yes, indeed	yea	Yea	yes;indeed
+nay	no	nay	Nay	no

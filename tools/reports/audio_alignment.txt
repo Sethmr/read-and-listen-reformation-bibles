@@ -1,0 +1,17 @@
+31090 verses timed, 15 needed more than the plain mapping, 0 word timings out of order
+
+NUM 13:33 (track NUM-013, narrated verse 33): one narrated verse covers our 2 verses
+NUM 30:16 (track NUM-030, narrated verse 16): one narrated verse covers our 2 verses
+1SA 20:42 (track 1SA-020, narrated verse 42): one narrated verse covers our 2 verses
+1SA 24:22 (track 1SA-024, narrated verse 22): one narrated verse covers our 2 verses
+1CH 1:25 (track 1CH-001, narrated verse 25): no word timings in the source, words spaced evenly
+JOB 39:30 (track JOB-039, narrated verse 30): one narrated verse covers our 9 verses
+JOB 40:24 (track JOB-040, narrated verse 24): one narrated verse covers our 5 verses
+PSA 143:1 (track PSA-143, narrated verse 1): same word count, 2 word lengths differ; mapped in order
+ECC 4:16 (track ECC-004, narrated verse 16): one narrated verse covers our 2 verses
+ECC 7:29 (track ECC-007, narrated verse 29): one narrated verse covers our 3 verses
+SNG 5:16 (track SNG-005, narrated verse 16): one narrated verse covers our 2 verses
+EZK 1:28 (track EZK-001, narrated verse 28): one narrated verse covers our 2 verses
+DAN 3:30 (track DAN-003, narrated verse 30): one narrated verse covers our 4 verses
+HOS 14:9 (track HOS-014, narrated verse 9): one narrated verse covers our 2 verses
+HAG 2:23 (track HAG-002, narrated verse 23): one narrated verse covers our 2 verses

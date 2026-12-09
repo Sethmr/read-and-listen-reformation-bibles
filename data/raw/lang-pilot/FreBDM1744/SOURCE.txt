@@ -1,0 +1,6 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+FreBDM1744.zip
+  from https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/FreBDM1744.zip
+  sha256 96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628
+  bytes 1739567
+LICENCE-frebdm1744.conf: mods.d/frebdm1744.conf copied out of FreBDM1744.zip

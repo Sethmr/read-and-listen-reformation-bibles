@@ -1,0 +1,98 @@
+{
+ "text": "ita1885",
+ "verses": 31095,
+ "words": 741424,
+ "verses_not_one_to_one": 8,
+ "share_not_one_to_one": 0.00026,
+ "verses_over_510_phonemes": 2,
+ "longest_verse_phonemes": 518,
+ "characters_the_model_drops": {
+  "̪": 33
+ },
+ "words_spoken_much_longer_than_spelt": {
+  "l": 42,
+  "L": 9,
+  "m": 2,
+  "gl": 1,
+  "n": 1
+ },
+ "words_spoken_much_longer_than_spelt_total": 55,
+ "how_words_were_paired": {
+  "one-to-one": 31087,
+  "paired": 8
+ },
+ "words_run_together_by_the_phonemiser": {
+  "tutto quanto -> 1": 6,
+  "vi -> 2": 1,
+  "al seguito -> 1": 1
+ },
+ "words_run_together_total": 8,
+ "words_read_as_another_language": {},
+ "words_read_as_another_language_total": 0,
+ "mismatch_examples": [
+  {
+   "ref": "DEU 1:2",
+   "printed_words": 17,
+   "spoken_words": 17,
+   "how": "paired",
+   "text": "( Vi sono undici giornate da Horeb, per la via del monte di Seir, fino a Cades-barnea).",
+   "phonemes": "( vɪ sˌono ˈundiʧɪ ʤornˈate da ˈɔreb, per la vˈia del mˈonte dɪ seˈir, fˈino a kˈadesbarnˈɛa)."
+  },
+  {
+   "ref": "1SA 25:27",
+   "printed_words": 27,
+   "spoken_words": 26,
+   "how": "paired",
+   "text": "E ora, ecco questo presente, il quale la tua servente ha portato al mio signore, acciocchè sia dato a' fanti che sono al seguito del mio signore.",
+   "phonemes": "e ˈora, ˈɛkːo kwˌesto prezˈɛnte, il kwˈale la tˌʊa servˈɛnte a portˈato al mˌio siɲˈore, aʧːokːˈɛ sˌia dˈato a fˈantɪ ke sˌono alsˈeɡwito del mˌio siɲˈore."
+  },
+  {
+   "ref": "JOB 10:8",
+   "printed_words": 15,
+   "spoken_words": 14,
+   "how": "paired",
+   "text": "Le tue mani mi hanno formato e composto; E tu mi distruggi tutto quanto d'ogn'intorno.",
+   "phonemes": "le tˌʊe mˈanɪ mɪ ˌanno formˈato e kompˈosto; e tʊ mɪ distrˈuʤːɪ tˌʊtːokwˈanto doɲintˈɔrno."
+  },
+  {
+   "ref": "JER 48:31",
+   "printed_words": 24,
+   "spoken_words": 23,
+   "how": "paired",
+   "text": "Perciò, io urlerò per cagion di Moab, darò di gran gridi per cagion di tutto quanto Moab; ei si gemerà per que' di Chir-heres.",
+   "phonemes": "perʧˈɔ, ˈio ʊrleɾˈɔ per kˈaʤon dɪ moˈab, daɾˈɔ dɪ ɡrˈan ɡrˈidɪ per kˈaʤon dɪ tˌʊtːokwˈanto moˈab; ˈɛi sɪ ʤemeɾˈa per kwˈe dɪ kˈirˈɛres."
+  },
+  {
+   "ref": "EZK 35:15",
+   "printed_words": 39,
+   "spoken_words": 38,
+   "how": "paired",
+   "text": "Siccome tu ti sei rallegrato per l'eredità della casa d'Israele, per ciò kera deserta; così ancora io opererò inverso te; tu sarai desolato, o monte di Seir; anzi Edom tutto quanto; e si conoscerà che io sono il Signore.",
+   "phonemes": "sikːˈome tʊ tɪ sˌɛi ralleɡrˈato per lereditˈa dˌella kˈaza dizraˈɛle, per ʧˈɔ kˈɛra dezˈɛrta; kozˈi ankˈora ˈio opereɾˈɔ invˈɛrso tˈe; tʊ saɾˈaɪ dezolˈato, o mˈonte dɪ seˈir; ˈanʦɪ ˈedom tˌʊtːokwˈanto; e sɪ konoʃeɾˈa ke ˈio sˌono il siɲˈore."
+  },
+  {
+   "ref": "MIC 2:12",
+   "printed_words": 42,
+   "spoken_words": 41,
+   "how": "paired",
+   "text": "Per certo, io ti raccoglierò, o Giacobbe, tutto quanto; per certo io radunerò il rimanente d'Israele; io lo metterò insieme, come pecore di Bosra, come una greggia in mezzo della sua mandra; vi sarà una gran calca per la moltitudine degli uomini.",
+   "phonemes": "per ʧˈɛrto, ˈio tɪ rakːoʎeɾˈɔ, o ʤakˈɔbːe, tˌʊtːokwˈanto; per ʧˈɛrto ˈio radʊneɾˈɔ il rimanˈɛnte dizraˈɛle; ˈio lo metːeɾˈɔ insɪˈɛme, kˌome pˈɛkore dɪ bˈɔzra, kˌome ˌʊna ɡrˈeʤːa in mˈɛʣːo dˌella sˌʊa mˈandra; vɪ saɾˌa ˌʊna ɡrˈan kˈalka per la moltitˈudine dˌeʎɪ wˈɔminɪ."
+  },
+  {
+   "ref": "MAT 18:25",
+   "printed_words": 31,
+   "spoken_words": 30,
+   "how": "paired",
+   "text": "E non avendo egli da pagare, il suo signore comandò kegli, e la sua moglie, e i suoi figliuoli, e tutto quanto avea, fosse venduto, e che il debito fosse pagato.",
+   "phonemes": "e non avˈɛndo ˌeʎɪ da paɡˈare, il sˌʊo siɲˈore komandˈɔ kˈeʎɪ, e la sˌʊa mˈoʎe, e i sʊˌɔi fiʎʊˈɔlɪ, e tˌʊtːokwˈanto avˈɛa, fˈosse vendˈuto, e ke il dˈebito fˈosse paɡˈato."
+  },
+  {
+   "ref": "JHN 9:34",
+   "printed_words": 19,
+   "spoken_words": 18,
+   "how": "paired",
+   "text": "Essi risposero, e gli dissero: Tu sei tutto quanto nato in peccati, e ci ammaestri! E lo cacciarono fuori.",
+   "phonemes": "ˌɛSɪ rispˈɔzero, e ʎɪ dˈiSero: tʊ sˌɛi tˌʊtːokwˈanto nˈato in pekːˈatɪ, e ʧɪ ammaˈɛstrɪ! e lo kaʧːˈarono fʊˈorɪ."
+  }
+ ]
+}

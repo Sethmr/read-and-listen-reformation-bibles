@@ -1,0 +1,2086 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ highlight": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resaltado %@"
+          }
+        }
+      }
+    },
+    "%@ theme": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tema %@"
+          }
+        }
+      }
+    },
+    "%@ typeface": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tipo de letra %@"
+          }
+        }
+      }
+    },
+    "%@, and %@, page %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, y %@, página %lld de %lld"
+          }
+        }
+      }
+    },
+    "%@, page %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, página %@"
+          }
+        }
+      }
+    },
+    "%@, page %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, página %lld de %lld"
+          }
+        }
+      }
+    },
+    "%@, pages %lld and %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, páginas %lld y %lld de %lld"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld días"
+          }
+        }
+      }
+    },
+    "%lld days ahead": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lleva %lld días de adelanto"
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld minutos"
+          }
+        }
+      }
+    },
+    "%lld minutes left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quedan %lld minutos"
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld de %lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld readings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld de %lld lecturas"
+          }
+        }
+      }
+    },
+    "%lld percent through the book": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Al %lld por ciento del libro"
+          }
+        }
+      }
+    },
+    "%lld verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld versículo"
+          }
+        }
+      }
+    },
+    "%lld verses": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld versículos"
+          }
+        }
+      }
+    },
+    "%lld verses, showing the first %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld versículos, se muestran los primeros %lld"
+          }
+        }
+      }
+    },
+    "1 day ahead": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lleva 1 día de adelanto"
+          }
+        }
+      }
+    },
+    "1 minute left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Queda 1 minuto"
+          }
+        }
+      }
+    },
+    "A few psalms and a chapter of Proverbs each day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unos salmos y un capítulo de Proverbios cada día."
+          }
+        }
+      }
+    },
+    "A notice on this device at this time, naming your next readings. None comes on a day you have already read in this plan.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un aviso en este dispositivo a esta hora, con sus próximas lecturas. No llega ningún aviso el día en que ya haya leído en este plan."
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acerca de"
+          }
+        }
+      }
+    },
+    "Add bookmark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agregar marcador"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Atrás"
+          }
+        }
+      }
+    },
+    "Back one verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retroceder un versículo"
+          }
+        }
+      }
+    },
+    "Back to the reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Volver a la lectura"
+          }
+        }
+      }
+    },
+    "Bible order": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Orden bíblico"
+          }
+        }
+      }
+    },
+    "Black": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Negro"
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Azul"
+          }
+        }
+      }
+    },
+    "Bookmarked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Con marcador"
+          }
+        }
+      }
+    },
+    "Bookmarks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcadores"
+          }
+        }
+      }
+    },
+    "Bookmarks, highlights and my notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcadores, resaltados y mis notas"
+          }
+        }
+      }
+    },
+    "Books": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Libros"
+          }
+        }
+      }
+    },
+    "Build %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compilación %@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cannot listen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede escuchar"
+          }
+        }
+      }
+    },
+    "Chapter %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo %lld"
+          }
+        }
+      }
+    },
+    "Chapter %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo %lld de %lld"
+          }
+        }
+      }
+    },
+    "Chapter %lld of %lld in %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo %lld de %lld de %@"
+          }
+        }
+      }
+    },
+    "Check the spelling or try other words.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revise la ortografía o pruebe otras palabras."
+          }
+        }
+      }
+    },
+    "Clear search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Borrar búsqueda"
+          }
+        }
+      }
+    },
+    "Close player": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerrar reproductor"
+          }
+        }
+      }
+    },
+    "Close the app and open it again. If this keeps happening, delete the app and install it again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cierre la aplicación y vuelva a abrirla. Si esto sigue ocurriendo, elimine la aplicación e instálela de nuevo."
+          }
+        }
+      }
+    },
+    "Coming up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Próximos días"
+          }
+        }
+      }
+    },
+    "Compact": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compacto"
+          }
+        }
+      }
+    },
+    "Controls hidden": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Controles ocultos"
+          }
+        }
+      }
+    },
+    "Controls shown": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Controles visibles"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Copiar"
+          }
+        }
+      }
+    },
+    "Could not start playing. Try again when other audio has stopped.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo iniciar la reproducción. Inténtelo de nuevo cuando termine el otro audio."
+          }
+        }
+      }
+    },
+    "Daily reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recordatorio diario"
+          }
+        }
+      }
+    },
+    "Day %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Día %lld"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar nota"
+          }
+        }
+      }
+    },
+    "Delete this note?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar esta nota?"
+          }
+        }
+      }
+    },
+    "Deleting the app also removes your bookmarks, highlights and notes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Al eliminar la aplicación también se borran sus marcadores, resaltados y notas."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Double-tap for verse options.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque dos veces para ver las opciones del versículo."
+          }
+        }
+      }
+    },
+    "Edit your note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Editar su nota"
+          }
+        }
+      }
+    },
+    "End of chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fin del capítulo"
+          }
+        }
+      }
+    },
+    "Every day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los días"
+          }
+        }
+      }
+    },
+    "Every reading ticked in this plan is cleared.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se borran todas las lecturas marcadas en este plan."
+          }
+        }
+      }
+    },
+    "Finished": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminado"
+          }
+        }
+      }
+    },
+    "Finished on %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminado el %@."
+          }
+        }
+      }
+    },
+    "Flowing text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto continuo"
+          }
+        }
+      }
+    },
+    "Following": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En curso"
+          }
+        }
+      }
+    },
+    "Following %lld plans": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld planes en curso"
+          }
+        }
+      }
+    },
+    "Forward one verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avanzar un versículo"
+          }
+        }
+      }
+    },
+    "From Genesis to Revelation, a few chapters a day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De Génesis a Apocalipsis, unos capítulos al día."
+          }
+        }
+      }
+    },
+    "Go to %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ir a %@"
+          }
+        }
+      }
+    },
+    "Go to the verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ir al versículo"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verde"
+          }
+        }
+      }
+    },
+    "Hide controls": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ocultar controles"
+          }
+        }
+      }
+    },
+    "Highlights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resaltados"
+          }
+        }
+      }
+    },
+    "If you use iCloud, your bookmarks, highlights and notes are kept in your own iCloud, so a new device gets them back. Manu Games cannot read them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si usa iCloud, sus marcadores, resaltados y notas se guardan en su propio iCloud, así que un dispositivo nuevo los recupera. Manu Games no puede leerlos."
+          }
+        }
+      }
+    },
+    "If you use iCloud, your bookmarks, highlights and notes are kept there and come back when the app is installed again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si usa iCloud, sus marcadores, resaltados y notas se guardan allí y vuelven cuando se instala de nuevo la aplicación."
+          }
+        }
+      }
+    },
+    "In the beginning God created the heaven and the earth.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En el principio creó Dios los cielos y la tierra."
+          }
+        }
+      }
+    },
+    "Justified": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Justificado"
+          }
+        }
+      }
+    },
+    "Keep screen on": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mantener pantalla encendida"
+          }
+        }
+      }
+    },
+    "Larger text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto más grande"
+          }
+        }
+      }
+    },
+    "Layout": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Disposición"
+          }
+        }
+      }
+    },
+    "Licences": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Licencias"
+          }
+        }
+      }
+    },
+    "Line spacing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Interlineado"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar"
+          }
+        }
+      }
+    },
+    "Listen from here": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar desde aquí"
+          }
+        }
+      }
+    },
+    "Listening could not start here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo iniciar la narración aquí."
+          }
+        }
+      }
+    },
+    "Listening is not available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración no está disponible."
+          }
+        }
+      }
+    },
+    "M'Cheyne's calendar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El calendario de M’Cheyne"
+          }
+        }
+      }
+    },
+    "Mark as done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcar como leída"
+          }
+        }
+      }
+    },
+    "Mark as not done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcar como no leída"
+          }
+        }
+      }
+    },
+    "Matthew to Revelation in three months.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De Mateo a Apocalipsis en tres meses."
+          }
+        }
+      }
+    },
+    "Matthew, Mark, Luke and John in a month.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mateo, Marcos, Lucas y Juan en un mes."
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más"
+          }
+        }
+      }
+    },
+    "More plans": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más planes"
+          }
+        }
+      }
+    },
+    "My note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mi nota"
+          }
+        }
+      }
+    },
+    "My note on %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mi nota sobre %@"
+          }
+        }
+      }
+    },
+    "My notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mis notas"
+          }
+        }
+      }
+    },
+    "My notes, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mis notas, %@"
+          }
+        }
+      }
+    },
+    "New Testament": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nuevo Testamento"
+          }
+        }
+      }
+    },
+    "Newest first": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más recientes primero"
+          }
+        }
+      }
+    },
+    "Next chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo siguiente"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noche"
+          }
+        }
+      }
+    },
+    "No bookmarks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin marcadores"
+          }
+        }
+      }
+    },
+    "No highlights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin resaltados"
+          }
+        }
+      }
+    },
+    "No notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin notas"
+          }
+        }
+      }
+    },
+    "No results for “%@”": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin resultados para “%@”"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not bookmarked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin marcador"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aceptar"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desactivado"
+          }
+        }
+      }
+    },
+    "Old Testament": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Antiguo Testamento"
+          }
+        }
+      }
+    },
+    "Open Books, to choose a book and chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Libros, para elegir un libro y un capítulo"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Configuración"
+          }
+        }
+      }
+    },
+    "Open readings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lecturas pendientes"
+          }
+        }
+      }
+    },
+    "Opens Books, to choose a book and chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre Libros, para elegir un libro y un capítulo"
+          }
+        }
+      }
+    },
+    "Opens the reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la lectura"
+          }
+        }
+      }
+    },
+    "Order": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Orden"
+          }
+        }
+      }
+    },
+    "Paper": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Papel"
+          }
+        }
+      }
+    },
+    "Partly done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leída en parte"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pausar"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En pausa"
+          }
+        }
+      }
+    },
+    "Paused. Readings are not ticked by themselves while a plan is paused; you can still tick them here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En pausa. Las lecturas no se marcan solas mientras el plan está en pausa; aquí puede marcarlas usted."
+          }
+        }
+      }
+    },
+    "Plan finished": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plan terminado"
+          }
+        }
+      }
+    },
+    "Plan options": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones del plan"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproducir"
+          }
+        }
+      }
+    },
+    "Playing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproduciendo"
+          }
+        }
+      }
+    },
+    "Press and hold a verse, then choose Add bookmark.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mantenga presionado un versículo y elija Agregar marcador."
+          }
+        }
+      }
+    },
+    "Press and hold a verse, then choose My note.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mantenga presionado un versículo y elija Mi nota."
+          }
+        }
+      }
+    },
+    "Press and hold a verse, then pick a colour.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mantenga presionado un versículo y elija un color."
+          }
+        }
+      }
+    },
+    "Previous chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo anterior"
+          }
+        }
+      }
+    },
+    "Psalms and Proverbs in a month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salmos y Proverbios en un mes"
+          }
+        }
+      }
+    },
+    "Reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leyendo"
+          }
+        }
+      }
+    },
+    "Reading %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leyendo %@"
+          }
+        }
+      }
+    },
+    "Reading plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plan de lectura"
+          }
+        }
+      }
+    },
+    "Reading plans": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Planes de lectura"
+          }
+        }
+      }
+    },
+    "Reading settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones de lectura"
+          }
+        }
+      }
+    },
+    "Relaxed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Amplio"
+          }
+        }
+      }
+    },
+    "Reminders are off in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los recordatorios están desactivados en Configuración."
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar"
+          }
+        }
+      }
+    },
+    "Remove bookmark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar marcador"
+          }
+        }
+      }
+    },
+    "Remove highlight": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar resaltado"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reanudar"
+          }
+        }
+      }
+    },
+    "Robert Murray M'Cheyne's plan of 1842: four readings a day, the Old Testament once and the New Testament and Psalms twice in a year.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El plan de Robert Murray M’Cheyne de 1842: cuatro lecturas al día; el Antiguo Testamento una vez y el Nuevo Testamento y los Salmos dos veces en un año."
+          }
+        }
+      }
+    },
+    "Rose": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rosa"
+          }
+        }
+      }
+    },
+    "Sample text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto de muestra"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardados"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Search is not working": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La búsqueda no funciona"
+          }
+        }
+      }
+    },
+    "Search my notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar en mis notas"
+          }
+        }
+      }
+    },
+    "Search the Bible": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar en la Biblia"
+          }
+        }
+      }
+    },
+    "Searching": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscando"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seleccionado"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir"
+          }
+        }
+      }
+    },
+    "Share all notes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir todas las notas"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar"
+          }
+        }
+      }
+    },
+    "Show controls": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar controles"
+          }
+        }
+      }
+    },
+    "Size %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tamaño %lld"
+          }
+        }
+      }
+    },
+    "Sleep timer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Temporizador"
+          }
+        }
+      }
+    },
+    "Sleep timer: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Temporizador: %@"
+          }
+        }
+      }
+    },
+    "Smaller text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto más pequeño"
+          }
+        }
+      }
+    },
+    "Speed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad"
+          }
+        }
+      }
+    },
+    "Speed %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad %@"
+          }
+        }
+      }
+    },
+    "Speed %@, sleep timer %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad %@, temporizador %@"
+          }
+        }
+      }
+    },
+    "Speed: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad: %@"
+          }
+        }
+      }
+    },
+    "Start again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar de nuevo"
+          }
+        }
+      }
+    },
+    "Start at January 1": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar el 1 de enero"
+          }
+        }
+      }
+    },
+    "Start this plan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar este plan"
+          }
+        }
+      }
+    },
+    "Start this plan again?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Empezar de nuevo este plan?"
+          }
+        }
+      }
+    },
+    "Start with today's readings (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar con las lecturas de hoy (%@)"
+          }
+        }
+      }
+    },
+    "Stop following": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dejar el plan"
+          }
+        }
+      }
+    },
+    "Stop following this plan?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Dejar este plan?"
+          }
+        }
+      }
+    },
+    "Tap the middle of the page to hide or show the controls.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque el centro de la página para ocultar o mostrar los controles."
+          }
+        }
+      }
+    },
+    "The Bible text could not be opened.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo abrir el texto de la Biblia."
+          }
+        }
+      }
+    },
+    "The Bible text could not be read. Close the app and open it again, then search once more.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo leer el texto de la Biblia. Cierre la aplicación, vuelva a abrirla y busque otra vez."
+          }
+        }
+      }
+    },
+    "The New Testament in 90 days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El Nuevo Testamento en 90 días"
+          }
+        }
+      }
+    },
+    "The controls stay on screen while VoiceOver or Switch Control is on.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los controles permanecen en pantalla mientras VoiceOver o Control por botón estén activados."
+          }
+        }
+      }
+    },
+    "The credits are missing from this copy of the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faltan los créditos en esta copia de la aplicación."
+          }
+        }
+      }
+    },
+    "The first days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los primeros días"
+          }
+        }
+      }
+    },
+    "The four Gospels in 30 days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los cuatro Evangelios en 30 días"
+          }
+        }
+      }
+    },
+    "The licence texts are missing from this copy of the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faltan los textos de las licencias en esta copia de la aplicación."
+          }
+        }
+      }
+    },
+    "The narration is a synthetic voice, not a person reading.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración es una voz sintética, no una persona leyendo."
+          }
+        }
+      }
+    },
+    "The plan and every reading ticked in it are removed. You can start it again at any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se quitan el plan y todas las lecturas marcadas en él. Puede empezarlo de nuevo cuando quiera."
+          }
+        }
+      }
+    },
+    "The recording for this passage is missing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Falta la grabación de este pasaje."
+          }
+        }
+      }
+    },
+    "The whole Bible in a year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toda la Biblia en un año"
+          }
+        }
+      }
+    },
+    "There is no recording for this chapter.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay grabación para este capítulo."
+          }
+        }
+      }
+    },
+    "There is no schedule to keep. The plan counts the readings you finish, by reading or by listening, whenever you do them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay horario que cumplir. El plan cuenta las lecturas que usted termina, leyendo o escuchando, cuando las haga."
+          }
+        }
+      }
+    },
+    "This book has no recording.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este libro no tiene grabación."
+          }
+        }
+      }
+    },
+    "This chapter could not be read. Reinstalling the app restores the text.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo leer este capítulo. Al reinstalar la aplicación se recupera el texto."
+          }
+        }
+      }
+    },
+    "This plan is not in this version of the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este plan no está en esta versión de la aplicación."
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hora"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letra"
+          }
+        }
+      }
+    },
+    "Type words to find, or a reference such as john 3:16, 1 cor 13 or ps 23. Add * to match word endings, as in lov*.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escriba palabras para buscar, o una referencia como juan 3:16, 1 co 13 o sal 23. Agregue * para incluir otras terminaciones, como en am*."
+          }
+        }
+      }
+    },
+    "Typeface": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tipo de letra"
+          }
+        }
+      }
+    },
+    "Verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo"
+          }
+        }
+      }
+    },
+    "Verse %lld, continued. %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo %lld, continuación. %@"
+          }
+        }
+      }
+    },
+    "Verse %lld. %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo %lld. %@"
+          }
+        }
+      }
+    },
+    "Verse numbers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Números de versículo"
+          }
+        }
+      }
+    },
+    "Verse options": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones del versículo"
+          }
+        }
+      }
+    },
+    "Verse per line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo por línea"
+          }
+        }
+      }
+    },
+    "Verses": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículos"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versión %@"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versión %@ (%@)"
+          }
+        }
+      }
+    },
+    "Words, or a reference like jn 3:16": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Palabras o una referencia como jn 3:16"
+          }
+        }
+      }
+    },
+    "Write a note on this verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escriba una nota sobre este versículo"
+          }
+        }
+      }
+    },
+    "Yellow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Amarillo"
+          }
+        }
+      }
+    },
+    "Your note on %@ will be removed. This cannot be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se eliminará su nota sobre %@. Esto no se puede deshacer."
+          }
+        }
+      }
+    },
+    "bookmarked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "con marcador"
+          }
+        }
+      }
+    },
+    "has my note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "con mi nota"
+          }
+        }
+      }
+    },
+    "highlighted %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "resaltado en %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,17 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+GEN	25	18	g	text	He meaneth that his lot fell to dwell among his brethren as the Angel promised, Chap. 16. 12.	claude-p1	25
+GEN	25	22	h	text	That is, with child, seeing one shall destroy another.	claude-p1	25
+GEN	25	22	i	text	For that is the onely refuge in all our miseries.	claude-p1	25
+GEN	25	32	k	text	The reprobate esteeme not Gods benefits, except they feele them presently, and therefore they preferre present pleasures.	claude-p1 unsure: benefits, preferre	25
+GEN	25	33	l	text	Thus the wicked preferre their worldly commodities to Gods spirituall graces: but the children of God doe the contrary.	claude-p1	25
+GEN	26	1	a	text	In the land of Canaan.	claude-p1	25
+GEN	26	2	b	text	Gods prouidence alwayes watcheth to direct the wayes of his children.	claude-p1 unsure: alwayes	25
+GEN	26	5	c	text	He commendeth Abrahams obedience, because Izhak should be the more ready to follow the like. for as God made this promise of his free mercy, so doth the confirmation thereof proceed of the same fountaine.	claude-p1	25
+GEN	26	7	d	text	Whereby we see that feare and distrust is found in the most faithfull.	claude-p1	25
+GEN	26	8	e	text	Or shewing some familiar signe of loue, whereby it might be knowen that she was his wife.	claude-p1	25
+GEN	26	10	f	text	In all ages men were perswaded that Gods vengeance should light vpon wedlocke breakers.	claude-p1	25
+GEN	26	14	g	text	The malicious enuy alwayes the graces of God in others.	claude-p1	25
+GEN	26	17	h	text	The Ebrew word signifieth a flood, or valley, where water at any time runneth.	claude-p1	25
+GEN	26	24	i	text	God assureth Izhak against all feare, by rehearsing the promise made to Abraham.	claude-p1	25
+# GEN 26 7 d / 26 8 e: the body shows one letter only, "d" before "sporting" in 26:8, and none in 26:7; packet verses kept (d fits 26:7, e fits "sporting")
+# not on page: GEN 25 17 f, GEN 26 25 k

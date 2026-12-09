@@ -1,0 +1,29 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+SNG	3	1	a	text	The Church by night, that is in troubles, seeketh to Christ, but is not incontinently heard.	claude-p1	461
+SNG	3	2	b	text	Shewing that although we be not heard at the first, yet we must still continue in prayer, till we feele comfort.	claude-p1	461
+SNG	3	3	c	text	Which declareth, that we must seeke vnto all of whom we hope to haue any succour.	claude-p1 unsure: whom we	461
+SNG	3	5	d	text	Reade Chap. 2, 7.	claude-p1	461
+SNG	3	6	e	text	This is referred to the Church of Israel, which was led by the wildernes fortie yeeres.	claude-p1	461
+SNG	3	7	f	text	By the bed is meant the Temple which Salomon made.	claude-p1	461
+SNG	3	8	g	text	He alludeth to the watch which kept the Temple.	claude-p1	461
+SNG	3	11	h	text	All ye that are of the number of the faithfull.	claude-p1	461
+SNG	3	11	i	text	Christ become man was crowned by the loue of God with the glorious crowne of his diuinity.	claude-p1	461
+SNG	4	1	a	text	Because Christ delighteth in his Church, he commendeth all that is in her.	claude-p1	461
+SNG	4	1	b	text	He hath respect to the multitude of the faithfull, which are many in number.	claude-p1	461
+SNG	4	5	c	text	Wherein are knowledge and zeale two precious iewels.	claude-p1	461
+SNG	4	8	d	text	Christ promiseth his Church to call his faithfull from all the corners of the world.	claude-p1	461
+SNG	4	9	e	text	Christ calleth his Church sister, in respect that he had taken the flesh of man.	claude-p1	461
+SNG	4	9	f	text	In that he made his Church beautifull and rich, he loued his gifts in her	claude-p1	461
+SNG	4	11	g	text	Because of thy confession and thankesgiuing.	claude-p1	461
+SNG	4	15	h	text	The Church confesseth that all her glory and beauty commeth of Christ, who is the true fountaine of all grace.	claude-p1	461
+SNG	4	16	i	text	She desireth Christ to comfort her, and to powre the graces of his Spirit vpon her, which Spirit is meant by the North and South wind.	claude-p1	461
+SNG	5	1	a	text	The garden signifieth the kingdome of Christ, where he prepareth the banket for his elect.	claude-p1	461
+SNG	5	2	b	text	The spouse saith that shee is troubled with the cares of worldly things, which is meant by sleeping.	claude-p1	461
+SNG	5	2	c	text	Declaring the long patience of the Lord toward sinners.	claude-p1	461
+SNG	5	3	d	text	The spouse confesseth her nakednesse, and that of her selfe she hath nothing, or seeing that she is once made cleane, she promiseth not to defile her selfe againe.	claude-p1	461
+SNG	5	7	f	text	These are the false teachers, whiche wounde the conscience with their traditions.	claude-p1 cut: all but These from 1561 (margin torn; 1561 spelling kept)	461
+SNG	5	9	h	text	Thus say thei of Ierusalem.	claude-p1 cut: all from 1561 (margin torn; 1561 spelling kept)	461
+# margin prints SNG 3 11 i as "f" (the Bible text has i)
+# page torn at the lower right margin: the Isaiah 1 notes of a later leaf show through the hole
+# unreadable: SNG 5 5 e (margin torn), SNG 5 8 g (margin torn), SNG 5 11 i (margin torn) (read in 1594, w1594-509; the verse 5:8 shows no g letter, but the keys run e f h i unshifted)
+# not on page: SNG 2 17 k

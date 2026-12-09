@@ -1,0 +1,44 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+ISA	21	11	p	text	A mountaine of the Idumeans.	claude-p1	475
+ISA	21	12	q	text	He describeth the vnquietnes of the people of Dumah, who were night and day in feare of their enemies, and euer ran to and fro to enquire newes.	claude-p1	475
+ISA	21	13	r	text	For feare, the Arabians shall flee into the woods, and he appointeth what way they shall take.	claude-p1	475
+ISA	21	14	f	k	s	claude-p1	475
+ISA	21	14	s	text	Signifying, that for feare they shall not tary to eat nor drinke.	claude-p1	475
+ISA	21	16	t	text	He appointeth them respite for one yeere only, and then they should be destroyed.	claude-p1	475
+ISA	21	16	u	text	Reade Chap. 16. 14.	claude-p1	475
+ISA	21	17	x	text	Which was the name of a people of Arabia: and by the horrible destruction of all these nations, he teacheth the Iewes that there is no place for refuge or to escape Gods wrath, but onely to remaine in his Church, and to liue in his feare.	claude-p1	475
+ISA	22	1	a	text	Meaning, Iudea, which was compassed about with mountaines, and was called the valley of visions, because of the Prophets, which were alwayes there, whom they named Seers.	claude-p1	475
+ISA	22	1	b	text	He speaketh to Ierusalem, whose inhabitants were fled vp to the house tops for feare of their enemies.	claude-p1	475
+ISA	22	2	c	text	Which wast wont to be full of people and ioy.	claude-p1	475
+ISA	22	2	d	text	But for hunger.	claude-p1	475
+ISA	22	3	e	text	And led into captiuity.	claude-p1	475
+ISA	22	3	f	text	Which haue fled from other places to Ierusalem for succour.	claude-p1	475
+ISA	22	4	g	text	Hee sheweth what is the duety of the godly, when Gods plagues hang ouer the Church, and especially of the ministers, Ierem. 9. 1.	claude-p1	475
+ISA	22	5	h	text	That is, the shout of the enemies whom God had appointed to destroy the city.	claude-p1	475
+ISA	22	6	i	text	He putteth them in minde how God deliuered them once from Saneherib, who brought the Persians and Cyrenians with him, that they might by returning to God auoyde that great plague which they should els suffer by Nebuchadnezzar.	claude-p1	475
+ISA	22	8	k	text	The secret place where the armour was: to wit, in the house of the forest, 1. King 7. 2.	claude-p1	475
+ISA	22	9	l	text	Ye fortified the ruinous places which were neglected in time of peace: meaning, the whole City, and the City of Dauid, which was within the compasse of the other.	claude-p1	475
+ISA	22	10	m	text	Either to pull downe such as might hurt, or else to know what men they were able to make.	claude-p1	475
+ISA	22	11	n	text	To prouide if neede should be of water.	claude-p1	475
+ISA	22	11	o	text	To God that made Ierusalem, that is, they trusted more in these worldly meanes, then in God.	claude-p1	475
+ISA	22	13	p	text	In stead of repentance ye were ioyfull and made great cheere, contemning the admonitions of the Prophets, saying, Let vs eate and drinke, for our Prophets say, that wee shall die to morow.	claude-p1	475
+ISA	22	15	q	text	Because the Ebrew word doeth also signifie one that doeth nourish and cherish, there are of the learned that thinke that this wicked man did nourish secret friendship with the Assyrians and Egyptians to betray the Church, and to prouide for himselfe against all dangers: in the meane season he packt craftily, and gat of the best offices into his hand vnder Hezekiah, euer aspiring to the highest.	claude-p1	475
+ISA	22	16	r	text	Meaning, that hee was a stranger, and came vp of nothing.	claude-p1	475
+ISA	22	16	s	text	Whereas hee thought to make his name immortall by his famous sepulchre, he died most miserably among the Assyrians.	claude-p1	475
+ISA	22	18	t	text	Signifying, that whatsoeuer dignitie the wicked attaine vnto, at length it will turne to the shame of those princes, by whom they are preferred.	claude-p1	475
+ISA	22	20	u	text	To be steward againe, out of the which office hee had beene put, by the craft of Shebna.	claude-p1	475
+ISA	22	22	x	text	I will commit vnto him the full charge and gouernement of the kings house.	claude-p1	475
+ISA	22	23	y	text	I will establish him, and confirme him in his office: of this phrase, reade Ezra, 9. 9.	claude-p1	475
+ISA	22	24	z	text	Meaning, that both small and great that shall come of Eliakim, shall haue prayse and glory by his faithfull officer.	claude-p1	475
+ISA	22	25	a	text	Hee meaneth Shebna, who in mans iudgement should neuer haue fallen.	claude-p1	475
+ISA	23	1	a	text	Reade Chap. 13. 1.	claude-p1	475
+ISA	23	1	b	text	Ye of Cilicia that come thither for marchandise.	claude-p1	475
+ISA	23	1	c	text	Tyrus is destroyed by Nebuchadnezzar.	claude-p1	475
+ISA	23	1	d	text	By Chittim they meant all the yles and countreyes westward from Palestina.	claude-p1	475
+ISA	23	1	e	text	All men know of this destruction.	claude-p1	475
+ISA	23	2	f	text	Haue haunted thee, and enriched thee.	claude-p1	475
+ISA	23	3	g	text	Meaning, the corne of Egypt, which was fedde by the ouerflowing of Nilus.	claude-p1	475
+ISA	23	4	h	text	That is, Tyrus, which was the chiefe port of the sea.	claude-p1	475
+ISA	23	4	i	text	I haue no people left in me, and am as a barren woman that neuer had childe.	claude-p1	475
+# ISA 21 14: staging keys the note "f"; the page prints a long s (body "forth s water"), so renamed to s
+# not on page: ISA 21 10 n, ISA 21 11 o, ISA 23 5 k

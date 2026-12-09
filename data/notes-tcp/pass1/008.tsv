@@ -1,0 +1,25 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+GEN	1	20	p	text	As fish and wormes which slide, swimme, or creepe.	claude-p1 cut: As fish, wor-, sli- from 1561	8
+GEN	1	21	q	text	The fish and foules had both one beginning, wherein we see that nature giueth place to Gods will, forasmuch as the one sort is made to flie aboue in the ayre, and the other to swimme beneath in the water.	claude-p1 unsure: aboue	8
+GEN	1	22	r	text	That is, by the vertue of his word he gaue power to his creatures to ingender.	claude-p1	8
+GEN	1	26	s	text	God commanded the water and the earth to bring foorth other creatures: but of man he saith, Let vs make: signifying, that God taketh counsel with his wisdome and vertue, purposing to make an excellent worke aboue all the rest of his creation.	claude-p1 cut: all after creatures except man, signifying, taketh, his, ver- from 1561	8
+GEN	1	26	t	text	This image and licknes of God in man is expounded. Ephes. 4. 24. Where it is writen, that man was created after God in righteousnes and true holines meaning by these two wordes all perfection, as wisdome, trueth, innocentie, power, etc.	claude-p1 cut: all but innocentie, power from 1561 (1561 spelling kept)	8
+GEN	1	28	u	text	The propagation of man is the blessing of God, Psal. 128.	claude-p1	8
+GEN	1	29	x	text	Gods great liberalitie to man, taketh away all excuse of his ingratitude.	claude-p1	8
+GEN	2	1	a	text	That is, the innumerable abundance of creatures in heauen and earth.	claude-p1 cut: earth from 1561	8
+GEN	2	2	b	text	For he had now finished his creation, but his prouidence still watcheth ouer his creatures, and gouerneth them.	claude-p1	8
+GEN	2	3	c	text	Appointed it to be kept holy, that man might therein consider the excellencie of his works and Gods goodnesse toward him.	claude-p1	8
+GEN	2	5	d	text	God onely openeth the heauens and shutteth them, he sendeth drought and raine according to his good pleasure.	claude-p1	8
+GEN	2	7	e	text	Hee sheweth whereof mans body was created, to the intent that man should not glorie in the excellencie of his owne nature.	claude-p1 unsure: owne	8
+GEN	2	8	f	text	This was the name of a place, as some thinke in Mesopotamia most pleasant and abundant in all things.	claude-p1	8
+GEN	2	9	g	text	Which was a signe of the life receiued of God.	claude-p1	8
+GEN	2	9	h	text	That is, of miserable experience, which came by disobeying God.	claude-p1	8
+GEN	2	11	i	text	Which Hauilah is a countrey ioyning to Persia Eastward, and enclineth toward the West.	claude-p1	8
+GEN	2	15	k	text	God would not haue man idle, though as yet there was no need to labour.	claude-p1	8
+GEN	2	16	l	text	So that man might know there was a soueraigne Lord, to whom he owed obedience.	claude-p1	8
+GEN	2	17	m	text	By this death hee meaneth the separation of man from God, who is our life and chiefe felicity: and also that our disobedience is the cause thereof.	claude-p1	8
+GEN	2	19	n	text	By mouing them to come and submit themselues to Adam.	claude-p1	8
+GEN	2	22	o	text	Signifying that mankind was perfite, when the woman was created, which before was like an vnperfit building.	claude-p1	8
+GEN	2	24	p	text	So that mariage requireth a greater duety of vs toward our wiues then otherwise wee are bound to shew to our parents.	claude-p1	8
+GEN	2	25	q	text	For before sinne entred, all things were honest and comely.	claude-p1	8
+# not on page: GEN 3 1 a, GEN 3 1 b

@@ -1,0 +1,759 @@
+{
+  "id": "reinavalera",
+  "language": "es",
+  "edition": "Reina-Valera 1865",
+  "notChecked": "Every Spanish word in this file (book names, abbreviations, aliases, spoken forms, headings, ordinals, attribution, store title) was written by an Opus agent on 2026-12-08 and has NOT been checked by a native speaker. The agent's own doubts are listed under \"doubts\".",
+  "source": {
+    "module": "SpaRV1865",
+    "sha256": "8bd10ab11a415447302fd08796fd46ccce01d64c06ada7174159ef00a21c5596",
+    "line": "CrossWire SWORD module SpaRV1865, version 1.1 (public domain)"
+  },
+  "expect": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31098
+  },
+  "clean": {
+    "strip": [
+      "¶",
+      "[",
+      "]"
+    ],
+    "replace": [],
+    "rules": []
+  },
+  "psalmTitles": "chapter",
+  "fixes": [],
+  "index": {
+    "searchFold": "accents",
+    "modernLetters": false,
+    "ordinals": {
+      "1": "1",
+      "primera": "1",
+      "primer": "1",
+      "primero": "1",
+      "1ra": "1",
+      "1ro": "1",
+      "1er": "1",
+      "1era": "1",
+      "1a": "1",
+      "1o": "1",
+      "i": "1",
+      "2": "2",
+      "segunda": "2",
+      "segundo": "2",
+      "2da": "2",
+      "2do": "2",
+      "2a": "2",
+      "2o": "2",
+      "ii": "2",
+      "3": "3",
+      "tercera": "3",
+      "tercer": "3",
+      "tercero": "3",
+      "3ra": "3",
+      "3ro": "3",
+      "3er": "3",
+      "3era": "3",
+      "3a": "3",
+      "3o": "3",
+      "iii": "3"
+    }
+  },
+  "books": {
+    "GEN": {
+      "name": "Génesis",
+      "abbrev": "Gn",
+      "aliases": [
+        "gen",
+        "gn",
+        "ge",
+        "gns"
+      ]
+    },
+    "EXO": {
+      "name": "Éxodo",
+      "abbrev": "Éx",
+      "aliases": [
+        "ex",
+        "exo",
+        "exod"
+      ]
+    },
+    "LEV": {
+      "name": "Levítico",
+      "abbrev": "Lv",
+      "aliases": [
+        "lv",
+        "lev",
+        "le"
+      ]
+    },
+    "NUM": {
+      "name": "Números",
+      "abbrev": "Nm",
+      "aliases": [
+        "nm",
+        "num",
+        "nu"
+      ]
+    },
+    "DEU": {
+      "name": "Deuteronomio",
+      "abbrev": "Dt",
+      "aliases": [
+        "dt",
+        "deu",
+        "deut"
+      ]
+    },
+    "JOS": {
+      "name": "Josué",
+      "abbrev": "Jos",
+      "aliases": [
+        "jos",
+        "js"
+      ]
+    },
+    "JDG": {
+      "name": "Jueces",
+      "abbrev": "Jue",
+      "aliases": [
+        "jue",
+        "jc",
+        "juec"
+      ]
+    },
+    "RUT": {
+      "name": "Rut",
+      "abbrev": "Rt",
+      "aliases": [
+        "rt",
+        "ru",
+        "rut"
+      ]
+    },
+    "1SA": {
+      "name": "1 Samuel",
+      "abbrev": "1 S",
+      "aliases": [
+        "1s",
+        "1sa",
+        "1sam",
+        "1sm"
+      ],
+      "spoken": "Primero de Samuel"
+    },
+    "2SA": {
+      "name": "2 Samuel",
+      "abbrev": "2 S",
+      "aliases": [
+        "2s",
+        "2sa",
+        "2sam",
+        "2sm"
+      ],
+      "spoken": "Segundo de Samuel"
+    },
+    "1KI": {
+      "name": "1 Reyes",
+      "abbrev": "1 R",
+      "aliases": [
+        "1r",
+        "1re",
+        "1rey",
+        "1ry"
+      ],
+      "spoken": "Primero de Reyes"
+    },
+    "2KI": {
+      "name": "2 Reyes",
+      "abbrev": "2 R",
+      "aliases": [
+        "2r",
+        "2re",
+        "2rey",
+        "2ry"
+      ],
+      "spoken": "Segundo de Reyes"
+    },
+    "1CH": {
+      "name": "1 Crónicas",
+      "abbrev": "1 Cr",
+      "aliases": [
+        "1cr",
+        "1cro",
+        "1cron"
+      ],
+      "spoken": "Primero de Crónicas"
+    },
+    "2CH": {
+      "name": "2 Crónicas",
+      "abbrev": "2 Cr",
+      "aliases": [
+        "2cr",
+        "2cro",
+        "2cron"
+      ],
+      "spoken": "Segundo de Crónicas"
+    },
+    "EZR": {
+      "name": "Esdras",
+      "abbrev": "Esd",
+      "aliases": [
+        "esd",
+        "esdr"
+      ]
+    },
+    "NEH": {
+      "name": "Nehemías",
+      "abbrev": "Neh",
+      "aliases": [
+        "neh",
+        "ne"
+      ]
+    },
+    "EST": {
+      "name": "Ester",
+      "abbrev": "Est",
+      "aliases": [
+        "est",
+        "es"
+      ]
+    },
+    "JOB": {
+      "name": "Job",
+      "abbrev": "Job",
+      "aliases": [
+        "job",
+        "jb"
+      ]
+    },
+    "PSA": {
+      "name": "Salmos",
+      "abbrev": "Sal",
+      "aliases": [
+        "sal",
+        "salmo",
+        "sl",
+        "slm",
+        "ps"
+      ],
+      "chapterName": "Salmo"
+    },
+    "PRO": {
+      "name": "Proverbios",
+      "abbrev": "Pr",
+      "aliases": [
+        "pr",
+        "pro",
+        "prov",
+        "prv"
+      ]
+    },
+    "ECC": {
+      "name": "Eclesiastés",
+      "abbrev": "Ec",
+      "aliases": [
+        "ec",
+        "ecl",
+        "ecles",
+        "qo"
+      ]
+    },
+    "SNG": {
+      "name": "Cantares",
+      "abbrev": "Cnt",
+      "aliases": [
+        "cnt",
+        "cant",
+        "ct",
+        "cantar",
+        "cantico",
+        "canticos"
+      ]
+    },
+    "ISA": {
+      "name": "Isaías",
+      "abbrev": "Is",
+      "aliases": [
+        "is",
+        "isa"
+      ]
+    },
+    "JER": {
+      "name": "Jeremías",
+      "abbrev": "Jer",
+      "aliases": [
+        "jer",
+        "jr"
+      ]
+    },
+    "LAM": {
+      "name": "Lamentaciones",
+      "abbrev": "Lm",
+      "aliases": [
+        "lm",
+        "lam"
+      ]
+    },
+    "EZK": {
+      "name": "Ezequiel",
+      "abbrev": "Ez",
+      "aliases": [
+        "ez",
+        "eze",
+        "ezeq"
+      ]
+    },
+    "DAN": {
+      "name": "Daniel",
+      "abbrev": "Dn",
+      "aliases": [
+        "dn",
+        "dan",
+        "da"
+      ]
+    },
+    "HOS": {
+      "name": "Oseas",
+      "abbrev": "Os",
+      "aliases": [
+        "os",
+        "ose"
+      ]
+    },
+    "JOL": {
+      "name": "Joel",
+      "abbrev": "Jl",
+      "aliases": [
+        "jl",
+        "joe"
+      ]
+    },
+    "AMO": {
+      "name": "Amós",
+      "abbrev": "Am",
+      "aliases": [
+        "am",
+        "amo"
+      ]
+    },
+    "OBA": {
+      "name": "Abdías",
+      "abbrev": "Abd",
+      "aliases": [
+        "abd",
+        "ab"
+      ]
+    },
+    "JON": {
+      "name": "Jonás",
+      "abbrev": "Jon",
+      "aliases": [
+        "jon",
+        "jns"
+      ]
+    },
+    "MIC": {
+      "name": "Miqueas",
+      "abbrev": "Mi",
+      "aliases": [
+        "mi",
+        "miq"
+      ]
+    },
+    "NAM": {
+      "name": "Nahúm",
+      "abbrev": "Nah",
+      "aliases": [
+        "nah",
+        "na"
+      ]
+    },
+    "HAB": {
+      "name": "Habacuc",
+      "abbrev": "Hab",
+      "aliases": [
+        "hab",
+        "habc"
+      ]
+    },
+    "ZEP": {
+      "name": "Sofonías",
+      "abbrev": "Sof",
+      "aliases": [
+        "sof",
+        "so"
+      ]
+    },
+    "HAG": {
+      "name": "Hageo",
+      "abbrev": "Hag",
+      "aliases": [
+        "hag",
+        "ag"
+      ]
+    },
+    "ZEC": {
+      "name": "Zacarías",
+      "abbrev": "Zac",
+      "aliases": [
+        "zac",
+        "za"
+      ]
+    },
+    "MAL": {
+      "name": "Malaquías",
+      "abbrev": "Mal",
+      "aliases": [
+        "mal",
+        "ml"
+      ]
+    },
+    "MAT": {
+      "name": "Mateo",
+      "abbrev": "Mt",
+      "aliases": [
+        "mt",
+        "mat"
+      ]
+    },
+    "MRK": {
+      "name": "Marcos",
+      "abbrev": "Mr",
+      "aliases": [
+        "mr",
+        "mc",
+        "mar",
+        "mrc"
+      ]
+    },
+    "LUK": {
+      "name": "Lucas",
+      "abbrev": "Lc",
+      "aliases": [
+        "lc",
+        "luc",
+        "lu"
+      ]
+    },
+    "JHN": {
+      "name": "Juan",
+      "abbrev": "Jn",
+      "aliases": [
+        "jn",
+        "jua"
+      ]
+    },
+    "ACT": {
+      "name": "Hechos",
+      "abbrev": "Hch",
+      "aliases": [
+        "hch",
+        "hech",
+        "hc"
+      ]
+    },
+    "ROM": {
+      "name": "Romanos",
+      "abbrev": "Ro",
+      "aliases": [
+        "ro",
+        "rom",
+        "rm"
+      ]
+    },
+    "1CO": {
+      "name": "1 Corintios",
+      "abbrev": "1 Co",
+      "aliases": [
+        "1co",
+        "1cor"
+      ],
+      "spoken": "Primera de Corintios"
+    },
+    "2CO": {
+      "name": "2 Corintios",
+      "abbrev": "2 Co",
+      "aliases": [
+        "2co",
+        "2cor"
+      ],
+      "spoken": "Segunda de Corintios"
+    },
+    "GAL": {
+      "name": "Gálatas",
+      "abbrev": "Gá",
+      "aliases": [
+        "ga",
+        "gal",
+        "gl"
+      ]
+    },
+    "EPH": {
+      "name": "Efesios",
+      "abbrev": "Ef",
+      "aliases": [
+        "ef",
+        "efe"
+      ]
+    },
+    "PHP": {
+      "name": "Filipenses",
+      "abbrev": "Fil",
+      "aliases": [
+        "fil",
+        "flp",
+        "fp"
+      ]
+    },
+    "COL": {
+      "name": "Colosenses",
+      "abbrev": "Col",
+      "aliases": [
+        "col",
+        "cl"
+      ]
+    },
+    "1TH": {
+      "name": "1 Tesalonicenses",
+      "abbrev": "1 Ts",
+      "aliases": [
+        "1ts",
+        "1tes",
+        "1te"
+      ],
+      "spoken": "Primera de Tesalonicenses"
+    },
+    "2TH": {
+      "name": "2 Tesalonicenses",
+      "abbrev": "2 Ts",
+      "aliases": [
+        "2ts",
+        "2tes",
+        "2te"
+      ],
+      "spoken": "Segunda de Tesalonicenses"
+    },
+    "1TI": {
+      "name": "1 Timoteo",
+      "abbrev": "1 Ti",
+      "aliases": [
+        "1ti",
+        "1tim",
+        "1tm"
+      ],
+      "spoken": "Primera de Timoteo"
+    },
+    "2TI": {
+      "name": "2 Timoteo",
+      "abbrev": "2 Ti",
+      "aliases": [
+        "2ti",
+        "2tim",
+        "2tm"
+      ],
+      "spoken": "Segunda de Timoteo"
+    },
+    "TIT": {
+      "name": "Tito",
+      "abbrev": "Tit",
+      "aliases": [
+        "tit",
+        "tt"
+      ]
+    },
+    "PHM": {
+      "name": "Filemón",
+      "abbrev": "Flm",
+      "aliases": [
+        "flm",
+        "filem",
+        "fm"
+      ]
+    },
+    "HEB": {
+      "name": "Hebreos",
+      "abbrev": "He",
+      "aliases": [
+        "he",
+        "heb",
+        "hb"
+      ]
+    },
+    "JAS": {
+      "name": "Santiago",
+      "abbrev": "Stg",
+      "aliases": [
+        "stg",
+        "sant",
+        "st",
+        "sgo",
+        "stgo"
+      ]
+    },
+    "1PE": {
+      "name": "1 Pedro",
+      "abbrev": "1 P",
+      "aliases": [
+        "1p",
+        "1pe",
+        "1ped"
+      ],
+      "spoken": "Primera de Pedro"
+    },
+    "2PE": {
+      "name": "2 Pedro",
+      "abbrev": "2 P",
+      "aliases": [
+        "2p",
+        "2pe",
+        "2ped"
+      ],
+      "spoken": "Segunda de Pedro"
+    },
+    "1JN": {
+      "name": "1 Juan",
+      "abbrev": "1 Jn",
+      "aliases": [
+        "1jn",
+        "1jua",
+        "1ju"
+      ],
+      "spoken": "Primera de Juan"
+    },
+    "2JN": {
+      "name": "2 Juan",
+      "abbrev": "2 Jn",
+      "aliases": [
+        "2jn",
+        "2jua",
+        "2ju"
+      ],
+      "spoken": "Segunda de Juan"
+    },
+    "3JN": {
+      "name": "3 Juan",
+      "abbrev": "3 Jn",
+      "aliases": [
+        "3jn",
+        "3jua",
+        "3ju"
+      ],
+      "spoken": "Tercera de Juan"
+    },
+    "JUD": {
+      "name": "Judas",
+      "abbrev": "Jud",
+      "aliases": [
+        "jud",
+        "jds"
+      ]
+    },
+    "REV": {
+      "name": "Apocalipsis",
+      "abbrev": "Ap",
+      "aliases": [
+        "ap",
+        "apoc",
+        "apc"
+      ]
+    }
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "em_alex",
+    "langCode": "e",
+    "sounds": "es-419",
+    "speed": 1.0
+  },
+  "spoken": {
+    "headings": {
+      "chapter": "{book}, capítulo {n}.",
+      "singleChapter": "{book}.",
+      "psalm": "Salmo {n}."
+    },
+    "respell": [],
+    "words": {},
+    "phonemes": {}
+  },
+  "attribution": {
+    "sections": [
+      {
+        "heading": "EL TEXTO",
+        "paragraphs": [
+          "Fuente: CrossWire Bible Society, módulo SWORD “SpaRV1865” (versión 1.1, 2019): la Santa Biblia, versión de Cipriano de Valera (1602), revisada y corregida (1865), con los acentos escritos actualizados a las reglas ortográficas de hoy (2018).",
+          "Licencia: Dominio público, según indica el módulo.",
+          "El texto se muestra tal como lo da la fuente. Se omiten las marcas de párrafo y los corchetes que rodean las palabras añadidas por los traductores. No se cambia nada más."
+        ]
+      },
+      {
+        "heading": "LA VOZ",
+        "paragraphs": [
+          "Narración: generada para esta aplicación con la síntesis de voz Kokoro (modelo Kokoro-82M de hexgrad, Apache-2.0), voz {voice}, a partir del propio texto de esta aplicación. Voz sintética; no es la lectura de una persona. Codificada en HE-AAC para esta aplicación."
+        ]
+      }
+    ],
+    "android": [
+      {
+        "heading": "LA TIPOGRAFÍA",
+        "paragraphs": [
+          "EB Garamond, Crimson Pro, Lora y Libre Baskerville se incluyen bajo la SIL Open Font License 1.1; sus avisos de derechos de autor y la licencia se encuentran más abajo, en Licencias. Los otros dos tipos de letra son los de este dispositivo."
+        ]
+      },
+      {
+        "heading": "EL SOFTWARE",
+        "paragraphs": [
+          "Esta aplicación está desarrollada con AndroidX, Jetpack Compose y Media3 (The Android Open Source Project, Apache License 2.0) y con kotlinx.serialization y kotlinx.coroutines (JetBrains, Apache License 2.0). Sus símbolos de control provienen de Material Symbols (Google, Apache License 2.0)."
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "target": "ReinaValera",
+    "bundleId": "com.manugames.reinavalera",
+    "displayName": "Reina-Valera"
+  },
+  "android": {
+    "flavor": "reinavalera",
+    "applicationId": "com.manugames.reinavalera"
+  },
+  "icon": {
+    "word": "BIBLIA",
+    "year": "1865"
+  },
+  "store": {
+    "title": "Reina-Valera: Leer y Escuchar",
+    "titleAlternatives": [
+      {
+        "title": "Biblia Reina-Valera en Audio",
+        "characters": 28
+      },
+      {
+        "title": "Santa Biblia: Leer y Escuchar",
+        "characters": 29
+      },
+      {
+        "title": "Biblia Reina-Valera 1865",
+        "characters": 24
+      }
+    ]
+  },
+  "doubts": [
+    "Spoken numbered books: chose masculine 'Primero de Samuel/Reyes/Crónicas' (libro) and feminine 'Primera de Corintios/Tesalonicenses/Timoteo/Pedro/Juan' (carta/epístola). Some readers say 'Primer Samuel' or 'Primera de Reyes'; check what sounds natural read aloud.",
+    "Edition: chose 'Reina-Valera 1865' without the comma, following the established 'Reina-Valera 1960' style, rather than mirroring 'Geneva Bible, 1599'. Confirm, or use the comma if the app's layout needs it.",
+    "Store title: kept the infinitive 'Leer y Escuchar' over imperative 'Lee y Escucha'. it names what the app does rather than giving an order, and it avoids choosing between tú (Lee y Escucha), usted (Lea y Escuche) and Rioplatense voseo (Leé y Escuchá). Spanish app and book titles conventionally use the infinitive.",
+    "Store title has no 'Biblia', the word most people search for. A native speaker or ASO check should decide whether 'Biblia Reina-Valera en Audio' or putting 'Biblia' in the subtitle/keywords is better.",
+    "Readers may confuse an 1865 edition with the far more widely used RV1960; check whether the year belongs in the store title or description to set expectations.",
+    "Song of Songs: used 'Cantares' (RV1960 name). The RV1865 module may title it 'Cantar de los Cantares' or 'Cantares de Salomón'; check the module's own heading.",
+    "Abbreviations follow RV1960 conventions (Mr for Marcos, He for Hebreos, Stg for Santiago, 1 S/1 R for Samuel/Reyes). Other editions use Mc, Heb, Sant, 1 Sam, 1 Re; confirm which readers expect.",
+    "Alias 'hb' given to Hebreos, not Habacuc (which keeps 'hab'); 'jud' given to Judas, 'jue' and 'jc' to Jueces; 'es' given to Ester. Confirm these do not surprise readers.",
+    "Heading 'Salmo {n}.' and '{book}, capítulo {n}.': check the TTS reads the number naturally (e.g. 'capítulo uno', 'Salmo veintitrés').",
+    "Attribution: 'síntesis de voz Kokoro' for 'Kokoro text-to-speech' and 'acentos escritos actualizados a las reglas ortográficas de hoy' are my renderings; a native speaker should check tone and wording.",
+    "Android credits: \"THE TYPE\" rendered as \"LA TIPOGRAFÍA\"; \"LOS TIPOS DE LETRA\" or \"LAS FUENTES\" are alternatives if a more literal heading is wanted.",
+    "Android credits: \"Copyright lines\" rendered as \"avisos de derechos de autor\" (copyright notices); a native speaker may prefer \"menciones de derechos de autor\".",
+    "Android credits: \"Software\" kept as the loanword used in both Spain and Latin America; \"LOS PROGRAMAS\" would be the purist option.",
+    "Android credits: \"Drawn from\" rendered as \"provienen de\" (come from), which loses the faint drawing pun of the English."
+  ]
+}

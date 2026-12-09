@@ -1,0 +1,35 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	62	10	h	text	Giue your selues wholly to God by putting away all things that are contrary to his Law.	claude-p1	405
+PSA	62	11	i	text	He hath plainely borne witnesse of his power, so that none needeth to doubt thereof.	claude-p1	405
+PSA	62	12	k	text	So that the wicked shall feele thy power, and the godly thy mercy.	claude-p1	405
+PSA	63	1	a	text	To wit, of Ziph, 1. Sam. 23. 14.	claude-p1	405
+PSA	63	1	b	text	Though he was both hungry and in great distresse, yet he made God his sufficiencie and aboue all meate and drinke.	claude-p1	405
+PSA	63	2	c	text	In this miserie I exercise my selfe in the contemplation of thy power and glory, as if I were in the Sanctuary.	claude-p1	405
+PSA	63	5	d	text	The remembrance of thy fauour is more sweete vnto me then all the pleasures and dainties of the world.	claude-p1	405
+PSA	63	8	e	text	He assureth himselfe by the Spirit of God to haue the gift of constancie.	claude-p1	405
+PSA	63	10	f	text	He prophecieth of the destruction of Saul and them that take his part, whose bodies shall not be buried, but be deuoured with wilde beastes.	claude-p1	405
+PSA	63	11	g	text	All that sweare by God aright or professe him, shall reioyce in this worthy king.	claude-p1	405
+PSA	64	1	a	text	In that he calleth to God with his voyce, it is a signe that his prayer was vehement, and that his life was in danger.	claude-p1	405
+PSA	64	2	b	text	That is, from their secret malice.	claude-p1	405
+PSA	64	2	c	text	To wit, their outward violence.	claude-p1	405
+PSA	64	3	d	text	False reports and slanders.	claude-p1	405
+PSA	64	4	e	text	To be without feare of God and reuerence of man, is a signe of reprobation.	claude-p1	405
+PSA	64	5	f	text	The more that the wicked see Gods children in miserie, the more bold and impudent are they in oppressing them.	claude-p1	405
+PSA	64	6	g	text	There is no way so secret and subtill to doe hurt, which they inuented not for his destruction.	claude-p1	405
+PSA	64	8	h	text	To see Gods heauy iudgements against them, and how hee hath caught them in their owne snares.	claude-p1	405
+PSA	64	10	i	text	When they shall consider that hee will be fauourable to them as he was to his seruant Dauid.	claude-p1	405
+PSA	65	1	a	text	Thou giuest dayly new occasion to thy Church to prayse thee.	claude-p1	405
+PSA	65	1	b	text	Not onely the Iewes but also the Gentiles in the kingdom of Christ.	claude-p1	405
+PSA	65	3	c	text	He imputeth it to his sinnes and to the sinnes of the people, that God who was accustomed to assist them, withdraweth his succour from them.	claude-p1	405
+PSA	65	5	d	text	Thou wilt declare thy selfe to be the preseruer of thy Church in destroying thine enemies, as thou diddest in the red Sea.	claude-p1	405
+PSA	65	5	e	text	As of all barbarous nations and farre off.	claude-p1	405
+PSA	65	7	f	text	He sheweth that there is no part nor creature in the world which is not gouerned by Gods power and prouidence.	claude-p1	405
+PSA	65	9	g	add	To wit, with raine.	claude-p1 add	405
+PSA	65	9	h	text	That is, Shiloah or the raine.	claude-p1 unsure: Shiloah	405
+PSA	65	9	i	text	Thou hast appointed the earth to bring foorth foode to mans vse.	claude-p1	405
+PSA	65	10	k	text	By this description he sheweth that all the order of nature is a testimony of Gods loue toward vs, who causeth all creatures to serue our necessitie.	claude-p1	405
+PSA	65	13	l	add	That is, the dumbe creatures shall not onely reioyce for a time for Gods benefits, but shall continually sing.	claude-p1 add	405
+PSA	66	1	a	text	He prophecieth that all nations shall come to the knowledge of God, who then was onely knowen in Iudea.	claude-p1 unsure: knowen	405
+# PSA 65 13 i in the packet repeats the text of 65:9 i; the page prints l at 65:13 (added above) and no second i
+PSA	65	13	i	drop		claude-p1 drop: staging repeat of 65:9 i; verse 13 carries only l (so also 1594)	405
+# not on page: PSA 62 8 g, PSA 65 13 i, PSA 66 3 b

@@ -1,0 +1,22 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1CH	3	5	c	drop		claude-p1 drop: the 1561 note 'Onely Salomon was Dauids natural sonne...' is not printed; this page's c is the Bath-sheba note	291
+1CH	3	5	d	k	c	claude-p1	291
+1CH	3	5	c	text	Called also Bath-sheba the daughter of Eliam: for they gaue them diuers names.	claude-p1	291
+1CH	3	6	e	k	d	claude-p1	291
+1CH	3	6	d	text	Elishamah, or Elishua, 2. Sam. 5. 15. and Eliphelet died, and Dauid named those sonnes, which were next borne, by the same names: in the booke of Kings his children are mentioned which were aliue, and here both they that were aliue and dead.	claude-p1	291
+1CH	3	15	f	k	e	claude-p1	291
+1CH	3	15	e	text	So called because he was preferred to the dignitie royall before his brother Iehoiakim which was the elder.	claude-p1	291
+1CH	3	19	g	k	f	claude-p1	291
+1CH	3	19	f	text	S. Matth. saith that Zorobabel was sonne of Zalathiel, meaning, that he was his nephew according to the Ebrew speech: for hee was Pedaiahs sonne.	claude-p1	291
+1CH	3	22	h	k	g	claude-p1	291
+1CH	3	22	g	text	So that Shemaiah was Shechaniahs naturall sonne, and the other fiue his nephewes, and in all were sixe.	claude-p1	291
+1CH	4	1	a	text	Meaning, they came of Iudah, as nephewes and kinsmen: for only Pharez was his naturall sonne.	claude-p1	291
+1CH	4	4	b	text	The first borne of his mother, and not the eldest sonne of his father.	claude-p1	291
+1CH	4	9	c	text	Otherwise called Othniel, Iudg. 1. 13.	claude-p1	291
+1CH	4	10	d	text	It is to be vnderstood, that then he would accomplish his vow which he made.	claude-p1	291
+1CH	4	14	e	text	The Lord of that valley where the artificers did worke.	claude-p1	291
+1CH	4	23	g	text	They were king Dauids gardiners, and serued him in his workes.	claude-p1	291
+1CH	4	24	h	text	His sonne Ohad is here omitted.	claude-p1	291
+1CH	4	28	i	text	These cities belonged to the tribe of Iudah, Iosh. 19. 2. and were giuen to the tribe of Simeon.	claude-p1	291
+# unreadable: 1CH 4 15 f (the name after "Called also" is an ink blot at the outer edge; 1561 has a gap there too) (read in 1594, w1594-314)
+# not on page: 1CH 3 5 c (the 1599 prints no note "Onely Salomon..." on page 290 or 291; its letters run c to g for the 1561 d to h), 1CH 4 31 k (its letter falls on page 292)

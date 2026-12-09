@@ -1,0 +1,37 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	56	1	b	text	He sheweth that it is either now time or neuer, that God helpe him, for all the world is against him and ready to deuoure him.	claude-p1	403
+PSA	56	4	c	add	He stayeth his conscience vpon Gods promise, though he see not present helpe.	claude-p1 add	403
+PSA	56	5	d	text	All my counsels haue euill successe, and turne to mine owne sorow.	claude-p1	403
+PSA	56	6	e	text	As all the world against one man, and cannot be saciate, except they haue my life.	claude-p1	403
+PSA	56	7	f	text	They thinke not onely to escape punishment, but the more wicked they are, the more impudent they waxe.	claude-p1	403
+PSA	56	8	g	text	If God keepe the teares of his Saints in store, much more will he remember their blood, to auenge it: and though tyrants burne the bones, yet can they not blot the teares and blood out of Gods register.	claude-p1	403
+PSA	56	12	h	text	Hauing receiued that which I required, I am bound to pay my vowes of thankesgiuing, as I promiseth.	claude-p1 unsure: promiseth	403
+PSA	56	13	i	text	As mindfull of his great mercies, and giuing him thanks for the same.	claude-p1	403
+PSA	56	13	k	text	That is, in this life and light of the sunne.	claude-p1	403
+PSA	57	1	a	add	This was either the beginning of a certaine song, or the words which Dauid vttered when he stayed his affection.	claude-p1 add	403
+PSA	57	1	b	text	He compareth the afflictions which God layeth vpon his children, to a storme that commeth and goeth	claude-p1	403
+PSA	57	2	c	text	Who leaueth not his workes begun vnperfit.	claude-p1	403
+PSA	57	3	d	text	He would rather deliuer me by a miracle, then that I should be ouercome.	claude-p1	403
+PSA	57	4	e	text	He meaneth their calumnies and false reports.	claude-p1	403
+PSA	57	5	f	text	Suffer me not to be destroyed to the contempt of thy Name.	claude-p1	403
+PSA	57	6	g	add	For very feare seeing the great dangers on all sides.	claude-p1 add	403
+PSA	57	7	h	text	That is, wholly bent to giue thee prayse for my deliuerance.	claude-p1	403
+PSA	57	8	i	text	Hee sheweth that both his heart shall prayse God, and his tongue shall confesse him, and also he will vse other meanes to prouoke himselfe forward to the same.	claude-p1	403
+PSA	57	10	k	text	Thy mercies do not onely appertaine to the Iewes, but also to the Gentiles.	claude-p1	403
+PSA	58	1	a	text	Ye counsellers of Saul, who vnder pretence of consulting for the common wealth, conspire my death being an innocent.	claude-p1	403
+PSA	58	2	b	text	Ye are not ashamed to execute that crueltie publikely, which ye haue imagined in your hearts.	claude-p1	403
+PSA	58	3	c	text	That is, enemies to the people of God euen from their birth.	claude-p1	403
+PSA	58	4	d	text	They passe in malice and subtiltie the craftie serpent which could preserue himselfe by stopping his eare from the enchanter.	claude-p1	403
+PSA	58	6	e	text	Take away all occasions and meanes whereby they hurt.	claude-p1	403
+PSA	58	7	f	add	Considering Gods diuine power, he sheweth that God in a moment can destroy their force whereof they bragge.	claude-p1 add	403
+PSA	58	7	g	verse	9	claude-p1	403
+PSA	58	9	g	text	As flesh is taken rawe out of the pot before the water seethe: so he desireth God to destroy their enterprises before they bring them to passe.	claude-p1 unsure: seethe	403
+PSA	58	10	h	text	With a pure affection.	claude-p1	403
+PSA	58	10	i	text	Their punishment and slaughter shall be so great.	claude-p1	403
+PSA	58	11	k	text	Seeing God gouerneth all by his prouidence, he must needs put difference betweene the godly and the wicked.	claude-p1	403
+PSA	59	1	a	text	Reade Psal. 16.	claude-p1	403
+PSA	59	1	b	text	Though his enemies were euen at hand to destroy him, yet he assureth himselfe that God hath wayes ynow in his hand to deliuer him.	claude-p1 unsure: hath, ynow	403
+PSA	59	3	c	text	For I am innocent to themwards, and haue not offended them.	claude-p1	403
+PSA	59	5	d	text	Seeing it appertaineth to Gods iudgements to punish the wicked, hee desireth God to execute his vengeance on the probate, who maliciously persecute his Church.	claude-p1	403
+# PSA 57 a stands in the psalm title; put at verse 1. PSA 59 a: the cross reference 1. Sam. 19. 11. (marked *) is left out. PSA 59 d: the page prints "probate".
+# not on page: PSA 55 23 r, PSA 59 6 e

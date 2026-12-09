@@ -1,0 +1,18 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1SA	25	8	d	text	Whatsoeuer thou hast ready for vs.	claude-p1	219
+1SA	25	10	e	text	Thus the couetous wretches in stead of relieuing the necessity of Gods children, vse to reuile their persons, and condemne their cause.	claude-p1	219
+1SA	25	15	f	text	When we kept our sheepe in the wildernesse of Paran.	claude-p1	219
+1SA	25	19	g	text	Because shee knew his crooked nature, that he would rather haue perished, then consented to her enterprise.	claude-p1	219
+1SA	25	22	h	text	Meaning by this prouerbe, that he would destroy both small and great.	claude-p1	219
+1SA	25	26	i	text	That is, that thou shouldest not be reuenged of thine enemie.	claude-p1	219
+1SA	25	28	k	text	Confirme his Kingdome to his posterity.	claude-p1	219
+1SA	25	29	l	text	To wit, Saul.	claude-p1	219
+1SA	25	29	m	text	God shall preserue thee long in his seruice, and destroy thine enemies.	claude-p1	219
+1SA	25	31	n	text	That he hath not auenged himselfe, which things would haue tormented his conscience.	claude-p1	219
+1SA	25	33	o	text	Reade verse 26.	claude-p1 unsure: 26	219
+1SA	25	34	p	text	He attributeth it to the Lords mercie, and not to himselfe that he was stayed.	claude-p1	219
+1SA	25	36	q	text	For he had no reason either to consider, or to giue thanks for this great benefit of deliuerance.	claude-p1 unsure: reason either, thanks, benefit	219
+1SA	25	37	r	text	For feare of the great danger.	claude-p1	219
+1SA	25	39	s	text	For he had experience of her great godlinesse, wisedome and humility.	claude-p1 unsure: godlinesse, humility	219
+1SA	25	40	s	drop		claude-p1 drop: duplicate of 25:39 s; the 1599 marks s once, at "take" in verse 39, nothing at "spake" in verse 40 (page 220); the 1594 (leaf 233) likewise	219
+# not on page: 1SA 25 1 a, 1SA 25 2 b, 1SA 25 6 c, 1SA 25 40 s (packet duplicate of 25:39 s; the page prints s once, at verse 39)

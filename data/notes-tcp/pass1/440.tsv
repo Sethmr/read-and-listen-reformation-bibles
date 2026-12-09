@@ -1,0 +1,38 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PRO	4	4	c	k	b	claude-p1	440
+PRO	4	4	b	text	Meaning, Dauid his father.	claude-p1	440
+PRO	4	7	d	k	c	claude-p1	440
+PRO	4	7	c	text	He sheweth that we must first begin at Gods word, if so be we will that other things prosper with vs, contrary to the iudgement of the world, which make it their last study, or els care not for it at all.	claude-p1	440
+PRO	4	11	e	k	d	claude-p1	440
+PRO	4	11	d	text	Salomon declareth what care his father had to bring him vp in the true feare of God: for this was Dauids protestation.	claude-p1	440
+PRO	4	12	f	k	e	claude-p1	440
+PRO	4	12	e	text	Thou shalt walke at liberty without offence.	claude-p1	440
+PRO	4	16	g	k	f	claude-p1	440
+PRO	4	16	f	text	Meaning, that to doe euill is more proper and naturall to the wicked, then to sleepe, eate or drinke.	claude-p1	440
+PRO	4	17	h	k	g	claude-p1	440
+PRO	4	17	g	text	Gotten by wicked meanes and cruell oppression.	claude-p1	440
+PRO	4	18	i	k	h	claude-p1	440
+PRO	4	18	h	text	Signifying, that the godly increase dayly in knowledge and perfection, till they come to full perfection, which is when they shalbe ioyned to their head in the heauens.	claude-p1	440
+PRO	4	22	k	k	i	claude-p1	440
+PRO	4	22	i	text	That is, they shall haue health of body: vnder the which all other blessings promised in the law are conteined.	claude-p1	440
+PRO	4	23	l	k	k	claude-p1	440
+PRO	4	23	k	text	For as the heart is either pure or corrupt, so is the whole course of mans life.	claude-p1	440
+PRO	4	26	m	k	l	claude-p1	440
+PRO	4	26	l	text	Keepe a measure in all thy doings.	claude-p1	440
+PRO	5	3	a	text	That is, an harlot which giueth herselfe to another then to her husband.	claude-p1	440
+PRO	5	3	b	text	By oyle and hony hee meaneth flattering and craftie intisements.	claude-p1	440
+PRO	5	5	c	text	All her doings lead to destruction.	claude-p1	440
+PRO	5	6	d	text	She hath euer new meanes to allure to wickednes.	claude-p1	440
+PRO	5	9	e	text	That is, thy strength and goods to her that will haue no pitie vpon thee: as is reade of Samson, and the prodigall sonne.	claude-p1 unsure: is	440
+PRO	5	10	f	text	The goods gotten by thy trauell.	claude-p1	440
+PRO	5	14	g	text	Although I was faithfully instructed in the trueth, yet had I almost fallen to vtter shame and destruction, notwithstanding my good bringing vp in the assembly of the godly.	claude-p1	440
+PRO	5	15	h	text	He teacheth vs sobrietie, exhorting vs to liue of our owne labours and to be beneficiall to the godly that want.	claude-p1	440
+PRO	5	17	i	text	Distribute them not to the wicked and infidels, but reserue them for thy selfe, thy family and them that are of the houshold of faith.	claude-p1	440
+PRO	5	18	k	text	Thy children which shall come of thee in great abundance, shewing that God blesseth marriage, and curseth whoredome.	claude-p1	440
+PRO	5	18	l	text	Which thou diddest marry in thy youth.	claude-p1	440
+PRO	5	21	m	text	He declareth that except man doe ioyne to his wife both in heart and in outward conuersation, that he shal not escape the iudgements of God.	claude-p1	440
+PRO	5	23	n	text	Because he will not giue eare to Gods word and be admonished.	claude-p1	440
+PRO	6	2	a	text	He forbiddeth vs not to become suretie one for an other, according to the rule of charitie, but that we consider for whom and after what sort, so that the creditour may not be defrauded.	claude-p1	440
+PRO	6	6	b	text	If the word of God cannot instruct thee, yet learne at the little pismire to labour for thy selfe and not to burden others.	claude-p1	440
+PRO	4	3	b	drop		claude-p1 drop: the 1599 prints no note at 4:3 (no letter in the verse, none in the margin; its letters run b to l for 1561 c to m); 1594 does print it	440
+# not on page: PRO 3 31 o, PRO 3 32 p, PRO 3 34 q, PRO 4 1 a, PRO 4 3 b (the 1599 prints no note at 4:3; its letters run b to l for 1561 c to m)

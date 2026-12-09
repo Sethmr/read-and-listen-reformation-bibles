@@ -1,0 +1,6 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+fra_fob_usfm.zip
+  from https://ebible.org/Scriptures/fra_fob_usfm.zip
+  sha256 f3191107aade86d216704845dfa69cae65d4b0c01d0a147fb798d1f159fdfb4c
+  bytes 2998428
+LICENCE-copr.htm: copr.htm copied out of fra_fob_usfm.zip

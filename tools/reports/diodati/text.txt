@@ -1,0 +1,19 @@
+edition diodati: Bibbia Diodati
+source ita1885 sha256 c40cc75764ca14f3c4d1dfcb616de87455766b33f54042517f5522db7d3e50db
+
+books 66, chapters 1189, verses 31095, words 740316
+verses changed by cleaning: 1706
+hand corrections applied: 1361
+psalm titles kept as chapter titles: 116
+taken out by the reader: chapter title kept apart 5, cross-reference 17701, footnote 125, parallel-passage line 319, psalm title kept apart 116, section heading 1678
+text files 4769854 bytes
+
+verse slots the source leaves empty (left out; the numbers skip): 0
+
+chapter titles outside the Psalms: 6
+  ISA 15: Il carico di Moab.  (given in edition.json)
+  ISA 17: Il carico di Damasco
+  ISA 19: Il carico di Egitto.
+  ISA 21: Il carico del deserto del mare.
+  ISA 22: Il carico della Valle della visione.
+  ISA 23: Il carico di Tiro.

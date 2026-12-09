@@ -1,0 +1,3 @@
+# Downloads are not tracked; fetch.py brings them back and SOURCE.txt records their checksums.
+*.zip
+sword-canon/canon_calvin.h

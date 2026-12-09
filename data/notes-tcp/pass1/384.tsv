@@ -1,0 +1,33 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	3	1	a	text	This was a token of his stable faith, that for all his troubles hee had his recourse to God.	claude-p1 unsure: recourse	384
+PSA	3	2	b	text	Selah here signifieth a lifting vp of the voyce, to cause vs to consider the sentence, as a thing of great importance.	claude-p1	384
+PSA	3	6	c	text	When he considered the truth of Gods promise, and tried the same, his faith increased marueilously.	claude-p1	384
+PSA	3	8	d	text	Be the dangers neuer so great or many, yet God hath euer meanes to deliuer his.	claude-p1	384
+PSA	4	1	a	add	Among them that were appointed to sing the Psalmes, and to play on the instruments, one was appointed chiefe to set the tune, and to begin: who had the charge, because he was most excellent, and he began this Psalme on the instrument called Neginoth, or in a tune so called.	claude-p1 add (note on the psalm title; margin shadowed) unsure: them, play, instruments, appointed, set, had, because, began, in	384
+PSA	4	1	b	text	Thou that art the defender of my iust cause.	claude-p1 unsure: art, the	384
+PSA	4	1	c	text	Both of minde and body.	claude-p1	384
+PSA	4	2	d	text	Ye that thinke your selues noble in this world.	claude-p1	384
+PSA	4	2	e	text	Though your enterprises please you neuer so much, yet God will bring them to nought.	claude-p1	384
+PSA	4	3	f	text	A king that walketh in his vocation.	claude-p1	384
+PSA	4	4	g	text	For feare of Gods iudgement.	claude-p1	384
+PSA	4	4	h	text	Cease your rage.	claude-p1	384
+PSA	4	5	i	text	Serue God purely, and not with outward ceremonies.	claude-p1	384
+PSA	4	6	k	text	The multitude seeke worldly wealth, but Dauid setteth his felicitie in Gods fauour.	claude-p1	384
+PSA	4	8	l	text	This word in Ebrew may be referred to God, as it is here translated, or to Dauid, signifying that he should dwell as ioyfully alone, as if he had many about him, because the Lord is with him.	claude-p1	384
+PSA	5	1	a	add	That is, my vehement prayer, and secret complaint and sighings.	claude-p1 add	384
+PSA	5	3	b	text	With patience and trust till I be heard.	claude-p1	384
+PSA	5	4	c	text	Seeing that God of nature hateth wickednesse, he must needes punish the wicked, and saue the godly.	claude-p1	384
+PSA	5	5	d	text	Which runne most ragingly after their carnall affections.	claude-p1 unsure: affections	384
+PSA	5	7	e	text	In the deepest of his tentation hee putteth his full confidence in God.	claude-p1	384
+PSA	5	8	f	text	Because thou art iust, therefore leade me out of the dangers of mine enemies.	claude-p1	384
+PSA	5	10	g	text	Let their deuices come to nought.	claude-p1	384
+PSA	5	11	h	text	Thy fauour toward me shall confirme the faith of all others.	claude-p1	384
+PSA	5	12	i	text	So that he shall be safe from all dangers.	claude-p1	384
+PSA	6	1	a	text	Though I deserue destruction, yet let thy mercie pitie my frailtie.	claude-p1	384
+PSA	6	2	b	text	For my whole strength is abated.	claude-p1	384
+PSA	6	3	c	text	His conscience is also touched with the feare of Gods iudgement.	claude-p1	384
+PSA	6	5	d	add	He lamenteth that occasion should be taken from him to praise God in the congregation.	claude-p1 add	384
+PSA	6	8	e	text	God sendeth comfort and boldnesse in affliction, that we may triumph ouer our enemies.	claude-p1	384
+PSA	6	10	f	text	When the wicked thinke that the godly shall perish, God deliuereth them suddenly, and destroyeth their enemies.	claude-p1	384
+PSA	7	2	a	text	He desireth God to deliuer him from the rage of cruell Saul.	claude-p1	384
+# not on page: PSA 2 8 f, PSA 2 10 g, PSA 2 12 h, PSA 2 12 i, PSA 7 3 b

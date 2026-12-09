@@ -1,0 +1,14 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1KI	8	38	o	text	For such are most meete to receiue Gods mercies.	claude-p1	252
+1KI	8	41	p	text	Hee meaneth such as should be turned from their idolatry to serue the true God.	claude-p1	252
+1KI	8	43	q	text	That this is the true religion wherewith thou wilt be worshipped.	claude-p1	252
+1KI	8	47	r	text	Though the Temple was the chiefe place of prayer, yet hee secludeth not them, that being let with necessity call vpon him in other places.	claude-p1	252
+1KI	8	48	s	text	As Daniel did, Dan. 6,10.	claude-p1	252
+1KI	8	50	t	text	Hee vnderstood by faith, that God of enemies would make friends vnto them that did conuert vnto him.	claude-p1 cut: ds vnto, at did con-, vnto him from 1561 (end of note covered by a repair patch)	252
+1KI	8	54	u	text	Salomon is a figure of Christ, who continually is the Mediatour betweene God and his Church.	claude-p1	252
+1KI	8	58	x	text	He concludeth that man of himselfe is enemie vnto God, and that all obedience to his Law proceedeth of his meere mercie.	claude-p1	252
+1KI	8	63	y	text	Before the oracle where the Arke was.	claude-p1	252
+1KI	8	65	z	text	That is, from North to South: meaning all the countrey	claude-p1	252
+1KI	8	65	a	text	Seuen dayes for the dedication, and seuen for the feast.	claude-p1	252
+# the foot of the left column (verses 50-51) is a repair patch from 1 Kings 5-7; not read here
+# not on page: 1KI 8 2 b, 1KI 8 6 c, 1KI 8 8 d, 1KI 8 9 e, 1KI 8 13 f, 1KI 8 21 g, 1KI 8 23 h, 1KI 8 27 i, 1KI 8 31 k, 1KI 8 32 l, 1KI 8 33 m, 1KI 8 35 n, 1KI 9 4 a

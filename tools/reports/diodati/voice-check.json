@@ -1,0 +1,22 @@
+{
+ "edition": "diodati",
+ "voice": "im_nicola-it",
+ "verses": 31095,
+ "words": 740316,
+ "how_words_were_paired": {
+  "one-to-one": 31095
+ },
+ "verses_over_510_phonemes": 1,
+ "longest_verse_phonemes": 517,
+ "characters_the_model_drops": {
+  "̪": 1
+ },
+ "words_spoken_much_longer_than_spelt_total": 0,
+ "words_spoken_much_longer_than_spelt": {},
+ "words_run_together_total": 0,
+ "words_run_together_by_the_phonemiser": {},
+ "words_read_as_another_language_total": 0,
+ "words_read_as_another_language_distinct": 0,
+ "words_read_as_another_language": {},
+ "not_one_to_one_examples": []
+}

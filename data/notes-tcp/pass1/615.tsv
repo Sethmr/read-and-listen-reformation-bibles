@@ -1,0 +1,28 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+JON	1	5	g	text	As one that would haue cast off this care and solicitude, by seeking rest and quietnesse.	claude-p1	615
+JON	1	6	h	text	As they had called on their idols which declareth that idolaters haue no stay nor certainty, but in their troubles seeke they cannot tell to whom.	claude-p1	615
+JON	1	7	i	text	Which declareth that the matter was in great extremity and doubt, which thing was Gods motion in them, for the triall of the cause: and this may not be done but in matters of great importance.	claude-p1	615
+JON	1	14	k	text	This declareth that the very wicked in their necessities flee vnto God for succour, and also that they are touched with a certaine feare to shed mans blood, whereas they know no manifest signe of wickednes.	claude-p1	615
+JON	1	16	l	text	They were touched with a certaine repentance of their life past, and beganne to worship the true God by whom they saw themselues so wonderfully deliuered: but this was done for feare, and not of pure heart and affection, neither according to Gods word.	claude-p1	615
+JON	1	17	m	text	Thus the Lord would chastise his Prophet with a most terrible spectacle of death, and hereby also confirmed him of his fauour and support in this his charge which was enioyned him.	claude-p1	615
+JON	2	1	a	text	Being now swallowed vp of death, and seeing no remedy to escape, his faith brast out vnto the Lord, knowing that out of the very hell he was able to deliuer him.	claude-p1	615
+JON	2	2	b	text	For he was now in the fishes belly as in a graue or place of darkenesse.	claude-p1	615
+JON	2	4	c	text	This declared what his prayer was, and how he laboured betweene hope and despaire, considering the neglect of his vocation, and Gods iudgements for the same: but yet in the end faith gate the victory.	claude-p1	615
+JON	2	6	d	text	Thou hast deliuered me from the belly of the fish and all these dangers, as it were raising me from death to life.	claude-p1	615
+JON	2	8	e	text	They that depend vpon any thing saue on God alone.	claude-p1	615
+JON	2	8	f	text	They refuse their owne felicity and that goodnes which they should else receiue of God.	claude-p1	615
+JON	3	1	a	text	This is a great declaration of Gods mercy, that he receiueth him againe, and sendeth him foorth as his Prophet, which had before shewed so great infirmity.	claude-p1	615
+JON	3	3	b	text	Reade Chap. 1,2.	claude-p1 unsure: 1,2	615
+JON	3	4	c	text	He went forward one day in the city, and preached, and so he continued till the city was conuerted.	claude-p1	615
+JON	3	5	d	text	For he declared that he was a Prophet sent to them from God to denounce his iudgements against them.	claude-p1	615
+JON	3	7	e	text	Not that the dumbe beasts had sinned or could repent, but that by their example man might be astonished, considering that for his sinne the anger of God hanged ouer all creatures.	claude-p1	615
+JON	3	8	f	text	He willed that the men should earnestly call vnto God for mercy.	claude-p1	615
+JON	3	9	g	text	For partly by the threatning of the Prophet, and partly by the motion of his owne conscience, he doubted whether God would shew them mercy.	claude-p1	615
+JON	3	10	h	text	That is, the fruits of their repentance, which did proceede of faith, which God had planted by the ministery of his Prophet.	claude-p1	615
+JON	3	10	i	text	Reade Ierem. 18,8.	claude-p1	615
+JON	4	1	a	text	Because hereby he should be taken as a false prophet, and so the Name of God, which he preached should be blasphemed.	claude-p1	615
+JON	4	2	b	text	Reade Chap. 1,3.	claude-p1	615
+JON	4	3	c	text	Thus he prayed of griefe, fearing least Gods Name by this forgiuenesse might be blasphemed, as though he sent his Prophets foorth to denounce his iudgements in vaine.	claude-p1	615
+# JON 3 3 c in the packet is the same note as JON 3 4 c; the page puts its letter in verse 4 ("a daies c iourney").
+JON	3	3	c	drop		claude-p1 drop: same note as 3:4 c; verse 3 carries only b (so also 1594)	615
+# not on page: JON 1 3 d, JON 1 3 e, JON 1 3 f, JON 3 3 c, JON 4 4 d, JON 4 5 e, JON 4 6 f, JON 4 9 g, JON 4 11 h, JON 4 11 i, MIC argument, MIC 1 1 a, MIC 1 2 b, MIC 1 3 c, MIC 1 5 d, MIC 1 5 e, MIC 1 7 f, MIC 1 7 g, MIC 1 10 h, MIC 1 10 i, MIC 1 11 k, MIC 1 11 l, MIC 1 12 m, MIC 1 13 n, MIC 1 13 o, MIC 1 14 p, MIC 1 15 q, MIC 1 15 r, MIC 2 1 a, MIC 2 4 b, MIC 2 5 c, MIC 2 6 d, MIC 2 6 e, MIC 2 7 f, MIC 2 7 g, MIC 2 8 h, MIC 2 8 i, MIC 2 9 k, MIC 2 10 l, MIC 2 11 m, MIC 2 11 n, MIC 2 12 o, MIC 2 13 p, MIC 2 13 q, MIC 3 1 a, MIC 3 3 b, MIC 3 4 c, MIC 3 5 d, MIC 3 6 e, MIC 3 7 f, MIC 3 8 g, MIC 3 10 h, MIC 3 11 i, MIC 3 12 k, MIC 4 1 a, MIC 4 1 b, MIC 4 2 c, MIC 4 3 d, MIC 4 3 e, MIC 4 3 f, MIC 4 5 g, MIC 4 7 h, MIC 4 8 i, MIC 4 8 k

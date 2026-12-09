@@ -1,0 +1,8 @@
+# Proofreading corrections for tools/build_notes_tcp.py (docs/notes-source/PROOFREADING.md).
+# One row a change, tab-separated. The target is the note as the 1599 printing has it, in its own
+# spelling (long s as s, & as and), read from the Internet Archive scan english-1599-geneva-bible.
+# field: text | k | w | anchor | verse (move to that verse) | drop | add (value is the new note's text)
+# checked_by: the name of the person who read it against the scan. scan_page: page of the scan PDF.
+# This file is for a person's rows. The machine first pass is in pass1/NNN.tsv (see pass1/README.md);
+# a row here wins over a pass-1 row for the same note and field.
+book	chapter	verse	k	field	value	checked_by	scan_page

@@ -1,0 +1,40 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	52	5	d	text	Albeit thou seeme to be neuer so sure setled	claude-p1	402
+PSA	52	6	e	text	For the eyes of the reprobate are shut vp at Gods iudgements.	claude-p1	402
+PSA	52	6	f	text	With ioyfull reuerence, seeing that he taketh their part against the wicked.	claude-p1	402
+PSA	52	8	g	text	He reioyceth to haue a place among the seruants of God, that he may grow in the knowledge of godlinesse.	claude-p1	402
+PSA	52	9	h	text	Executed his vengeance.	claude-p1	402
+PSA	53	1	a	add	Which was an instrument or kind of note.	claude-p1 add, unsure: note	402
+PSA	53	1	b	text	Whereas no regard is had of honestie or dishonestie, of vertue nor of vice, there the Prophet pronounceth that the people haue no God.	claude-p1	402
+PSA	53	2	c	add	Whereby he condemneth all knowledge and vnderstanding, that tendeth not to seeke God.	claude-p1 add	402
+PSA	53	4	d	add	Dauid pronounceth Gods vengeance against cruell gouernours, who hauing charge to defend and preserue Gods people, doe most cruelly deuoure them.	claude-p1 add	402
+PSA	53	5	e	text	When they thought there was none occasion to feare, the sudden vengeance of God lighted vpon them.	claude-p1	402
+PSA	53	5	f	text	Be the enemies power neuer so great, nor the danger so fearefull, yet God deliuereth his in due time.	claude-p1	402
+PSA	54	1	a	text	He declareth that when all meanes doe faile, God will deliuer euen as it were by miracle, them that call vnto him with an vpright conscience.	claude-p1	402
+PSA	54	3	b	text	To wit, the Ziphims.	claude-p1	402
+PSA	54	3	c	text	Saul and his armie, which were like cruell beasts, and could not be satisfied but by his death.	claude-p1	402
+PSA	54	4	d	text	Be they neuer so few, as he was with Ionathan.	claude-p1	402
+PSA	54	5	e	text	According to thy faithfull promise for my defence.	claude-p1	402
+PSA	54	6	f	text	For hypocrites serue God for feare or vpon conditions	claude-p1	402
+PSA	54	7	g	text	We may lawfully reioyce for Gods iudgements against the wicked, if our affections be pure.	claude-p1	402
+PSA	55	1	a	text	The earnestnesse of his prayer declareth the vehemency of his griefe in so much as he is compelled to burst out into cries.	claude-p1	402
+PSA	55	3	b	text	For the threatnings of Saul and his adherents	claude-p1	402
+PSA	55	3	c	text	They haue defamed me as a wicked person, or they haue imagined my destruction.	claude-p1	402
+PSA	55	5	d	text	There was no part of him, that was not astonished with extreme feare.	claude-p1	402
+PSA	55	6	e	text	Feare had driuen him to so great distresse, that he wished to be hid in some wildernes, and to be banished from that kingdome which God had promised that he should enioy.	claude-p1	402
+PSA	55	8	g	k	f	claude-p1	402
+PSA	55	8	f	text	From the cruell rage and tyranny of Saul.	claude-p1	402
+PSA	55	9	g	text	As in the confusion of Babylon when the wicked conspired against God.	claude-p1	402
+PSA	55	10	h	text	All lawes and good orders are broken, and onely vice and dissolution reigneth vnder Saul.	claude-p1	402
+PSA	55	12	i	text	If mine open enemie had sought mine hurt, I could the better haue auoided him.	claude-p1	402
+PSA	55	13	k	text	Which was not onely ioyned to me in friendship and counsell in worldly matters, but also in religion.	claude-p1	402
+PSA	55	15	l	text	As Korah, Dathan and Abiram.	claude-p1	402
+PSA	55	17	m	text	Which signifieth a feruent mind and sure trust to obtaine his petition, which thing made him earnest at all times in prayer.	claude-p1	402
+PSA	55	18	n	text	Euen the Angels of God fought on my side against mine enemies, 2. King. 6. 16.	claude-p1 unsure: fought	402
+PSA	55	19	o	text	But their prosperous estate still continueth.	claude-p1	402
+PSA	55	20	p	text	I did not prouoke him, but was at peace with him, yet he made war against me	claude-p1 unsure: made	402
+PSA	55	22	q	text	Though for their bettering and triall, he suffer them to slip for a time.	claude-p1	402
+PSA	55	23	r	text	Though they sometime liue longer, yet their life is cursed of God, vnquiet, and worse then any death.	claude-p1	402
+PSA	56	1	a	add	Being chased by the furie of his enemies into a strange countrey, he was a dumbe doue not seeking reuengeance.	claude-p1 add	402
+# PSA 53 a and PSA 56 a stand in the psalm titles; put at verse 1. PSA 55 8 g of staging repeats 55 9 g; the page has f at verse 8 with its own text.
+# not on page: PSA 52 5 c, PSA 56 1 b

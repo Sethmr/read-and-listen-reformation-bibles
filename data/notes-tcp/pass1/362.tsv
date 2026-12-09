@@ -1,0 +1,34 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+JOB	6	5	d	text	Thinke you that I cry without cause, seeing the bruit beasts doe not complaine when they haue what they would?	claude-p1	362
+JOB	6	6	e	text	Can a mans taste delight in that, that hath no sauour? meaning, that none take pleasure in affliction, seeing they cannot away with things that are vnsauoury to the mouth.	claude-p1 unsure: taste, sauour	362
+JOB	6	10	f	text	Herein he sinneth double, both in wishing through impatiency to die, and also in desiring of God a thing which was not agreable to his will.	claude-p1	362
+JOB	6	10	g	text	That is, let me die at once, before I come to distrust in Gods promise through my impatiencie.	claude-p1	362
+JOB	6	11	h	text	He feareth least he should be brought to inconueniences, if his sorowes should continue.	claude-p1	362
+JOB	6	13	i	text	Haue I not sought to helpe my selfe asmuch as was possible?	claude-p1	362
+JOB	6	15	k	text	He compareth those friendes which comfort vs not in misery, to a brooke, which in summer, when we neede waters, is drie, in winter is hard frozen, and in the time of raine, when we haue no need, ouerfloweth with water.	claude-p1	362
+JOB	6	19	l	text	They that passe thereby to go into the hot countreys of Arabia, thinke to find water there to quench their thirst, but they are deceiued.	claude-p1	362
+JOB	6	21	m	text	That is, like to this brooke, which deceiueth them that thinke to haue water there in their need, as I looked for consolation at your hands.	claude-p1	362
+JOB	6	22	n	text	He toucheth the worldling, which for no necessitie will giue part of their goods, and much more these men, which would not giue him comfortable words.	claude-p1	362
+JOB	6	24	o	text	Shew me wherein I haue erred, and I will confesse my fault.	claude-p1	362
+JOB	6	25	p	text	He that hath a good conscience doeth not shrinke at the sharpe words or reasonings of others, except they be able to perswade him by reason.	claude-p1	362
+JOB	6	26	q	text	Doe you cauill at my words because I should be thought to speake foolishly, which am now in miserie?	claude-p1	362
+JOB	6	28	r	text	Consider whether I speake as one that is driuen to this impatiencie through very sorow, or as on hypocrite as you condemne me.	claude-p1 unsure: on (printed so, for an)	362
+JOB	7	1	a	text	Hath not an hireling seruant some rest and ease? then in this my continuall torment I am worse then an hireling.	claude-p1	362
+JOB	7	3	b	text	My sorow hath continued from moneth to moneth and I haue looked for hope in vaine.	claude-p1	362
+JOB	7	5	c	text	This signifieth that his disease was rare and most horrible.	claude-p1	362
+JOB	7	6	d	text	Thus he speaketh in respect of the breuitie of mans life, which passeth without hope of returning: in consideration whereof he desireth God to haue compassion on him.	claude-p1	362
+JOB	7	9	e	text	If thou behold me in thine anger, I shall not be able to stand in thy presence.	claude-p1	362
+JOB	7	9	f	text	Shall no more enioy this mortall life.	claude-p1	362
+JOB	7	11	g	text	Seeing I can by none other meanes comfort my selfe, I will declare my griefe by words, and thus he speaketh as one ouercome with griefe of minde.	claude-p1	362
+JOB	7	12	h	text	Am not I a poore wretch? what needest thou then to lay so much paine on me?	claude-p1	362
+JOB	7	14	i	text	So that I can haue no rest, night nor day.	claude-p1	362
+JOB	7	15	h	k	k	claude-p1	362
+JOB	7	15	k	text	He speaketh as one ouercome with sorow, and not of iudgement, or of the examination of his faith.	claude-p1	362
+JOB	7	16	l	text	Seeing my terme of life is so short, let me haue some rest and ease.	claude-p1	362
+JOB	7	17	m	text	Seeing that man of himselfe is so vile, why doest thou giue him that honour to contend against him? Iob vseth all kinds of perswasion with God, that he might stay his hand.	claude-p1	362
+JOB	7	20	n	text	After all tentations faith brasteth forth and leadeth Iob to repentance: yet it was not in such perfection that he could bridle himselfe from reasoning with God, because that he still tried his faith.	claude-p1	362
+JOB	7	21	o	text	That is, I shall be dead.	claude-p1	362
+JOB	8	2	a	text	He declareth that their words which would diminish any thing from the iustice of God, is but as a puffe of wind that vanisheth away.	claude-p1	362
+JOB	8	4	b	text	That is, hath rewarded them according to their iniquitie: meaning, that Iob ought to be warned by the example of his children, that he offend not God.	claude-p1	362
+# the packet's JOB 7 15 h repeats the text of 7:12 h; the page prints k at 7:15 with its own note
+# not on page: JOB 6 3 b, JOB 6 4 c, JOB 8 5 c, JOB 8 7 d, JOB 8 8 e, JOB 8 9 f

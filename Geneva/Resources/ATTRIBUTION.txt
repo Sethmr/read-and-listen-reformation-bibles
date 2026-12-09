@@ -1,0 +1,32 @@
+Geneva Bible, 1599
+
+THE TEXT
+Source: eBible.org, "Geneva Bible 1599" (translation code enggnv): the Geneva Bible in its
+original 1599 spelling.
+Licence: Public Domain. eBible.org states that this digital copy is "freely available
+world-wide, with no copyright restrictions".
+
+Modern letters: when the "Modern letters" setting is on, the only change made to the 1599 text
+is the old use of the letters u and v, and i and j (heauen becomes heaven, vnto becomes unto,
+Iesus becomes Jesus). No other spelling is changed. The switch was made ahead of time by a
+cautious word-by-word check, so a few words may still show the old letters.
+
+THE NOTES
+Source: the marginal notes of the Geneva Bible, in the modern-spelling electronic edition
+distributed by the CrossWire Bible Society (SWORD module "Geneva", "Geneva Bible Translation
+Notes", version 1.1). The notes themselves date from the sixteenth century.
+The edition is keyed to the King James verse numbers. Where those differ from the Geneva
+numbers, each note was placed on the Geneva verse whose wording matches the note's own verse
+text. Notes that could not be placed with confidence were left out.
+
+THE VOICE
+Narration: generated for this app with Kokoro text-to-speech (model Kokoro-82M by hexgrad, Apache-2.0), voice am_michael, from this app's own text. Synthetic speech; not a human reading. Old spellings are respelt for speech only, with the King James Version (eBible.org eng-kjv, public domain) as a spelling reference; the words shown and the words spoken are the same words. Encoded to HE-AAC for this app.
+
+OLD WORDS
+The meanings of old words were written for this app and checked, word by word, against
+Webster's Revised Unabridged Dictionary (1913), which is in the public domain.
+
+READING PLANS
+The plans were made for this app from the chapters of this text. M'Cheyne's calendar is Robert
+Murray M'Cheyne's "Daily Bread" (Edinburgh, 1842), in the public domain, checked against two
+independent copies.

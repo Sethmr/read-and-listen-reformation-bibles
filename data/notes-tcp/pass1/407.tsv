@@ -1,0 +1,38 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	68	20	p	text	In most extreme dangers God hath infinite wayes to deliuer his.	claude-p1	407
+PSA	68	22	q	text	As he deliuered his Church once from Og of Bashan, and other tyrants, and from the danger of the red Sea, so will he still doe as oft as necessity requireth.	claude-p1	407
+PSA	68	23	r	text	That is, in the blood of that great slaughter, where dogs shall lappe blood.	claude-p1	407
+PSA	68	24	s	text	That is, how thou which art chiefe King goest out with thy people to warre, and giuest them the victory.	claude-p1	407
+PSA	68	25	t	text	He describeth the order of the people, when they went to the Temple to giue thanks for the victorie.	claude-p1	407
+PSA	68	26	u	text	Which come of the Patriarch Iaakob.	claude-p1	407
+PSA	68	27	x	text	Beniamin is called little, because he was the yongest sonne of Iaakob.	claude-p1	407
+PSA	68	27	y	text	Who was some chiefe ruler of the tribe.	claude-p1	407
+PSA	68	29	z	text	Declare out of thine holy palace thy power for the defence of thy Church Ierusalem.	claude-p1	407
+PSA	68	30	a	text	He desireth that the pride of the mighty may be destroyed, which accustomed to garnish their shooes with siluer, and therefore for their glittering pompe thought themselues aboue all men.	claude-p1	407
+PSA	68	31	b	text	He prophecieth that the Gentiles shall come to the true knowledge and worship of God.	claude-p1	407
+PSA	68	33	c	text	By his terrible thunders hee will make himselfe to be knowen the God of all the world.	claude-p1	407
+PSA	68	35	d	add	In shewing fearefull iudgements against thine enemies for the saluation of thy people.	claude-p1 add	407
+PSA	68	35	c	k	e	claude-p1	407
+PSA	68	35	e	text	He alludeth to the Tabernacle which was diuided into three parts.	claude-p1	407
+PSA	69	1	a	text	Of Shoshannim, reade Psalm 45.	claude-p1	407
+PSA	69	1	b	text	Dauid signifieth by the waters, in what great dangers he was, out of the which God did deliuer him.	claude-p1	407
+PSA	69	2	c	text	No firmitie or stablenesse to settle my feete.	claude-p1	407
+PSA	69	3	d	text	Though his senses failed him, yet his faith was constant, and incouraged him still to pray.	claude-p1 unsure: failed, was constant, and, still	407
+PSA	69	4	e	text	Condemning me giltles.	claude-p1 unsure: giltles	407
+PSA	69	4	f	text	They iudged me poore innocent as a theefe, and gaue my goods to others as though I had stollen them.	claude-p1 unsure: iudged, theefe, gaue my, stollen them	407
+PSA	69	5	g	text	Though I be guiltie to theeward, yet am I innocent toward them.	claude-p1	407
+PSA	69	6	h	text	Let not mine euill intreatie of the enemies be an occasion, that the faithfull fall from thee.	claude-p1 unsure: euill intreatie	407
+PSA	69	9	i	text	When I sawe thine enemies pretend thy Name onely in mouth, and in their life denie the same, thine holy Spirit thrust me forward to reproue them and defend thy glorie.	claude-p1 unsure: sawe, pretend, mouth, holy Spirit, thrust, forward, reproue	407
+PSA	69	10	k	text	My zeale mooued me to lament and pray for my saluation.	claude-p1	407
+PSA	69	12	l	text	The more hee sought to winne them to God, the more they were against him both poore and rich.	claude-p1	407
+PSA	69	13	m	text	Knowing that albeit I suffer now trouble, yet thou hast a time wherein thou hast appointed my deliuerance.	claude-p1 unsure: albeit	407
+PSA	69	14	n	text	He sheweth a liuely faith, in that that he assureth himselfe, that God is fauourable to him, when hee seemeth to be angrie: and at hand when hee seemeth to be farre off.	claude-p1 unsure: liuely, fauourable	407
+PSA	69	17	o	text	Not that hee feared that God would not heare him, but that care made him to thinke that God deferred long.	claude-p1	407
+PSA	69	19	p	text	Thou seest that I am beset as a sheepe among many woolues.	claude-p1 unsure: sheepe among, woolues	407
+PSA	69	20	q	text	He sheweth that it is in vaine to put our trust in men in our great necessities, but that our comfort onely dependeth of God: for man rather increaseth our sorrowes, then diminisheth them, Iohn 19. 29.	claude-p1 unsure: necessities, rather increaseth, sorrowes	407
+PSA	69	22	r	text	He desireth God to execute his iudgements against the reprobate, which cannot by any meanes be turned, Rom. 11. 9.	claude-p1 unsure: execute, reprobate	407
+PSA	69	23	s	text	Take both iudgement and power from them.	claude-p1	407
+PSA	69	25	t	text	Punish not onely them but their posteritie which shall be like vnto them.	claude-p1	407
+PSA	69	27	u	text	By their continuance and increasing in their sinnes, let it be knowen that they be of the reprobate.	claude-p1	407
+# the foot of the right column prints "Actes 1. 20." in italic between notes s and t, a cross reference (Ps 69:25 in Acts 1:20), left out
+# not on page: none

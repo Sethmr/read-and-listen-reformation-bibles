@@ -1,0 +1,18 @@
+edition martin: Bible Martin 1744
+source FreBDM1744 sha256 96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628
+
+books 66, chapters 1189, verses 31166, words 780817
+verses changed by cleaning: 18441
+hand corrections applied: 93
+psalm titles kept as chapter titles: 0
+taken out by the reader: section heading 1247, text in a chapter-heading slot 54
+text files 5170726 bytes
+
+verse slots the source leaves empty (left out; the numbers skip): 4
+  PSA 69:37
+  PSA 102:29
+  PSA 108:14
+  PSA 140:14
+
+reader problems accepted in source.knownProblems: 1
+  walk out of step: slot for HAG 1 holds chapter Hag.2

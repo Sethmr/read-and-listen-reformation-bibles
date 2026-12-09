@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every phrase the app shows or speaks, in English: the base table. A sibling edition (docs/SIBLINGS.md)
+     replaces all of them from Editions/<id>/android/res/values/strings.xml, which tools/edition_strings.py
+     writes. Text put into a phrase is %1$s, a whole number %1$d, numbered in order. -->
+<resources>
+    <string name="app_name" translatable="false">Geneva</string>
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="done">Done</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="remove">Remove</string>
+    <string name="search">Search</string>
+    <string name="saved">Saved</string>
+    <string name="reading_settings">Reading settings</string>
+    <string name="books">Books</string>
+    <string name="old_testament">Old Testament</string>
+    <string name="new_testament">New Testament</string>
+    <string name="about">About</string>
+    <string name="licences">Licences</string>
+    <string name="my_note">My note</string>
+    <string name="listen">Listen</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="playing">Playing</string>
+    <string name="paused">Paused</string>
+    <string name="previous_chapter">Previous chapter</string>
+    <string name="next_chapter">Next chapter</string>
+    <string name="cannot_listen">Cannot listen</string>
+    <string name="no_recording_for_chapter">There is no recording for this chapter.</string>
+    <string name="listening_could_not_start">Listening could not start here.</string>
+    <string name="open_books_action">Open Books, to choose a book and chapter</string>
+    <string name="off">Off</string>
+    <string name="end_of_chapter">End of chapter</string>
+    <string name="one_minute_left">1 minute left</string>
+    <string name="close_player">Close player</string>
+    <string name="back_one_verse">Back one verse</string>
+    <string name="forward_one_verse">Forward one verse</string>
+    <string name="back_to_reading">Back to the reading</string>
+    <string name="speed">Speed</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="selected">Selected</string>
+    <string name="first_run_hint">Tap the middle of the page to hide or show the controls.</string>
+    <string name="delete_note_question">Delete this note?</string>
+    <string name="verse_clip_label">Verse</string>
+    <string name="search_placeholder">Words, or a reference like jn 3:16</string>
+    <string name="clear_search">Clear search</string>
+    <string name="go_to_the_verse">Go to the verse</string>
+    <string name="search_the_bible">Search the Bible</string>
+    <string name="search_help">Type words to find, or a reference such as john 3:16, 1 cor 13 or ps 23. Add * to match word endings, as in lov*.</string>
+    <string name="searching">Searching</string>
+    <string name="check_spelling">Check the spelling or try other words.</string>
+    <string name="search_not_working">Search is not working</string>
+    <string name="search_not_working_help">The Bible text could not be read. Close the app and open it again, then search once more.</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="highlights">Highlights</string>
+    <string name="my_notes">My notes</string>
+    <string name="share_all_notes">Share all notes</string>
+    <string name="show">Show</string>
+    <string name="order">Order</string>
+    <string name="search_my_notes">Search my notes</string>
+    <string name="no_bookmarks">No bookmarks</string>
+    <string name="no_bookmarks_help">Press and hold a verse, then choose Add bookmark.</string>
+    <string name="no_highlights">No highlights</string>
+    <string name="no_highlights_help">Press and hold a verse, then pick a colour.</string>
+    <string name="no_notes">No notes</string>
+    <string name="no_notes_help">Press and hold a verse, then choose My note.</string>
+    <string name="edit_your_note">Edit your note</string>
+    <string name="section_type">Type</string>
+    <string name="smaller_text">Smaller text</string>
+    <string name="larger_text">Larger text</string>
+    <string name="sample_text">In the beginning God created the heaven and the earth.</string>
+    <string name="line_spacing">Line spacing</string>
+    <string name="section_layout">Layout</string>
+    <string name="verses">Verses</string>
+    <string name="verse_numbers">Verse numbers</string>
+    <string name="justified">Justified</string>
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="licences_missing">The licence texts are missing from this copy of the app.</string>
+    <string name="synthetic_voice">The narration is a synthetic voice, not a person reading.</string>
+    <string name="deleting_removes">Deleting the app also removes your bookmarks, highlights and notes.</string>
+    <string name="credits_missing">The credits are missing from this copy of the app.</string>
+    <string name="listen_from_here">Listen from here</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="add_bookmark">Add bookmark</string>
+    <string name="bookmarked">Bookmarked</string>
+    <string name="not_bookmarked">Not bookmarked</string>
+    <string name="remove_highlight">Remove highlight</string>
+    <string name="delete_note">Delete note</string>
+    <string name="write_a_note">Write a note on this verse</string>
+    <string name="bible_text_not_opened">The Bible text could not be opened.</string>
+    <string name="chapter_unreadable">This chapter could not be read. Reinstalling the app restores the text.</string>
+    <string name="modern_letters" translatable="false">Modern letters</string>
+    <string name="modern_letters_help" translatable="false">Only u and v, and i and j, are changed: heauen becomes heaven, Iesus becomes Jesus. Every other 1599 spelling stays.</string>
+    <string name="chapter_of">Chapter %1$d of %2$d</string>
+    <string name="chapter_of_in_book">Chapter %1$d of %2$d in %3$s</string>
+    <string name="percent_through_book">%1$d percent through the book</string>
+    <string name="minutes_left">%1$d minutes left</string>
+    <string name="minutes">%1$d minutes</string>
+    <string name="reading_ref">Reading %1$s</string>
+    <string name="speed_and_sleep_state">Speed %1$s, sleep timer %2$s</string>
+    <string name="note_will_be_removed">Your note on %1$s will be removed. This cannot be undone.</string>
+    <string name="go_to">Go to %1$s</string>
+    <string name="verse_count_one">%1$d verse</string>
+    <string name="verse_count_many">%1$d verses</string>
+    <string name="verse_count_truncated">%1$d verses, showing the first %2$d</string>
+    <string name="no_results_for">No results for “%1$s”</string>
+    <string name="color_highlight">%1$s highlight</string>
+    <string name="typeface_name">%1$s typeface</string>
+    <string name="size_n">Size %1$d</string>
+    <string name="theme_name">%1$s theme</string>
+    <string name="version_line">Version %1$s (%2$s)</string>
+    <string name="my_note_on">My note on %1$s</string>
+    <string name="chapter_heading">Chapter %1$d</string>
+    <string name="page_of">%1$d of %2$d</string>
+    <string name="my_notes_export">My notes, %1$s</string>
+    <string name="theme_night">Night</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_paper">Paper</string>
+    <string name="leading_compact">Compact</string>
+    <string name="leading_normal">Normal</string>
+    <string name="leading_relaxed">Relaxed</string>
+    <string name="layout_verse_per_line">Verse per line</string>
+    <string name="layout_flowing">Flowing text</string>
+    <string name="order_newest_first">Newest first</string>
+    <string name="order_bible_order">Bible order</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_rose">Rose</string>
+    <string name="problem_unavailable">Listening is not available.</string>
+    <string name="problem_no_voice">This book has no recording.</string>
+    <string name="problem_missing_audio">The recording for this passage is missing.</string>
+    <string name="problem_could_not_play">Could not start playing. Try again when other audio has stopped.</string>
+
+    <!-- Reading plans (docs/READING_PLANS.md). Progress counts readings finished; never "behind" or "missed". -->
+    <string name="reading_plans">Reading plans</string>
+    <string name="plans_following">Following</string>
+    <string name="plans_following_count">Following %1$d plans</string>
+    <string name="plans_more">More plans</string>
+    <string name="plan_day">Day %1$d</string>
+    <string name="plan_days">%1$d days</string>
+    <string name="plan_readings">%1$d of %2$d readings</string>
+    <string name="plan_ahead_one">1 day ahead</string>
+    <string name="plan_ahead">%1$d days ahead</string>
+    <string name="plan_finished">Finished</string>
+    <string name="plan_finished_title">Plan finished</string>
+    <string name="plan_finished_on">Finished on %1$s.</string>
+    <string name="plan_open_readings">Open readings</string>
+    <string name="plan_coming_up">Coming up</string>
+    <string name="plan_every_day">Every day</string>
+    <string name="plan_first_days">The first days</string>
+    <string name="plan_start">Start this plan</string>
+    <string name="plan_start_today">Start with today\'s readings (%1$s)</string>
+    <string name="plan_start_january">Start at January 1</string>
+    <string name="plan_no_schedule">There is no schedule to keep. The plan counts the readings you finish, by reading or by listening, whenever you do them.</string>
+    <string name="plan_paused_note">Paused. Readings are not ticked by themselves while a plan is paused; you can still tick them here.</string>
+    <string name="plan_resume">Resume</string>
+    <string name="plan_restart">Start again</string>
+    <string name="plan_restart_question">Start this plan again?</string>
+    <string name="plan_restart_message">Every reading ticked in this plan is cleared.</string>
+    <string name="plan_stop">Stop following</string>
+    <string name="plan_stop_question">Stop following this plan?</string>
+    <string name="plan_stop_message">The plan and every reading ticked in it are removed. You can start it again at any time.</string>
+    <string name="plan_options">Plan options</string>
+    <string name="plan_mark_done">Mark as done</string>
+    <string name="plan_mark_not_done">Mark as not done</string>
+    <string name="plan_partly_done">Partly done</string>
+    <string name="plan_opens_reading">Opens the reading</string>
+    <string name="plan_name_year">The whole Bible in a year</string>
+    <string name="plan_name_nt90">The New Testament in 90 days</string>
+    <string name="plan_name_psalms_proverbs">Psalms and Proverbs in a month</string>
+    <string name="plan_name_gospels30">The four Gospels in 30 days</string>
+    <string name="plan_name_mcheyne">M\'Cheyne\'s calendar</string>
+    <string name="plan_summary_year">From Genesis to Revelation, a few chapters a day.</string>
+    <string name="plan_summary_nt90">Matthew to Revelation in three months.</string>
+    <string name="plan_summary_psalms_proverbs">A few psalms and a chapter of Proverbs each day.</string>
+    <string name="plan_summary_gospels30">Matthew, Mark, Luke and John in a month.</string>
+    <string name="plan_summary_mcheyne">Robert Murray M\'Cheyne\'s plan of 1842: four readings a day, the Old Testament once and the New Testament and Psalms twice in a year.</string>
+
+    <!-- The glossary of old words: the English app only (docs/GLOSSARY.md). -->
+    <string name="mark_old_words" translatable="false">Mark old words</string>
+    <string name="old_words" translatable="false">Old words</string>
+    <string name="old_words_help" translatable="false">A dotted line marks a word whose meaning has changed or gone out of use. Tap it to see what it meant.</string>
+    <string name="old_word_spoken" translatable="false">%1$s: %2$s</string>
+    <string name="old_word_in" translatable="false">In %1$s</string>
+    <!-- A name and what goes with it ("M'Cheyne's calendar: December 9"); the same in every language. -->
+    <string name="label_value" translatable="false">%1$s: %2$s</string>
+    <!-- The daily reminder of a reading plan (PlanReminders.kt). -->
+    <string name="plan_reminder">Daily reminder</string>
+    <string name="plan_reminder_time">Time</string>
+    <string name="plan_reminder_help">A notice on this device at this time, naming your next readings. None comes on a day you have already read in this plan.</string>
+    <string name="plan_reminder_refused">Reminders are off in Settings.</string>
+    <string name="open_settings">Open Settings</string>
+    <!-- The notification channel's name in the system's settings. -->
+    <string name="plan_reminder_channel">Reading plan</string>
+</resources>

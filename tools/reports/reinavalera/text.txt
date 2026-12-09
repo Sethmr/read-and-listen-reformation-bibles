@@ -1,0 +1,18 @@
+edition reinavalera: Reina-Valera 1865
+source SpaRV1865 sha256 8bd10ab11a415447302fd08796fd46ccce01d64c06ada7174159ef00a21c5596
+
+books 66, chapters 1189, verses 31098, words 706774
+verses changed by cleaning: 1667
+hand corrections applied: 0
+psalm titles kept as chapter titles: 125
+taken out by the reader: footnote 38, psalm title kept apart 126, section heading 22
+text files 4419934 bytes
+
+verse slots the source leaves empty (left out; the numbers skip): 4
+  1CH 3:24
+  2CH 33:25
+  PSA 13:6
+  JER 39:18
+
+chapter titles outside the Psalms: 1
+  PRO 10: Las parábolas de Salomón.

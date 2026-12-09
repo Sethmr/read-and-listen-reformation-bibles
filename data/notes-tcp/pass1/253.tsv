@@ -1,0 +1,17 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+1KI	9	4	a	text	If thou walke in my feare, and withdraw thy selfe from the common manner of men, which follow their sensualitie.	claude-p1	253
+1KI	9	6	b	text	God declareth that disobedience against him, is the cause of his displeasure, and so of all miserie.	claude-p1	253
+1KI	9	7	c	text	The world shall make of you a mocking stocke for the vile contempt and abusing of Gods most liberall benefits.	claude-p1	253
+1KI	9	14	d	text	For his tribute toward the building.	claude-p1	253
+1KI	9	14	e	text	The common talent was about threescore pound weight.	claude-p1	253
+1KI	9	15	f	text	Millo was as the towne house or place of assembly which was open aboue.	claude-p1	253
+1KI	9	19	g	text	Cities for his munitions of warre.	claude-p1	253
+1KI	9	20	h	text	These were as bondmen and paid what was required, either labour or money.	claude-p1	253
+1KI	9	23	i	add	The ouerseers of Salomons workes, were diuided into three parts: the first contained 3300. the second 300. and the third 250. which were Israelites: so here are contained the two last parts, which make 550. looke more, 2. Chron. 8,10.	claude-p1 add	253
+1KI	9	28	k	text	In the 2. Chron. 8,18. is made mention of thirtie more, which seeme to haue beene employed for their charges.	claude-p1	253
+1KI	10	1	a	add	Iosephus saith that shee was Queene of Ethiopia, and that Sheba was the name of the chiefe citie of Meroe, which is an yland of Nilus.	claude-p1 add	253
+1KI	10	5	b	text	That is, the whole order, and trade of his house.	claude-p1	253
+1KI	10	8	c	text	But much more happy are they, which heare the wisdome of God reueiled in his worde.	claude-p1 cut: wh-, wisdome, reueiled in his worde from 1561 (end of note covered by a repair patch)	253
+# unreadable: 1KI 10 9 d (covered by a repair patch from 1 Kings 12), 1KI 10 9 e (covered by the same patch) (read in 1594, w1594-271)
+# the foot of the right column is a repair patch from 1 Kings 12 (notes a, b and an Or); not read here
+# not on page: none

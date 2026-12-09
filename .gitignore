@@ -1,0 +1,29 @@
+.build/
+DerivedData/
+xcuserdata/
+.DS_Store
+*.profraw
+
+# Unpacked sources; the two zips they come from stay tracked.
+data/raw/ebible/usfm/
+data/raw/crosswire/sword/
+# About 1 GB of downloaded audio input; not bundled from here.
+data/raw/hexapla/
+
+tools/__pycache__/
+tools/audit/__pycache__/
+
+# The converted narration (1.1 GB, rebuilt by tools/build_audio.py --audio); not tracked.
+data/audio/
+Geneva/Resources/Audio/
+
+# Voice comparison clips (John 3:16-21), regenerated on demand; not tracked.
+data/voice-samples/
+
+# Generated narration work files (spoken respelling, raw audio); rebuilt by tools/spoken_text.py and tools/build_voice.py.
+data/voice/
+# King James text used only as a spelling reference; the zip stays tracked.
+data/raw/ebible-kjv/usfm/
+
+# Sibling editions: generated narration audio (rebuilt by tools/edition_voice.py); not tracked.
+Editions/*/Bundle/Audio/

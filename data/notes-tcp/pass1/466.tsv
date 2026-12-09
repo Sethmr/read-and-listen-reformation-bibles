@@ -1,0 +1,45 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+ISA	5	1	a	text	The Prophet by this song doth set before the peoples eyes their ingratitude, and Gods mercy.	claude-p1	466
+ISA	5	1	b	text	That is, to God.	claude-p1	466
+ISA	5	1	c	text	Meaning, that he had planted his Church in a place most plentifull and abundant.	claude-p1	466
+ISA	5	2	d	text	He spared no diligence nor cost.	claude-p1	466
+ISA	5	2	e	text	In the seuenth verse he declareth what they were.	claude-p1	466
+ISA	5	3	f	text	He maketh them iudges in their owne cause, for as much as it was euident that they were the cause of their owne ruine.	claude-p1	466
+ISA	5	5	g	text	I will take no more care for it: meaning, that he would take from them his word and ministers, and all other comforts, and send them contrary plagues.	claude-p1	466
+ISA	5	7	h	text	Iudgement and righteousnesse are true fruits of the feare of God, and therefore in the cruell oppressors there is no religion.	claude-p1	466
+ISA	5	7	i	text	Of them that are oppressed.	claude-p1	466
+ISA	5	8	k	text	To wit, for the poore to dwell in.	claude-p1	466
+ISA	5	9	l	text	I haue heard the complaint and cry of the poore.	claude-p1	466
+ISA	5	10	m	text	Which conteineth about ten pottels: so that euery acre should but yeeld one pottel.	claude-p1	466
+ISA	5	10	n	text	Which conteineth an hundreth pottels.	claude-p1	466
+ISA	5	10	o	text	An Ephah conteineth ten pottels, and is in dry things as much as Bath is in liquors.	claude-p1	466
+ISA	5	11	p	text	That spare no pain nor diligence to follow their lustes.	claude-p1	466
+ISA	5	11	q	text	Which are neuer weary of their rioting and excessiue pleasures, but vse all meanes to prouoke to the same.	claude-p1	466
+ISA	5	12	r	text	They regard not the prouident care of God ouer them, nor for what end he hath created them.	claude-p1	466
+ISA	5	13	s	text	That is, shall certainely goe: for so the Prophets vse to speake as though the thing which shall come to passe, were done already.	claude-p1	466
+ISA	5	13	t	text	Because they would not obey the word of God.	claude-p1	466
+ISA	5	14	u	text	Meaning, the graue shall swallow vp them that shall die for hunger and thirst, and yet for all this great destruction it shall neuer be satiate.	claude-p1	466
+ISA	5	17	x	text	God comforteth the poore lambes of his Church, which had bene strangers in other countreys, promising that they should dwell in those places againe, whereof they had bene depriued by the fat and cruell tyrants.	claude-p1	466
+ISA	5	18	y	text	Which vse all allurements, occasions, and excuses to harden their conscience in sin.	claude-p1	466
+ISA	5	19	z	text	He sheweth what are the words of the wicked, when they are menaced with Gods iudgements, 2. Pet. 3. 4.	claude-p1	466
+ISA	5	20	a	text	Which are not ashamed of sinne, nor care for honestie, but are growen to a desperate impietie.	claude-p1	466
+ISA	5	21	b	text	Which are contemners of all doctrine and admonition.	claude-p1	466
+ISA	5	22	c	text	Which are neuer weary, but shew their strength, and bragge in gluttony and drunkenes.	claude-p1	466
+ISA	5	24	d	text	Both they and their posteritie, so that nothing shall be left.	claude-p1	466
+ISA	5	25	e	text	He sheweth that God had so sore punished this people, that the dumbe creatures, if they had beene so plagued, would haue bin more sensible, and therefore his plagues must continue, till they begin to feele them.	claude-p1	466
+ISA	5	26	f	text	Hee will make the Babylonians to come against them at his becke, and to fight vnder his standard.	claude-p1	466
+ISA	5	27	g	text	They shalbe prompt and lustie to execute Gods vengeance.	claude-p1	466
+ISA	5	27	h	text	The enemy shall haue none impediment.	claude-p1	466
+ISA	5	29	i	text	Whereby is declared the cruelty of the enemie.	claude-p1	466
+# ISA 5 30: staging has two notes lettered k ("The Iewes shal finde no succour", then "In the land of Iudah"); the page letters them k and l. Rows are applied in order to the first note with the letter, so the next three rows swap them: the first note becomes l and takes the Iudah text, the second keeps k and takes the Iewes text.
+ISA	5	30	k	k	l	claude-p1	466
+ISA	5	30	k	text	The Iewes shall find no succour.	claude-p1	466
+ISA	5	30	l	text	In the land of Iudah.	claude-p1	466
+ISA	6	1	a	text	God sheweth not himselfe to man in his maiestie, but according as mans capacitie is able to comprehend him, that is by visible signes, as Iohn Baptist saw the holy Ghost in the forme of a doue.	claude-p1	466
+ISA	6	1	b	text	As a Iudge ready to giue sentence.	claude-p1	466
+ISA	6	1	c	text	Of his garment, or of his throne.	claude-p1	466
+ISA	6	2	d	text	They were Angels, so called because they were of a fierie colour, to signifie that they burnt in the loue of God, or were light as fire to execute his will.	claude-p1	466
+ISA	6	2	e	text	Signifying, that they were not able to endure the brightnesse of Gods glory.	claude-p1	466
+ISA	6	2	f	text	Whereby was declared that man was not able to see the brightnesse of God in them.	claude-p1	466
+ISA	6	2	g	text	Wich thing declareth the prompte obedience of the Angels to execute Gods commandement.	claude-p1	466
+# not on page: ISA 4 6 k, ISA 6 3 h, ISA 6 3 i

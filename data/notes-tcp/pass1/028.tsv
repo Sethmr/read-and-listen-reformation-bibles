@@ -1,0 +1,18 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+GEN	29	1	a	text	That is, hee went forth on his iourney.	claude-p1	28
+GEN	29	2	b	text	Thus hee was directed by the onely prouidence of God, who brought him also to Labans house.	claude-p1	28
+GEN	29	4	c	text	It seemeth that in those dayes the custome was to call euen strangers, brethren.	claude-p1	28
+GEN	29	6	d	text	Or, he is in peace? by the which word the Ebrewes signifie all prosperitie.	claude-p1	28
+GEN	29	13	e	text	That is, the cause why he departed from his fathers house, and what he saw in the way.	claude-p1	28
+GEN	29	14	f	text	That is, of my blood and kinred.	claude-p1	28
+GEN	29	20	g	text	Meaning, after that the yeeres were accomplished.	claude-p1	28
+GEN	29	23	h	add	The cause why Iaakob was deceiued was, that in old time the wife was couered with a vaile, when she was brought to her husband in signe of chastity and shamefullnesse.	claude-p1 add	28
+GEN	29	26	i	text	He esteemed more the profite that he had of Iaakobs seruice, then either his promise or the maner of the country, though he alledged custome for his excuse.	claude-p1	28
+GEN	29	31	k	text	This declareth that oft times they which are despised of men, are fauoured of God.	claude-p1	28
+GEN	29	32	l	text	Hereby appeareth, that she had recourse to God in her affliction.	claude-p1	28
+GEN	29	32	m	text	For children are a great cause of mutuall loue betweene man and wife.	claude-p1	28
+GEN	30	2	a	text	It is onely God that maketh barren and fruitfull, and therefore I am not in fault.	claude-p1	28
+GEN	30	3	b	text	I wil receiue her children on my lap, as though they were mine owne.	claude-p1	28
+GEN	30	8	c	text	The arrogancy of mans nature appeareth in that she contemneth her sister, after she hath receiued this benefit of God to beare children.	claude-p1	28
+# GEN 29 23 h: not in the 1561 staging; the body letter in 29:23 ("But h when the euening") prints like b
+# not on page: GEN 28 20 h

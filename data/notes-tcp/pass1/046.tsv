@@ -1,0 +1,17 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+EXO	1	1	a	text	Moses describeth the wonderfull order that God obserueth in performing his promise to Abraham, Gen. 15, 14.	claude-p1	46
+EXO	1	7	b	text	Hee meaneth the countrey of Goshen.	claude-p1	46
+EXO	1	8	c	text	Hee considered not how God had preserued Egypt for Iosephs sake.	claude-p1	46
+EXO	1	10	d	text	Into Canaan, and so we shall lose our commoditie.	claude-p1	46
+EXO	1	12	e	text	The more that God blesseth his, the more doth the wicked enuie them.	claude-p1	46
+EXO	1	15	f	text	These seeme to haue bin the chiefe of the rest.	claude-p1 unsure: These	46
+EXO	1	19	g	text	Their disobedience herein was lawfull, but their dissembling euill.	claude-p1	46
+EXO	1	21	h	text	That is, God increased the families of the Israelites by their meanes.	claude-p1	46
+EXO	1	22	i	text	When Tyrants can not preuaile by craft, they burst forth into open rage.	claude-p1 unsure: can, craft, forth, rage (first letters lost in the gutter)	46
+EXO	2	1	a	text	This Leuite was called Amram, who married Iochabed, Chap. 6. 20.	claude-p1	46
+EXO	2	3	b	text	Committing him to the prouidence of God, whom she could not keepe from the rage of the tyrant.	claude-p1	46
+EXO	2	8	c	text	Mans counsell cannot hinder that which God hath determined shall come to passe.	claude-p1	46
+EXO	2	11	d	text	That is, was fourty yeere olde, Act. 7. 23.	claude-p1	46
+EXO	2	12	e	text	Being assured that God had appoynted him to deliuer the Israelites, Act. 7. 25.	claude-p1	46
+# the EXO argument ends at the top of this page; it starts on page 45 and its row is in 045.tsv
+# not on page: EXO argument (starts on page 45), EXO 2 14 f

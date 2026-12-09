@@ -1,0 +1,21 @@
+Bible Martin 1744
+
+LE TEXTE
+Source : CrossWire Bible Society, module SWORD « FreBDM1744 » (version 2.0, 2021) : la Sainte Bible, version de David Martin (révision de 1744), en orthographe modernisée, d’après le texte publié sur le site earnestlycontending.com.
+
+Licence : domaine public, selon le module.
+
+Le texte est donné tel que la source le fournit, sauf sur ces points : les restes du site web d’où il a été copié (lignes de séparation, liens « Retournez au Début », mention d’hébergement) sont retirés ; les crochets autour des mots ajoutés par les traducteurs sont retirés ; les apostrophes, les guillemets et les espaces devant la ponctuation sont uniformisés ; les souscriptions finales de deux épîtres (2 Timothée, Tite), seules restées dans cette copie, sont omises ; le titre du Psaume 133, perdu dans la copie, est rétabli ; des fautes de frappe évidentes (un chiffre à la place d’une lettre, une lettre en trop, manquante ou intervertie, une espace ou une apostrophe oubliée) sont corrigées, chacune vérifiée contre le contexte et la Bible d’Ostervald. Les mots et l’orthographe ancienne de Martin ne sont pas modernisés.
+
+Dans la copie utilisée, le chapitre 10 de l’Exode, tout le second livre des Chroniques et tout le livre de Job ne sont pas le texte de Martin : ils reproduisent mot pour mot une version d’Ostervald (celle que publie eBible.org sous le code fra_fob, domaine public selon eBible.org). Ils sont gardés tels quels en attendant le texte de Martin pour ces passages.
+
+LA VOIX
+Narration : générée pour cette application avec la synthèse vocale Kokoro (modèle Kokoro-82M de hexgrad, Apache-2.0), voix ff_siwis, à partir du texte même de cette application. Voix de synthèse ; ce n’est pas une personne qui lit. Les noms propres sont réécrits pour la voix seulement ; les mots affichés et les mots prononcés sont les mêmes. Encodée en HE-AAC pour cette application.
+
+La voix ff_siwis a été entraînée sur « The SIWIS French Speech Synthesis Database » de Junichi Yamagishi, Pierre-Edouard Honnet, Philip N. Garner et Alexandros Lazaridis (University of Edinburgh, School of Informatics, The Centre for Speech Technology Research, 2017), https://doi.org/10.7488/ds/1705, sous licence Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Cette application ne contient pas ces enregistrements, seulement la voix tirée d’eux. La base est fournie telle quelle, sans garantie. Ses auteurs et l’université ne sont pas associés à cette application et ne la cautionnent pas.
+
+LES CARACTÈRES
+EB Garamond, Crimson Pro, Lora et Libre Baskerville sont inclus sous la SIL Open Font License 1.1 ; leurs mentions de droits d’auteur et la licence figurent plus bas, sous Licences. Les deux autres polices sont celles de cet appareil.
+
+LE LOGICIEL
+Cette application est construite avec AndroidX, Jetpack Compose et Media3 (The Android Open Source Project, Apache License 2.0) et avec kotlinx.serialization et kotlinx.coroutines (JetBrains, Apache License 2.0). Ses symboles de commande viennent de Material Symbols (Google, Apache License 2.0).

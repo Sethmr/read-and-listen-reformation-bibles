@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geneva notes spot-check</title>
+<meta name="claude:search" content="A proofreading sheet for the Geneva Bible marginal notes: each sampled scan page of the 1599 printing shown beside its machine transcription, with doubtful words highlighted. The checker taps any note that is wrong, types what it should read, and marks each page done. Looks like a galley proof beside its original, one page at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful proof desk: quiet, exact, nothing between the reader and the two texts.
+   IDEA: a galley proof laid beside the original leaf, with a highlighter and a red pen.
+   PICTURE: the scan itself, large, zoomable, beside the transcription.
+   COLOUR and TYPE: white sheet, black ink, highlighter yellow for doubt, red pen for errors; EB Garamond for the notes, Inter for the desk.
+   LAYOUT: scan left (sticky) and rows right above 900px; scan on top below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--ink:light-dark(#16161a,#ecebe6);--mute:light-dark(#5d5f66,#a3a5ad);--line:light-dark(#e3e3e6,#2b2e35);--panel:light-dark(#f5f5f3,#1d2026);--hi:light-dark(#ffe45c,#7a6a12);--cut:light-dark(#2457d6,#8fb0ff);--red:light-dark(#c8261e,#ff7b72);--ok:light-dark(#17803d,#5fd68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,14px) 12px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(24px,3.4vw,36px)/1.08 Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
+.how{margin:0;color:var(--mute);max-width:70ch}
+.meter{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px}
+.bar{flex:1 1 220px;height:8px;background:var(--panel);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.chips button{flex:none;font:500 13px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button.cur{border-color:var(--ink);font-weight:600}.chips button.done{background:light-dark(#e6f4ea,#173322)}.chips button.err{border-color:var(--red);color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.scan{position:sticky;top:50px;height:calc(100vh - 50px);display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+.tools{display:flex;gap:6px;padding:8px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.tools button,.btn{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button.on{border-color:var(--ink)}
+.view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.view img{display:block;width:100%;height:auto}
+.rows{padding:14px max(3vw,14px) 40px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2{font:600 22px/1.2 Inter,sans-serif;margin:0}
+.src{font-size:13px;color:var(--mute)}
+.row{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.row.bad{background:light-dark(#fff1f0,#2a1716)}
+.ref{font:600 13px Inter,sans-serif;white-space:nowrap;padding-top:4px}
+.txt{font:18px/1.45 "EB Garamond",Georgia,serif}
+.tag{display:inline-block;font:500 12px Inter,sans-serif;color:var(--mute);margin-left:6px}
+mark{background:var(--hi);color:inherit;padding:0 2px;border-radius:2px}
+u.cut{text-decoration:underline dotted 2px var(--cut);text-underline-offset:3px}
+.why{grid-column:2/4;font-size:13px;color:var(--mute)}
+.wrong{min-height:40px;min-width:76px;font:500 13px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.row.bad .wrong{border-color:var(--red);color:var(--red);font-weight:600}
+.fix{grid-column:2/4;display:none}.row.bad .fix{display:block}
+.fix input{width:100%;font:17px "EB Garamond",Georgia,serif;padding:8px 10px;border:1px solid var(--red);border-radius:8px;background:var(--bg);color:var(--ink)}
+.notes{font-size:13px;color:var(--mute);margin:14px 0 0;padding-left:18px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.wrong:focus-visible,.chips button:focus-visible{outline:3px solid var(--cut);outline-offset:2px}
+.key{font-size:13px;color:var(--mute);margin:8px 0 0}
+#status{font-size:13px;color:var(--mute)}
+details{margin-top:24px;font-size:14px}textarea{width:100%;height:140px;font:12px ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.scan{position:relative;top:0;height:62vh;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.ref{grid-column:1/2}.txt{grid-column:1/3}.why,.fix{grid-column:1/3}.wrong{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Spot-check the Geneva notes</h1>
+  <p class="how">Compare each note with the scan. If a note is wrong, tap <b>Wrong</b> and type what it should say. When a page is right, tap <b>Page checked</b>. Your marks save as you go.</p>
+  <p class="key"><mark>yellow</mark>: words the reader was unsure of. <u class="cut">dotted</u>: words taken from the 1561 text where the margin is cut.</p>
+  <div class="meter"><span id="count">Loading the pages…</span><div class="bar"><i id="fill"></i></div><span id="status"></span></div>
+</header>
+<nav class="chips" id="chips" aria-label="Pages"></nav>
+<main>
+  <section class="scan" aria-label="Scan">
+    <div class="tools"><button data-z="1" class="on">Fit</button><button data-z="2">2×</button><button data-z="3">3×</button><span id="imglabel"></span></div>
+    <div class="view" id="view"><img id="img" alt="Scan of the page"></div>
+  </section>
+  <section class="rows" id="rows" aria-live="polite"></section>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pages=[],cur=0,db=null,marks={},done={},first=false;
+const LS='geneva-spotcheck-v1';
+try{const s=JSON.parse(localStorage.getItem(LS)||'{}');marks=s.marks||{};done=s.done||{}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({marks,done}))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function words(by,kind){
+  const m=kind==='unsure'?by.match(/unsure:\s*([^()]*)/):by.match(/cut:\s*(.*?)\s*from 1561/);
+  if(!m)return [];
+  return m[1].split(/[,;]/).map(w=>w.trim().replace(/[-–]$/,'')).filter(w=>w.length>1);
+}
+function paint(v,by){
+  let h=esc(v);
+  const mk=(list,open,close)=>{for(const w of list.sort((a,b)=>b.length-a.length)){
+    const re=new RegExp('(^|[^\\p{L}>])('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','iu');
+    h=h.replace(re,(_,a,b)=>a+open+b+close)}};
+  mk(words(by,'unsure'),'<mark>','</mark>');mk(words(by,'cut'),'<u class="cut">','</u>');
+  return h;
+}
+function tagOf(r){
+  if(r.f==='argument')return 'book argument';
+  if(r.f==='add')return 'not in the 1561 text';
+  if(r.f==='drop')return 'removed: not printed here';
+  if(r.f==='k')return 'key letter becomes '+r.v;
+  if(r.f==='verse')return 'moves to verse '+r.v;
+  return '';
+}
+function meter(){
+  const n=pages.length,d=pages.filter(p=>done[p.id]).length,e=Object.values(marks).filter(m=>m.wrong).length;
+  const rows=pages.filter(p=>done[p.id]).reduce((a,p)=>a+p.rows.length,0);
+  $('count').textContent=`${d} of ${n} pages checked · ${e} note${e===1?'':'s'} marked wrong`+(rows?` · ${rows} rows read`:'');
+  $('fill').style.width=(n?100*d/n:0)+'%';
+  for(const b of $('chips').children){const id=b.dataset.id;b.classList.toggle('done',!!done[id]);
+    b.classList.toggle('err',Object.values(marks).some(m=>m.wrong&&m.page===id))}
+}
+function chips(){
+  $('chips').innerHTML=pages.map((p,i)=>`<button data-i="${i}" data-id="${esc(p.id)}">${esc(p.src==='1594'?'1594·'+p.label.split(' ').pop():p.label.split(' ').pop())}</button>`).join('');
+}
+function show(i,keepScroll){
+  cur=Math.max(0,Math.min(pages.length-1,i));const p=pages[cur];
+  if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+  $('img').src=p.img;$('img').alt='Scan of '+p.label;
+  $('imglabel').textContent=p.src==='1594'?'1594 Barker printing':'1599 printing';
+  for(const b of $('chips').children)b.classList.toggle('cur',+b.dataset.i===cur);
+  $('chips').children[cur]?.scrollIntoView({block:'nearest',inline:'center'});
+  const rows=p.rows.map((r,j)=>{const k=p.id+'_'+j,m=marks[k]||{};
+    const t=tagOf(r),txt=r.f==='text'||r.f==='add'||r.f==='argument'?paint(r.v,r.by):'';
+    const extra=/unsure|cut|drop/.test(r.by)?`<div class="why">${esc(r.by.replace(/^claude-p1( w1594)?\s*/,''))}</div>`:'';
+    return `<div class="row${m.wrong?' bad':''}" data-k="${esc(k)}" data-j="${j}"><div class="ref">${esc(r.ref)}</div>
+      <div class="txt">${txt}${t?`<span class="tag">${esc(t)}</span>`:''}</div>
+      <button class="wrong" aria-pressed="${!!m.wrong}">${m.wrong?'Wrong ✕':'Wrong'}</button>${extra}
+      <label class="fix">Should read <input value="${esc(m.fix||'')}" placeholder="the note as the scan prints it" aria-label="Correct reading for ${esc(r.ref)}"></label></div>`}).join('');
+  $('rows').innerHTML=`<div class="ph"><h2>${esc(p.label)}</h2><span class="src">${p.rows.length} rows · ${p.src==='1594'?'read in the 1594 printing (a leaf the 1599 copy lacks)':'1599 scan page'}</span></div>
+    ${rows||'<p>No notes on this page.</p>'}
+    ${p.notes.length?`<ul class="notes">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+    <div class="foot"><button class="btn" id="prev">Previous</button><button class="btn main" id="ok">${done[p.id]?'Checked ✓ · Next page':'Page checked · Next page'}</button></div>
+    <details><summary>Copy my marks (if saving is not working)</summary><p>Copy this text and paste it to Claude.</p><textarea readonly id="tsv"></textarea><button class="btn" id="copy">Copy</button></details>`;
+  if(!keepScroll){$('view').scrollTo(0,0);$('rows').scrollIntoView({block:'start'});window.scrollTo(0,0)}
+  meter();
+}
+function tsv(){
+  return ['page\tnote\tprinted\tshould read',...Object.values(marks).filter(m=>m.wrong).map(m=>[m.page,m.ref,m.value,m.fix||''].join('\t')),
+    ...Object.keys(done).filter(k=>done[k]).map(k=>`${k}\tpage checked`)].join('\n');
+}
+async function put(kind,id,data){
+  saveLocal();
+  if(!db){$('status').textContent='Saved on this device only';return}
+  try{await db.collection(kind).doc(id).set(data);$('status').textContent='Saved'}
+  catch(e){$('status').textContent='Not saved online; use Copy my marks'}
+}
+let tm=null;
+$('rows').addEventListener('click',e=>{
+  const p=pages[cur];
+  if(e.target.closest('.wrong')){const row=e.target.closest('.row'),k=row.dataset.k,r=p.rows[+row.dataset.j];
+    const m=marks[k]||{page:p.id,ref:r.ref,value:r.v,fix:''};m.wrong=!m.wrong;m.at=new Date().toISOString();marks[k]=m;
+    row.classList.toggle('bad',m.wrong);e.target.textContent=m.wrong?'Wrong ✕':'Wrong';e.target.setAttribute('aria-pressed',m.wrong);
+    if(m.wrong){const inp=row.querySelector('input');if(!m.fix&&(r.f==='text'||r.f==='add'||r.f==='argument'))m.fix=r.v;inp.value=m.fix;inp.focus()}
+    put('marks',k,m);meter()}
+  else if(e.target.id==='ok'){done[p.id]=true;put('checked',p.id,{page:p.id,done:true,at:new Date().toISOString()});meter();show(cur+1)}
+  else if(e.target.id==='prev')show(cur-1);
+  else if(e.target.id==='copy'){navigator.clipboard?.writeText(tsv()).then(()=>e.target.textContent='Copied',()=>{$('tsv').select()})}
+});
+$('rows').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;const k=row.dataset.k,m=marks[k];if(!m)return;
+  m.fix=e.target.value;clearTimeout(tm);tm=setTimeout(()=>put('marks',k,m),700)});
+$('rows').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')$('tsv').value=tsv()},true);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of document.querySelectorAll('.tools button'))x.classList.toggle('on',x===b);$('img').style.width=(100*b.dataset.z)+'%'});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+addEventListener('hashchange',()=>{const i=pages.findIndex(p=>'#'+p.id===location.hash);if(i>=0&&i!==cur)show(i)});
+fetch('data.json').then(r=>r.json()).then(d=>{pages=d;chips();
+  const i=pages.findIndex(p=>'#'+p.id===location.hash);show(i>=0?i:Math.max(0,pages.findIndex(p=>!done[p.id])))})
+  .catch(()=>{$('count').textContent='The page list did not load. Reload to try again.'});
+(async()=>{try{
+  const c=window.claude;if(!c||!c.use)return;db=await c.use('db');if(!db){$('status').textContent='Saved on this device only';return}
+  const t=setTimeout(()=>{$('status').textContent='Still connecting…'},10000);
+  db.collection('marks').onSnapshot(s=>{clearTimeout(t);for(const d of s.docs){const m={...d.data()};marks[d.id]={...(marks[d.id]||{}),...m}}saveLocal();
+    // Redraw only for the first answer: later ones are our own writes, and a redraw would take the cursor out of a box being typed in.
+    if(!first&&pages.length){first=true;show(cur,true)}else meter()},()=>{});
+  db.collection('checked').onSnapshot(s=>{for(const d of s.docs)if(d.data().done)done[d.id]=true;saveLocal();if(pages.length)meter()},()=>{});
+  $('status').textContent='Marks save to this page';
+}catch(e){$('status').textContent='Saved on this device only'}})();
+}
+</script>
+</body>
+</html>

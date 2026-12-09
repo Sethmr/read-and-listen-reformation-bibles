@@ -1,0 +1,14 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+GEN	34	25	i	text	For they were the chiefe of the company.	claude-p1	33
+GEN	34	25	k	text	The people are punished with their wicked princes.	claude-p1	33
+GEN	35	1	a	text	God is euer at hand to succour his in their troubles.	claude-p1	33
+GEN	35	2	b	text	That by this outward acte they should shew their inward repentance.	claude-p1	33
+GEN	35	4	c	text	For therein was some signe of superstition, as in tablets and Agnus deis.	claude-p1 unsure: tablets	33
+GEN	35	5	d	text	Thus, notwithstanding the inconuenience that came before, God deliuered Iaakob.	claude-p1 unsure: the comma after before	33
+GEN	35	13	e	text	As God is said to descend, when he sheweth some signe of his presence: so he is said to ascend, when the vision is ended.	claude-p1 unsure: the (before vision)	33
+GEN	35	16	f	text	The Ebrew word signifieth as much ground as one may go from baite to baite which is taken for halfe a dayes iourney.	claude-p1	33
+GEN	35	20	g	text	The ancient fathers vsed this ceremonie to testifie their hope of the resurrection to come, which was not generally reuealed.	claude-p1	33
+GEN	35	22	h	text	This teacheth that the fathers were not chosen for their merits: but by Gods onely mercies, whose election by their faults was not changed.	claude-p1	33
+GEN	36	1	a	text	This genealogie declareth that Esau was blessed temporally, and that his fathers blessing tooke place in worldly things.	claude-p1	33
+GEN	36	2	b	text	Besides those wiues whereof is spoken Chap. 26. 34.	claude-p1	33
+# not on page: GEN 36 6 c (on page 34)

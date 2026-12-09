@@ -1,0 +1,7689 @@
+{
+  "id": "diodati",
+  "language": "it",
+  "edition": "Bibbia Diodati",
+  "notChecked": "Every Italian word in this file (book names, long names, abbreviations, aliases, spoken forms, headings, ordinals, attribution, store title, name under the icon) was written by Opus on 2026-12-08 and has NOT been checked by a native speaker. The typing-slip corrections under \"fixes\" were chosen by Opus by comparing ita1885 with CrossWire ItaDio; they are listed with their evidence in docs/siblings/diodati-corrections.md. Doubts are listed under \"doubts\".",
+  "source": {
+    "module": "ita1885",
+    "sha256": "c40cc75764ca14f3c4d1dfcb616de87455766b33f54042517f5522db7d3e50db",
+    "line": "eBible.org ita1885, Diodati Bibbia 1885 (public domain)"
+  },
+  "expect": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31095
+  },
+  "clean": {
+    "strip": [],
+    "replace": [
+      [
+        "\\(\\s+",
+        "("
+      ]
+    ],
+    "rules": [
+      "no-space-before-punctuation",
+      "lower-drop-caps"
+    ],
+    "smallWords": [
+      "il",
+      "lo",
+      "la",
+      "le",
+      "gli",
+      "un",
+      "in",
+      "di",
+      "da",
+      "ed",
+      "or",
+      "ma",
+      "se",
+      "ne",
+      "al",
+      "del",
+      "che",
+      "non",
+      "con",
+      "per"
+    ],
+    "allowedCharacters": "…"
+  },
+  "psalmTitles": "chapter",
+  "chapterTitles": {
+    "ISA 15": "Il carico di Moab."
+  },
+  "fixes": [
+    {
+      "ref": "GEN 2:3",
+      "find": "far la",
+      "replace": "farla"
+    },
+    {
+      "ref": "GEN 3:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 3:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 4:9",
+      "find": "Ov' è",
+      "replace": "Ov'è"
+    },
+    {
+      "ref": "GEN 4:23",
+      "find": "uomo, dando gli",
+      "replace": "uomo, dandogli"
+    },
+    {
+      "ref": "GEN 4:23",
+      "find": "giovane, dando gli",
+      "replace": "giovane, dandogli"
+    },
+    {
+      "ref": "GEN 5:2",
+      "find": "Uomo,",
+      "replace": "UOMO,"
+    },
+    {
+      "ref": "GEN 6:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 7:3",
+      "find": "conservar ne",
+      "replace": "conservarne"
+    },
+    {
+      "ref": "GEN 7:22",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 7:23",
+      "find": "uommi",
+      "replace": "uomini"
+    },
+    {
+      "ref": "GEN 8:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 9:10",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 9:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 9:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 9:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 10:25",
+      "find": "dell' altro",
+      "replace": "dell'altro"
+    },
+    {
+      "ref": "GEN 12:20",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 13:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 14:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 14:6",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 14:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 14:23",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 15:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 17:17",
+      "find": "novent'anni",
+      "replace": "novant'anni"
+    },
+    {
+      "ref": "GEN 18:9",
+      "find": "Ov' è",
+      "replace": "Ov'è"
+    },
+    {
+      "ref": "GEN 18:30",
+      "find": "ve ne trove",
+      "replace": "ve ne trovo"
+    },
+    {
+      "ref": "GEN 19:9",
+      "find": "dimorar vi",
+      "replace": "dimorarvi"
+    },
+    {
+      "ref": "GEN 20:2",
+      "find": "Ell' è",
+      "replace": "Ell'è"
+    },
+    {
+      "ref": "GEN 20:5",
+      "find": "Ell' è",
+      "replace": "Ell'è"
+    },
+    {
+      "ref": "GEN 21:14",
+      "find": "metendo glielo",
+      "replace": "mettendoglielo"
+    },
+    {
+      "ref": "GEN 22:20",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "GEN 23:11",
+      "find": "seppellisci vi",
+      "replace": "seppelliscivi"
+    },
+    {
+      "ref": "GEN 23:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 23:15",
+      "find": "seppellisci vi",
+      "replace": "seppelliscivi"
+    },
+    {
+      "ref": "GEN 23:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 23:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 23:19",
+      "find": "Macpela, ch' è",
+      "replace": "Macpela, ch'è"
+    },
+    {
+      "ref": "GEN 23:19",
+      "find": "Mamre, ch' è",
+      "replace": "Mamre, ch'è"
+    },
+    {
+      "ref": "GEN 23:20",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 24:25",
+      "find": "albergar vi",
+      "replace": "albergarvi"
+    },
+    {
+      "ref": "GEN 24:51",
+      "find": "prendi la",
+      "replace": "prendila"
+    },
+    {
+      "ref": "GEN 24:54",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 25:9",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 25:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 25:19",
+      "find": "Queste",
+      "replace": "queste"
+    },
+    {
+      "ref": "GEN 25:22",
+      "find": "domandar ne",
+      "replace": "domandarne"
+    },
+    {
+      "ref": "GEN 26:9",
+      "find": "Ell' è",
+      "replace": "Ell'è"
+    },
+    {
+      "ref": "GEN 29:7",
+      "find": "pasturate le",
+      "replace": "pasturatele"
+    },
+    {
+      "ref": "GEN 30:12",
+      "find": "partori",
+      "replace": "partorì"
+    },
+    {
+      "ref": "GEN 30:37",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 31:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 31:32",
+      "find": "prendite lo",
+      "replace": "prenditelo"
+    },
+    {
+      "ref": "GEN 31:37",
+      "find": "metti lo",
+      "replace": "mettilo"
+    },
+    {
+      "ref": "GEN 31:41",
+      "find": "dicei",
+      "replace": "dieci"
+    },
+    {
+      "ref": "GEN 31:41",
+      "find": "ch' io",
+      "replace": "ch'io"
+    },
+    {
+      "ref": "GEN 32:2",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "GEN 32:5",
+      "find": "significando lo",
+      "replace": "significandolo"
+    },
+    {
+      "ref": "GEN 32:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 32:18",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "GEN 32:20",
+      "find": "dite gli",
+      "replace": "ditegli"
+    },
+    {
+      "ref": "GEN 32:32",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 33:1",
+      "find": "occi",
+      "replace": "occhi"
+    },
+    {
+      "ref": "GEN 33:9",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 33:14",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 33:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 34:6",
+      "find": "parlar ne",
+      "replace": "parlarne"
+    },
+    {
+      "ref": "GEN 34:10",
+      "find": "dimorate vi",
+      "replace": "dimoratevi"
+    },
+    {
+      "ref": "GEN 34:17",
+      "find": "circoncide rvi",
+      "replace": "circoncidervi"
+    },
+    {
+      "ref": "GEN 34:28",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 34:29",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 35:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 35:4",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 35:4",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 35:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 35:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 35:6",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 35:19",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 35:20",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "GEN 35:28",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 37:2",
+      "find": "figliluoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "GEN 37:22",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 37:27",
+      "find": "costesti",
+      "replace": "cotesti"
+    },
+    {
+      "ref": "GEN 37:29",
+      "find": "v' era",
+      "replace": "v'era"
+    },
+    {
+      "ref": "GEN 38:9",
+      "find": "fratelo",
+      "replace": "fratello"
+    },
+    {
+      "ref": "GEN 38:14",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 38:25",
+      "find": "coliu",
+      "replace": "colui"
+    },
+    {
+      "ref": "GEN 39:4",
+      "find": "tuto",
+      "replace": "tutto"
+    },
+    {
+      "ref": "GEN 39:10",
+      "find": "gli ene",
+      "replace": "gliene"
+    },
+    {
+      "ref": "GEN 39:22",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 40:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 40:7",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GEN 40:8",
+      "find": "raccontateme li",
+      "replace": "raccontatemeli"
+    },
+    {
+      "ref": "GEN 40:12",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "GEN 41:8",
+      "find": "racontò",
+      "replace": "raccontò"
+    },
+    {
+      "ref": "GEN 41:13",
+      "find": "quell' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "GEN 41:33",
+      "find": "provvegga si",
+      "replace": "provveggasi"
+    },
+    {
+      "ref": "GEN 41:49",
+      "find": "annoverar lo",
+      "replace": "annoverarlo"
+    },
+    {
+      "ref": "GEN 42:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GEN 42:14",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "GEN 42:28",
+      "find": "ecco li",
+      "replace": "eccoli"
+    },
+    {
+      "ref": "GEN 42:36",
+      "find": "tor mi",
+      "replace": "tormi"
+    },
+    {
+      "ref": "GEN 42:38",
+      "find": "perciocche",
+      "replace": "perciocchè"
+    },
+    {
+      "ref": "GEN 43:16",
+      "find": "apparecchia le",
+      "replace": "apparecchiale"
+    },
+    {
+      "ref": "GEN 45:6",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "GEN 45:11",
+      "find": "accioccè",
+      "replace": "acciocchè"
+    },
+    {
+      "ref": "GEN 45:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 45:13",
+      "find": "pardre",
+      "replace": "padre"
+    },
+    {
+      "ref": "GEN 46:28",
+      "find": "avvisar lo",
+      "replace": "avvisarlo"
+    },
+    {
+      "ref": "GEN 47:3",
+      "find": "Qual' è",
+      "replace": "Qual'è"
+    },
+    {
+      "ref": "GEN 47:16",
+      "find": "Date mi",
+      "replace": "Datemi"
+    },
+    {
+      "ref": "GEN 47:31",
+      "find": "Giurame lo",
+      "replace": "Giuramelo"
+    },
+    {
+      "ref": "GEN 48:7",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 48:8",
+      "find": "figluoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "GEN 49:1",
+      "find": "chò",
+      "replace": "ciò"
+    },
+    {
+      "ref": "GEN 49:5",
+      "find": "Levi",
+      "replace": "LEVI"
+    },
+    {
+      "ref": "GEN 49:19",
+      "find": "Gad,",
+      "replace": "GAD,"
+    },
+    {
+      "ref": "GEN 49:20",
+      "find": "Aser",
+      "replace": "ASER"
+    },
+    {
+      "ref": "GEN 49:29",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 49:30",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 49:32",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 50:11",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "GEN 50:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "GEN 50:16",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "EXO 2:6",
+      "find": "aperta la",
+      "replace": "apertala"
+    },
+    {
+      "ref": "EXO 2:20",
+      "find": "dov' è",
+      "replace": "dov'è"
+    },
+    {
+      "ref": "EXO 3:4",
+      "find": "ch' egli",
+      "replace": "ch'egli"
+    },
+    {
+      "ref": "EXO 3:7",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 3:8",
+      "find": "deg'Hittei",
+      "replace": "degl'Hittei"
+    },
+    {
+      "ref": "EXO 3:13",
+      "find": "Qual' è",
+      "replace": "Qual'è"
+    },
+    {
+      "ref": "EXO 3:14",
+      "find": "Io Son Colui che Sono;",
+      "replace": "IO SON COLUI CHE SONO;"
+    },
+    {
+      "ref": "EXO 3:14",
+      "find": "Io Sono,",
+      "replace": "IO SONO,"
+    },
+    {
+      "ref": "EXO 3:18",
+      "find": "essì",
+      "replace": "essi"
+    },
+    {
+      "ref": "EXO 4:9",
+      "find": "spandi la",
+      "replace": "spandila"
+    },
+    {
+      "ref": "EXO 5:21",
+      "find": "faccia ne",
+      "replace": "facciane"
+    },
+    {
+      "ref": "EXO 6:26",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 7:8",
+      "find": "Mose",
+      "replace": "Mosè"
+    },
+    {
+      "ref": "EXO 7:20",
+      "find": "acque ch' erano",
+      "replace": "acque ch'erano"
+    },
+    {
+      "ref": "EXO 7:20",
+      "find": "acque, ch' erano",
+      "replace": "acque, ch'erano"
+    },
+    {
+      "ref": "EXO 7:21",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 8:2",
+      "find": "lasciar lo",
+      "replace": "lasciarlo"
+    },
+    {
+      "ref": "EXO 9:2",
+      "find": "lasciar lo",
+      "replace": "lasciarlo"
+    },
+    {
+      "ref": "EXO 9:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 9:19",
+      "find": "traveranno",
+      "replace": "troveranno"
+    },
+    {
+      "ref": "EXO 9:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 9:26",
+      "find": "Isaele",
+      "replace": "Israele"
+    },
+    {
+      "ref": "EXO 12:27",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 12:29",
+      "find": "Alla",
+      "replace": "alla"
+    },
+    {
+      "ref": "EXO 12:42",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 12:42",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "EXO 12:43",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 13:18",
+      "find": "oardinanza",
+      "replace": "ordinanza"
+    },
+    {
+      "ref": "EXO 15:2",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 16:1",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 16:15",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 16:16",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 16:23",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 16:27",
+      "find": "raccoglier ne",
+      "replace": "raccoglierne"
+    },
+    {
+      "ref": "EXO 16:32",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 18:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 19:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 20:10",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 20:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 21:22",
+      "find": "paghi la",
+      "replace": "paghila"
+    },
+    {
+      "ref": "EXO 22:4",
+      "find": "restituisca lo",
+      "replace": "restituiscalo"
+    },
+    {
+      "ref": "EXO 22:7",
+      "find": "restituisca li",
+      "replace": "restituiscali"
+    },
+    {
+      "ref": "EXO 22:15",
+      "find": "pagar la",
+      "replace": "pagarla"
+    },
+    {
+      "ref": "EXO 25:3",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "EXO 26:14",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EXO 28:1",
+      "find": "Tu,",
+      "replace": "tu,"
+    },
+    {
+      "ref": "EXO 28:36",
+      "find": "la Santità del Signore.",
+      "replace": "LA SANTITÀ DEL SIGNORE."
+    },
+    {
+      "ref": "EXO 29:1",
+      "find": "Questo",
+      "replace": "questo"
+    },
+    {
+      "ref": "EXO 29:13",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 29:21",
+      "find": "vestmenti",
+      "replace": "vestimenti"
+    },
+    {
+      "ref": "EXO 29:22",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EXO 29:23",
+      "find": "nell' olio",
+      "replace": "nell'olio"
+    },
+    {
+      "ref": "EXO 29:25",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EXO 30:14",
+      "find": "quell' offerta",
+      "replace": "quell'offerta"
+    },
+    {
+      "ref": "EXO 30:31",
+      "find": "Quest' olio",
+      "replace": "Quest'olio"
+    },
+    {
+      "ref": "EXO 32:2",
+      "find": "portateme li",
+      "replace": "portatemeli"
+    },
+    {
+      "ref": "EXO 33:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 35:5",
+      "find": "quell' offerta",
+      "replace": "quell'offerta"
+    },
+    {
+      "ref": "EXO 37:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EXO 39:5",
+      "find": "medisimo",
+      "replace": "medesimo"
+    },
+    {
+      "ref": "EXO 39:5",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 39:18",
+      "find": "dell' altre",
+      "replace": "dell'altre"
+    },
+    {
+      "ref": "EXO 39:19",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EXO 39:30",
+      "find": "la Santità del Signore.",
+      "replace": "LA SANTITÀ DEL SIGNORE."
+    },
+    {
+      "ref": "EXO 40:33",
+      "find": "Mosì",
+      "replace": "Mosè"
+    },
+    {
+      "ref": "LEV 1:5",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 1:5",
+      "find": "all' entrata",
+      "replace": "all'entrata"
+    },
+    {
+      "ref": "LEV 1:10",
+      "find": "quell' animale",
+      "replace": "quell'animale"
+    },
+    {
+      "ref": "LEV 1:13",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 1:15",
+      "find": "quell' olocausto",
+      "replace": "quell'olocausto"
+    },
+    {
+      "ref": "LEV 1:17",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 2:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "LEV 2:2",
+      "find": "quell' offerta",
+      "replace": "quell'offerta"
+    },
+    {
+      "ref": "LEV 4:20",
+      "find": "dell' altro",
+      "replace": "dell'altro"
+    },
+    {
+      "ref": "LEV 5:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "LEV 6:14",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "LEV 6:20",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 6:25",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 7:1",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "LEV 7:11",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "LEV 7:35",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 7:35",
+      "find": "dell' Unzione",
+      "replace": "dell'Unzione"
+    },
+    {
+      "ref": "LEV 7:37",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 8:5",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 8:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 8:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 8:26",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 8:30",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 8:31",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 9:1",
+      "find": "L'ottavo",
+      "replace": "l'ottavo"
+    },
+    {
+      "ref": "LEV 9:4",
+      "find": "sacrificar li",
+      "replace": "sacrificarli"
+    },
+    {
+      "ref": "LEV 9:8",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 10:3",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 11:46",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 13:10",
+      "find": "riguardando lo",
+      "replace": "riguardandolo"
+    },
+    {
+      "ref": "LEV 13:20",
+      "find": "riguardando lo",
+      "replace": "riguardandolo"
+    },
+    {
+      "ref": "LEV 13:59",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 14:14",
+      "find": "metta lo",
+      "replace": "mettalo"
+    },
+    {
+      "ref": "LEV 14:25",
+      "find": "metta lo",
+      "replace": "mettalo"
+    },
+    {
+      "ref": "LEV 14:32",
+      "find": "sar à",
+      "replace": "sarà"
+    },
+    {
+      "ref": "LEV 14:32",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 14:54",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 15:31",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 15:32",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 16:2",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 16:6",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 16:11",
+      "find": "peccato ch' è",
+      "replace": "peccato ch'è"
+    },
+    {
+      "ref": "LEV 16:11",
+      "find": "peccato, ch' è",
+      "replace": "peccato, ch'è"
+    },
+    {
+      "ref": "LEV 16:13",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 16:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 16:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 16:21",
+      "find": "mandine lo",
+      "replace": "mandinelo"
+    },
+    {
+      "ref": "LEV 16:29",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 17:2",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 17:4",
+      "find": "offerir ne",
+      "replace": "offerirne"
+    },
+    {
+      "ref": "LEV 18:7",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "LEV 18:11",
+      "find": "Ell' è",
+      "replace": "Ell'è"
+    },
+    {
+      "ref": "LEV 18:12",
+      "find": "Ell' è",
+      "replace": "Ell'è"
+    },
+    {
+      "ref": "LEV 18:13",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "LEV 18:14",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "LEV 18:15",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "LEV 18:28",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LEV 19:13",
+      "find": "rapir gli",
+      "replace": "rapirgli"
+    },
+    {
+      "ref": "LEV 22:25",
+      "find": "v' è",
+      "replace": "v'è"
+    },
+    {
+      "ref": "LEV 22:29",
+      "find": "sacrificate lo",
+      "replace": "sacrificatelo"
+    },
+    {
+      "ref": "LEV 24:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LEV 25:11",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "LEV 25:22",
+      "find": "quell' anno",
+      "replace": "quell'anno"
+    },
+    {
+      "ref": "LEV 27:28",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "NUM 1:44",
+      "find": "familglia",
+      "replace": "famiglia"
+    },
+    {
+      "ref": "NUM 1:44",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NUM 1:49",
+      "find": "Iraele",
+      "replace": "Israele"
+    },
+    {
+      "ref": "NUM 3:18",
+      "find": "distini",
+      "replace": "distinti"
+    },
+    {
+      "ref": "NUM 4:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "NUM 7:5",
+      "find": "Prendi li",
+      "replace": "Prendili"
+    },
+    {
+      "ref": "NUM 7:54",
+      "find": "ottovo",
+      "replace": "ottavo"
+    },
+    {
+      "ref": "NUM 7:89",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NUM 9:8",
+      "find": "cio",
+      "replace": "ciò"
+    },
+    {
+      "ref": "NUM 11:4",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NUM 11:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NUM 11:26",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NUM 14:3",
+      "find": "sarebb' egli",
+      "replace": "sarebb'egli"
+    },
+    {
+      "ref": "NUM 14:4",
+      "find": "Costituiamo ci",
+      "replace": "Costituiamoci"
+    },
+    {
+      "ref": "NUM 16:31",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NUM 16:34",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NUM 17:2",
+      "find": "ciascum",
+      "replace": "ciascun"
+    },
+    {
+      "ref": "NUM 18:26",
+      "find": "un' offerta",
+      "replace": "un'offerta"
+    },
+    {
+      "ref": "NUM 19:12",
+      "find": "quell' acqua",
+      "replace": "quell'acqua"
+    },
+    {
+      "ref": "NUM 20:13",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "NUM 20:22",
+      "find": "Tutta",
+      "replace": "tutta"
+    },
+    {
+      "ref": "NUM 21:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "NUM 21:16",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "NUM 22:40",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NUM 23:9",
+      "find": "l' altre",
+      "replace": "l'altre"
+    },
+    {
+      "ref": "NUM 25:12",
+      "find": "di gli",
+      "replace": "digli"
+    },
+    {
+      "ref": "NUM 26:25",
+      "find": "sedondo",
+      "replace": "secondo"
+    },
+    {
+      "ref": "NUM 28:3",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "NUM 28:9",
+      "find": "Nel",
+      "replace": "nel"
+    },
+    {
+      "ref": "NUM 28:14",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "NUM 28:21",
+      "find": "Offerisci ne",
+      "replace": "Offeriscine"
+    },
+    {
+      "ref": "NUM 31:49",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NUM 33:6",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "NUM 33:7",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "NUM 34:2",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "NUM 34:13",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "NUM 35:3",
+      "find": "abitar vi",
+      "replace": "abitarvi"
+    },
+    {
+      "ref": "NUM 36:3",
+      "find": "dell' altre",
+      "replace": "dell'altre"
+    },
+    {
+      "ref": "NUM 36:6",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "DEU 1:21",
+      "find": "possedi lo",
+      "replace": "possedilo"
+    },
+    {
+      "ref": "DEU 3:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "DEU 4:6",
+      "find": "Osservate li",
+      "replace": "Osservateli"
+    },
+    {
+      "ref": "DEU 4:6",
+      "find": "mettete li",
+      "replace": "metteteli"
+    },
+    {
+      "ref": "DEU 4:25",
+      "find": "simigianza",
+      "replace": "simiglianza"
+    },
+    {
+      "ref": "DEU 4:44",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "DEU 5:1",
+      "find": "ogg i",
+      "replace": "oggi"
+    },
+    {
+      "ref": "DEU 6:3",
+      "find": "metter li",
+      "replace": "metterli"
+    },
+    {
+      "ref": "DEU 7:25",
+      "find": "prender lo",
+      "replace": "prenderlo"
+    },
+    {
+      "ref": "DEU 10:14",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "DEU 13:7",
+      "find": "all' altro",
+      "replace": "all'altro"
+    },
+    {
+      "ref": "DEU 13:18",
+      "find": "cio",
+      "replace": "ciò"
+    },
+    {
+      "ref": "DEU 14:28",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "DEU 15:1",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "DEU 15:2",
+      "find": "riscuota lo",
+      "replace": "riscuotalo"
+    },
+    {
+      "ref": "DEU 16:7",
+      "find": "cuoci la",
+      "replace": "cuocila"
+    },
+    {
+      "ref": "DEU 19:4",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "DEU 21:22",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "DEU 22:4",
+      "find": "rilevar lo",
+      "replace": "rilevarlo"
+    },
+    {
+      "ref": "DEU 24:5",
+      "find": "novella mente",
+      "replace": "novellamente"
+    },
+    {
+      "ref": "DEU 28:13",
+      "find": "osservar li",
+      "replace": "osservarli"
+    },
+    {
+      "ref": "DEU 28:13",
+      "find": "metter li",
+      "replace": "metterli"
+    },
+    {
+      "ref": "DEU 33:1",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "DEU 33:6",
+      "find": "Ruben,",
+      "replace": "RUBEN,"
+    },
+    {
+      "ref": "DEU 33:7",
+      "find": "Giuda.",
+      "replace": "GIUDA."
+    },
+    {
+      "ref": "DEU 33:7",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "DEU 33:8",
+      "find": "Levi:",
+      "replace": "LEVI:"
+    },
+    {
+      "ref": "DEU 33:12",
+      "find": "Beniamino",
+      "replace": "BENIAMINO"
+    },
+    {
+      "ref": "DEU 33:13",
+      "find": "Giuseppe:",
+      "replace": "GIUSEPPE:"
+    },
+    {
+      "ref": "DEU 33:18",
+      "find": "Zabulon:",
+      "replace": "ZABULON:"
+    },
+    {
+      "ref": "DEU 33:18",
+      "find": "Issacar,",
+      "replace": "ISSACAR,"
+    },
+    {
+      "ref": "DEU 33:20",
+      "find": "Gad:",
+      "replace": "GAD:"
+    },
+    {
+      "ref": "DEU 33:22",
+      "find": "Dan:",
+      "replace": "DAN:"
+    },
+    {
+      "ref": "DEU 33:23",
+      "find": "Neftali:",
+      "replace": "NEFTALI:"
+    },
+    {
+      "ref": "DEU 33:24",
+      "find": "Aser:",
+      "replace": "ASER:"
+    },
+    {
+      "ref": "DEU 34:4",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "JOS 2:10",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 4:2",
+      "find": "docici",
+      "replace": "dodici"
+    },
+    {
+      "ref": "JOS 5:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 6:21",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 7:13",
+      "find": "di gli",
+      "replace": "digli"
+    },
+    {
+      "ref": "JOS 7:24",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 8:11",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 8:13",
+      "find": "campo, ch' era",
+      "replace": "campo, ch'era"
+    },
+    {
+      "ref": "JOS 8:13",
+      "find": "agguato, ch' era",
+      "replace": "agguato, ch'era"
+    },
+    {
+      "ref": "JOS 8:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 9:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 9:10",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 9:12",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "JOS 9:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 9:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 10:28",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 10:30",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 10:32",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 10:35",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 10:37",
+      "find": "e con tutte le anime ch' erano",
+      "replace": "e con tutte le anime ch'erano"
+    },
+    {
+      "ref": "JOS 10:37",
+      "find": "dell'interdetto, con tutte le anime ch' erano",
+      "replace": "dell'interdetto, con tutte le anime ch'erano"
+    },
+    {
+      "ref": "JOS 10:39",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 11:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 11:4",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JOS 11:11",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 13:2",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "JOS 14:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 15:20",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "JOS 17:5",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JOS 18:15",
+      "find": "dall' estremità",
+      "replace": "dall'estremità"
+    },
+    {
+      "ref": "JOS 19:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 22:7",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "JOS 22:23",
+      "find": "l' abbiam",
+      "replace": "l'abbiam"
+    },
+    {
+      "ref": "JOS 22:30",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOS 24:26",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JOS 24:29",
+      "find": "Avvenne",
+      "replace": "avvenne"
+    },
+    {
+      "ref": "JDG 2:12",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 4:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 5:15",
+      "find": "d' Issacar",
+      "replace": "d'Issacar"
+    },
+    {
+      "ref": "JDG 6:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 6:26",
+      "find": "offerisci lo",
+      "replace": "offeriscilo"
+    },
+    {
+      "ref": "JDG 6:26",
+      "find": "nell' istesso",
+      "replace": "nell'istesso"
+    },
+    {
+      "ref": "JDG 6:27",
+      "find": "far lo",
+      "replace": "farlo"
+    },
+    {
+      "ref": "JDG 7:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 7:2",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 7:12",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 8:4",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 8:27",
+      "find": "quell' oro",
+      "replace": "quell'oro"
+    },
+    {
+      "ref": "JDG 8:30",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 8:31",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 9:32",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 9:33",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 9:34",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 9:35",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 9:44",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 9:45",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 9:48",
+      "find": "tutta la gente ch' era",
+      "replace": "tutta la gente ch'era"
+    },
+    {
+      "ref": "JDG 9:48",
+      "find": "alla gente ch' era",
+      "replace": "alla gente ch'era"
+    },
+    {
+      "ref": "JDG 10:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 10:8",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 11:12",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "JDG 11:17",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "JDG 12:8",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "JDG 15:19",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JDG 16:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 18:22",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 19:8",
+      "find": "dise",
+      "replace": "disse"
+    },
+    {
+      "ref": "JDG 20:14",
+      "find": "dall' altre",
+      "replace": "dall'altre"
+    },
+    {
+      "ref": "JDG 20:15",
+      "find": "dell' altre",
+      "replace": "dell'altre"
+    },
+    {
+      "ref": "JDG 20:32",
+      "find": "citta",
+      "replace": "città"
+    },
+    {
+      "ref": "JDG 21:12",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JDG 21:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JDG 21:22",
+      "find": "litigar ne",
+      "replace": "litigarne"
+    },
+    {
+      "ref": "RUT 4:9",
+      "find": "Naomi tutto ciò ch' era",
+      "replace": "Naomi tutto ciò ch'era"
+    },
+    {
+      "ref": "RUT 4:9",
+      "find": "e tutto ciò ch' era",
+      "replace": "e tutto ciò ch'era"
+    },
+    {
+      "ref": "RUT 4:11",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 2:8",
+      "find": "far lo",
+      "replace": "farlo"
+    },
+    {
+      "ref": "1SA 6:3",
+      "find": "un' offerta",
+      "replace": "un'offerta"
+    },
+    {
+      "ref": "1SA 6:6",
+      "find": "gl' Israeliti",
+      "replace": "gl'Israeliti"
+    },
+    {
+      "ref": "1SA 6:13",
+      "find": "veder la",
+      "replace": "vederla"
+    },
+    {
+      "ref": "1SA 6:15",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 9:12",
+      "find": "v' è",
+      "replace": "v'è"
+    },
+    {
+      "ref": "1SA 9:22",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1SA 10:5",
+      "find": "ov' è",
+      "replace": "ov'è"
+    },
+    {
+      "ref": "1SA 10:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 10:16",
+      "find": "disso",
+      "replace": "disse"
+    },
+    {
+      "ref": "1SA 13:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 14:1",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 14:2",
+      "find": "melagrano ch' era",
+      "replace": "melagrano ch'era"
+    },
+    {
+      "ref": "1SA 14:2",
+      "find": "gente ch' era",
+      "replace": "gente ch'era"
+    },
+    {
+      "ref": "1SA 14:17",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 14:19",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 14:20",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 14:21",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1SA 15:23",
+      "find": "agl' idoli",
+      "replace": "agl'idoli"
+    },
+    {
+      "ref": "1SA 15:28",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 16:2",
+      "find": "v' andrò",
+      "replace": "v'andrò"
+    },
+    {
+      "ref": "1SA 17:3",
+      "find": "nell' altro",
+      "replace": "nell'altro"
+    },
+    {
+      "ref": "1SA 19:22",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 20:40",
+      "find": "porta li",
+      "replace": "portali"
+    },
+    {
+      "ref": "1SA 22:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1SA 23:19",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 25:44",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 26:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 26:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 26:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 28:14",
+      "find": "Qual' è",
+      "replace": "Qual'è"
+    },
+    {
+      "ref": "1SA 29:1",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1SA 30:4",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1SA 30:27",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1SA 30:28",
+      "find": "ed a quelli ch' erano in Aroer,",
+      "replace": "ed a quelli ch'erano in Aroer,"
+    },
+    {
+      "ref": "1SA 30:28",
+      "find": "Aroer, ed a quelli ch' erano",
+      "replace": "Aroer, ed a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:28",
+      "find": "Sifmot, ed a quelli ch' erano",
+      "replace": "Sifmot, ed a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:29",
+      "find": "ed a quelli ch' erano in",
+      "replace": "ed a quelli ch'erano in"
+    },
+    {
+      "ref": "1SA 30:29",
+      "find": "Racal, ed a quelli ch' erano",
+      "replace": "Racal, ed a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:29",
+      "find": "e a quelli ch' erano",
+      "replace": "e a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:30",
+      "find": "ed a quelli ch' erano in Horma,",
+      "replace": "ed a quelli ch'erano in Horma,"
+    },
+    {
+      "ref": "1SA 30:30",
+      "find": "e a quelli ch' erano",
+      "replace": "e a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:30",
+      "find": "Corasan, ed a quelli ch' erano",
+      "replace": "Corasan, ed a quelli ch'erano"
+    },
+    {
+      "ref": "1SA 30:30",
+      "find": "Atac, ed a quelli ch' erano",
+      "replace": "Atac, ed a quelli ch'erano"
+    },
+    {
+      "ref": "2SA 1:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2SA 2:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 2:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 2:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 3:23",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 3:31",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 6:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 6:3",
+      "find": "giudavano",
+      "replace": "guidavano"
+    },
+    {
+      "ref": "2SA 6:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 6:4",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 6:12",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 8:5",
+      "find": "soccerrere",
+      "replace": "soccorrere"
+    },
+    {
+      "ref": "2SA 10:11",
+      "find": "soccerrerò",
+      "replace": "soccorrerò"
+    },
+    {
+      "ref": "2SA 12:31",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 13:5",
+      "find": "veduta gliela",
+      "replace": "vedutagliela"
+    },
+    {
+      "ref": "2SA 15:14",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2SA 16:4",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 16:14",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 17:2",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 17:11",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 17:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 17:20",
+      "find": "trovando li",
+      "replace": "trovandoli"
+    },
+    {
+      "ref": "2SA 17:22",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 17:28",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 18:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 18:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 19:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 20:8",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 20:15",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 20:19",
+      "find": "Sigore",
+      "replace": "Signore"
+    },
+    {
+      "ref": "2SA 20:21",
+      "find": "Date mi",
+      "replace": "Datemi"
+    },
+    {
+      "ref": "2SA 21:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 21:16",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 21:18",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2SA 21:19",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "2SA 21:20",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "2SA 23:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 23:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2SA 23:17",
+      "find": "quell' acqua",
+      "replace": "quell'acqua"
+    },
+    {
+      "ref": "2SA 23:18",
+      "find": "trecent' uomini",
+      "replace": "trecent'uomini"
+    },
+    {
+      "ref": "2SA 24:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 1:9",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 1:41",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 1:45",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "1KI 3:22",
+      "find": "quell' altra",
+      "replace": "quell'altra"
+    },
+    {
+      "ref": "1KI 4:20",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 4:22",
+      "find": "d' altra",
+      "replace": "d'altra"
+    },
+    {
+      "ref": "1KI 4:29",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "1KI 4:29",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 4:33",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 5:3",
+      "find": "Sigore",
+      "replace": "Signore"
+    },
+    {
+      "ref": "1KI 5:9",
+      "find": "dar mi",
+      "replace": "darmi"
+    },
+    {
+      "ref": "1KI 6:19",
+      "find": "Sigore",
+      "replace": "Signore"
+    },
+    {
+      "ref": "1KI 6:22",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 6:25",
+      "find": "L' altro",
+      "replace": "L'altro"
+    },
+    {
+      "ref": "1KI 7:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 7:18",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 7:19",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 7:26",
+      "find": "spessazza",
+      "replace": "spessezza"
+    },
+    {
+      "ref": "1KI 7:29",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 7:41",
+      "find": "colonne, e i due vasi de' capitelli, ch' erano",
+      "replace": "colonne, e i due vasi de' capitelli, ch'erano"
+    },
+    {
+      "ref": "1KI 7:41",
+      "find": "coprire i due vasi de' capitelli, ch' erano",
+      "replace": "coprire i due vasi de' capitelli, ch'erano"
+    },
+    {
+      "ref": "1KI 7:42",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 7:48",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 8:4",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 8:16",
+      "find": "edificar vi",
+      "replace": "edificarvi"
+    },
+    {
+      "ref": "1KI 8:30",
+      "find": "suplicazione",
+      "replace": "supplicazione"
+    },
+    {
+      "ref": "1KI 8:30",
+      "find": "ascoltando li",
+      "replace": "ascoltandoli"
+    },
+    {
+      "ref": "1KI 8:34",
+      "find": "esaudisci lo",
+      "replace": "esaudiscilo"
+    },
+    {
+      "ref": "1KI 8:36",
+      "find": "esaudisci li",
+      "replace": "esaudiscili"
+    },
+    {
+      "ref": "1KI 8:64",
+      "find": "Cortile, ch' era",
+      "replace": "Cortile, ch'era"
+    },
+    {
+      "ref": "1KI 8:64",
+      "find": "rame ch' era",
+      "replace": "rame ch'era"
+    },
+    {
+      "ref": "1KI 9:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 9:26",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 11:7",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 12:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 12:18",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 13:29",
+      "find": "far ne",
+      "replace": "farne"
+    },
+    {
+      "ref": "1KI 13:32",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 15:23",
+      "find": "avenne",
+      "replace": "avvenne"
+    },
+    {
+      "ref": "1KI 16:25",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 16:30",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1KI 17:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 17:5",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 18:1",
+      "find": "Molto",
+      "replace": "molto"
+    },
+    {
+      "ref": "1KI 18:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 18:23",
+      "find": "metter vi",
+      "replace": "mettervi"
+    },
+    {
+      "ref": "1KI 18:25",
+      "find": "apprestate lo",
+      "replace": "apprestatelo"
+    },
+    {
+      "ref": "1KI 20:4",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1KI 20:12",
+      "find": "Mettete vi",
+      "replace": "Mettetevi"
+    },
+    {
+      "ref": "1KI 21:2",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "1KI 21:11",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1KI 22:13",
+      "find": "predici gli",
+      "replace": "predicigli"
+    },
+    {
+      "ref": "2KI 1:9",
+      "find": "cinquant' uomini",
+      "replace": "cinquant'uomini"
+    },
+    {
+      "ref": "2KI 1:11",
+      "find": "cinquant' uomini",
+      "replace": "cinquant'uomini"
+    },
+    {
+      "ref": "2KI 1:13",
+      "find": "cinquant' uomini",
+      "replace": "cinquant'uomini"
+    },
+    {
+      "ref": "2KI 1:14",
+      "find": "cinquant' uomini",
+      "replace": "cinquant'uomini"
+    },
+    {
+      "ref": "2KI 2:3",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 2:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 5:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 5:4",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 8:15",
+      "find": "tuffata la",
+      "replace": "tuffatala"
+    },
+    {
+      "ref": "2KI 9:25",
+      "find": "Piglia lo",
+      "replace": "Piglialo"
+    },
+    {
+      "ref": "2KI 9:26",
+      "find": "togli lo",
+      "replace": "toglilo"
+    },
+    {
+      "ref": "2KI 9:34",
+      "find": "ell' è",
+      "replace": "ell'è"
+    },
+    {
+      "ref": "2KI 10:29",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 11:5",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "2KI 11:6",
+      "find": "faccia un' altra",
+      "replace": "faccia un'altra"
+    },
+    {
+      "ref": "2KI 11:6",
+      "find": "ed un' altra",
+      "replace": "ed un'altra"
+    },
+    {
+      "ref": "2KI 11:10",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 12:19",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "2KI 13:15",
+      "find": "Porta mi",
+      "replace": "Portami"
+    },
+    {
+      "ref": "2KI 14:9",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 14:26",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 15:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 16:10",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 16:14",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 16:14",
+      "find": "quell' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "2KI 17:15",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 18:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 18:26",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 19:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "2KI 19:13",
+      "find": "Dov' è",
+      "replace": "Dov'è"
+    },
+    {
+      "ref": "2KI 20:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 20:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "2KI 21:6",
+      "find": "dispettar lo",
+      "replace": "dispettarlo"
+    },
+    {
+      "ref": "2KI 23:8",
+      "find": "ancora ch' era",
+      "replace": "ancora ch'era"
+    },
+    {
+      "ref": "2KI 23:8",
+      "find": "città, ch' era",
+      "replace": "città, ch'era"
+    },
+    {
+      "ref": "2KI 23:10",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 23:12",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 23:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 23:15",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 23:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 23:19",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 23:20",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 24:3",
+      "find": "tor lo",
+      "replace": "torlo"
+    },
+    {
+      "ref": "2KI 24:11",
+      "find": "l' assediavano",
+      "replace": "l'assediavano"
+    },
+    {
+      "ref": "2KI 25:8",
+      "find": "quardia",
+      "replace": "guardia"
+    },
+    {
+      "ref": "2KI 25:10",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2KI 25:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 25:15",
+      "find": "bacini; quel ch' era",
+      "replace": "bacini; quel ch'era"
+    },
+    {
+      "ref": "2KI 25:15",
+      "find": "e quel ch' era",
+      "replace": "e quel ch'era"
+    },
+    {
+      "ref": "2KI 25:24",
+      "find": "d' esser",
+      "replace": "d'esser"
+    },
+    {
+      "ref": "2KI 25:25",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2KI 25:28",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 4:1",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 4:18",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "1CH 4:24",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 4:33",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 4:38",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 5:23",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 6:1",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 7:6",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 7:11",
+      "find": "dugent' uomini",
+      "replace": "dugent'uomini"
+    },
+    {
+      "ref": "1CH 7:20",
+      "find": "D'efraim",
+      "replace": "d'Efraim"
+    },
+    {
+      "ref": "1CH 7:30",
+      "find": "Figliuoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "1CH 9:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 9:29",
+      "find": "l' olio",
+      "replace": "l'olio"
+    },
+    {
+      "ref": "1CH 11:1",
+      "find": "Tutto",
+      "replace": "tutto"
+    },
+    {
+      "ref": "1CH 11:11",
+      "find": "trecent' uomini",
+      "replace": "trecent'uomini"
+    },
+    {
+      "ref": "1CH 11:17",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1CH 11:18",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1CH 11:19",
+      "find": "quest' acqua",
+      "replace": "quest'acqua"
+    },
+    {
+      "ref": "1CH 11:20",
+      "find": "trecent' uomini",
+      "replace": "trecent'uomini"
+    },
+    {
+      "ref": "1CH 11:42",
+      "find": "trent' altri",
+      "replace": "trent'altri"
+    },
+    {
+      "ref": "1CH 12:14",
+      "find": "cent' uomini",
+      "replace": "cent'uomini"
+    },
+    {
+      "ref": "1CH 12:30",
+      "find": "ottocent' uomini",
+      "replace": "ottocent'uomini"
+    },
+    {
+      "ref": "1CH 13:14",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1CH 16:20",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "1CH 16:32",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1CH 16:39",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1CH 17:4",
+      "find": "abitar vi",
+      "replace": "abitarvi"
+    },
+    {
+      "ref": "1CH 19:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 20:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 20:5",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "1CH 20:6",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "1CH 21:23",
+      "find": "Prendite lo",
+      "replace": "Prenditelo"
+    },
+    {
+      "ref": "1CH 22:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 23:5",
+      "find": "lodar lo",
+      "replace": "lodarlo"
+    },
+    {
+      "ref": "1CH 24:6",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "1CH 26:23",
+      "find": "Quant' è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "1CH 27:21",
+      "find": "dell' altra",
+      "replace": "dell'altra"
+    },
+    {
+      "ref": "1CH 27:27",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 27:28",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "1CH 28:2",
+      "find": "edificar la",
+      "replace": "edificarla"
+    },
+    {
+      "ref": "1CH 28:4",
+      "find": "costituir mi",
+      "replace": "costituirmi"
+    },
+    {
+      "ref": "1CH 29:6",
+      "find": "offerso",
+      "replace": "offerse"
+    },
+    {
+      "ref": "2CH 1:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 1:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 1:13",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 2:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 3:4",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 3:12",
+      "find": "dell' altro",
+      "replace": "dell'altro"
+    },
+    {
+      "ref": "2CH 3:15",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 4:3",
+      "find": "quell' orlo",
+      "replace": "quell'orlo"
+    },
+    {
+      "ref": "2CH 4:12",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 4:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 5:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 7:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 8:15",
+      "find": "alcun' altra",
+      "replace": "alcun'altra"
+    },
+    {
+      "ref": "2CH 9:29",
+      "find": "Quant 'è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "2CH 10:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 10:18",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 11:13",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 14:13",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 15:6",
+      "find": "conquisa dall' altra",
+      "replace": "conquisa dall'altra"
+    },
+    {
+      "ref": "2CH 15:6",
+      "find": "città dall' altra",
+      "replace": "città dall'altra"
+    },
+    {
+      "ref": "2CH 15:8",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 17:10",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 18:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 18:12",
+      "find": "predici gli",
+      "replace": "predicigli"
+    },
+    {
+      "ref": "2CH 19:7",
+      "find": "mettete lo",
+      "replace": "mettetelo"
+    },
+    {
+      "ref": "2CH 20:9",
+      "find": "salva ci",
+      "replace": "salvaci"
+    },
+    {
+      "ref": "2CH 20:23",
+      "find": "distrugger li",
+      "replace": "distruggerli"
+    },
+    {
+      "ref": "2CH 20:23",
+      "find": "disperder li",
+      "replace": "disperderli"
+    },
+    {
+      "ref": "2CH 20:25",
+      "find": "portar le",
+      "replace": "portarle"
+    },
+    {
+      "ref": "2CH 23:5",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "2CH 23:9",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 25:23",
+      "find": "d' Israele",
+      "replace": "d'Israele"
+    },
+    {
+      "ref": "2CH 29:16",
+      "find": "nettar la",
+      "replace": "nettarla"
+    },
+    {
+      "ref": "2CH 29:16",
+      "find": "portar le",
+      "replace": "portarle"
+    },
+    {
+      "ref": "2CH 30:14",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 32:3",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 32:9",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 32:18",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "2CH 32:30",
+      "find": "quell' acqua",
+      "replace": "quell'acqua"
+    },
+    {
+      "ref": "2CH 34:4",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "2CH 35:3",
+      "find": "portar la",
+      "replace": "portarla"
+    },
+    {
+      "ref": "2CH 35:12",
+      "find": "offerir lo",
+      "replace": "offerirlo"
+    },
+    {
+      "ref": "2CH 35:21",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "2CH 35:21",
+      "find": "d' opporti",
+      "replace": "d'opporti"
+    },
+    {
+      "ref": "EZR 1:3",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "EZR 5:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZR 5:14",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZR 6:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZR 7:25",
+      "find": "insegnate le",
+      "replace": "insegnatele"
+    },
+    {
+      "ref": "EZR 8:29",
+      "find": "Guardate li",
+      "replace": "Guardateli"
+    },
+    {
+      "ref": "EZR 9:4",
+      "find": "dell' offerta",
+      "replace": "dell'offerta"
+    },
+    {
+      "ref": "EZR 10:19",
+      "find": "offerso",
+      "replace": "offerse"
+    },
+    {
+      "ref": "NEH 3:8",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NEH 3:12",
+      "find": "dell' altra",
+      "replace": "dell'altra"
+    },
+    {
+      "ref": "NEH 3:18",
+      "find": "dell' altra",
+      "replace": "dell'altra"
+    },
+    {
+      "ref": "NEH 3:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "NEH 5:15",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NEH 5:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NEH 6:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NEH 7:5",
+      "find": "L'iddio",
+      "replace": "l'Iddio"
+    },
+    {
+      "ref": "NEH 7:5",
+      "find": "descriver li",
+      "replace": "descriverli"
+    },
+    {
+      "ref": "NEH 7:67",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "NEH 8:15",
+      "find": "ulivo, e d' altri",
+      "replace": "ulivo, e d'altri"
+    },
+    {
+      "ref": "NEH 8:15",
+      "find": "palma, e d' altri",
+      "replace": "palma, e d'altri"
+    },
+    {
+      "ref": "NEH 9:3",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "NEH 9:23",
+      "find": "posseder lo",
+      "replace": "possederlo"
+    },
+    {
+      "ref": "NEH 10:1",
+      "find": "d' apporre",
+      "replace": "d'apporre"
+    },
+    {
+      "ref": "NEH 10:31",
+      "find": "vender le",
+      "replace": "venderle"
+    },
+    {
+      "ref": "NEH 12:9",
+      "find": "contra posti",
+      "replace": "contraposti"
+    },
+    {
+      "ref": "EST 1:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EST 1:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EST 3:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 3:3",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 3:6",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 4:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EST 5:8",
+      "find": "conceder mi",
+      "replace": "concedermi"
+    },
+    {
+      "ref": "EST 6:2",
+      "find": "E d in",
+      "replace": "Ed in"
+    },
+    {
+      "ref": "EST 8:8",
+      "find": "suggellate le",
+      "replace": "suggellatele"
+    },
+    {
+      "ref": "EST 8:9",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 8:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 9:15",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 9:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 9:18",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EST 9:20",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JOB 6:8",
+      "find": "concedesse mi",
+      "replace": "concedessemi"
+    },
+    {
+      "ref": "JOB 8:20",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "JOB 9:2",
+      "find": "ch' egli",
+      "replace": "ch'egli"
+    },
+    {
+      "ref": "JOB 9:22",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "JOB 12:8",
+      "find": "ragiona ne",
+      "replace": "ragionane"
+    },
+    {
+      "ref": "JOB 14:10",
+      "find": "ov' è",
+      "replace": "ov'è"
+    },
+    {
+      "ref": "JOB 21:17",
+      "find": "dià",
+      "replace": "dia"
+    },
+    {
+      "ref": "JOB 30:1",
+      "find": "graggia",
+      "replace": "greggia"
+    },
+    {
+      "ref": "JOB 31:18",
+      "find": "faciullezza",
+      "replace": "fanciullezza"
+    },
+    {
+      "ref": "JOB 31:40",
+      "find": "nasca mi",
+      "replace": "nascami"
+    },
+    {
+      "ref": "JOB 34:33",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JOB 35:14",
+      "find": "Giudica ti",
+      "replace": "Giudicati"
+    },
+    {
+      "ref": "JOB 37:2",
+      "find": "ch' esce",
+      "replace": "ch'esce"
+    },
+    {
+      "ref": "JOB 38:19",
+      "find": "dov' è",
+      "replace": "dov'è"
+    },
+    {
+      "ref": "JOB 40:19",
+      "find": "Forera gli",
+      "replace": "Foreragli"
+    },
+    {
+      "ref": "JOB 41:26",
+      "find": "aggiunger à",
+      "replace": "aggiungerà"
+    },
+    {
+      "ref": "PSA 3:7",
+      "find": "Perciochè",
+      "replace": "Perciocchè"
+    },
+    {
+      "ref": "PSA 6:7",
+      "find": "L' occhio",
+      "replace": "L'occhio"
+    },
+    {
+      "ref": "PSA 7:9",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PSA 8:1",
+      "find": "Quant' è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "PSA 11:2",
+      "find": "tirar le",
+      "replace": "tirarle"
+    },
+    {
+      "ref": "PSA 11:7",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PSA 17:11",
+      "find": "atterrar ci",
+      "replace": "atterrarci"
+    },
+    {
+      "ref": "PSA 17:15",
+      "find": "Quant' è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "PSA 19:1",
+      "find": "Cieli",
+      "replace": "cieli"
+    },
+    {
+      "ref": "PSA 19:6",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "PSA 24:4",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PSA 30:4",
+      "find": "Salmeggite",
+      "replace": "Salmeggiate"
+    },
+    {
+      "ref": "PSA 33:16",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PSA 40:5",
+      "find": "narrar li",
+      "replace": "narrarli"
+    },
+    {
+      "ref": "PSA 40:5",
+      "find": "parlar ne",
+      "replace": "parlarne"
+    },
+    {
+      "ref": "PSA 41:6",
+      "find": "veder mi",
+      "replace": "vedermi"
+    },
+    {
+      "ref": "PSA 41:13",
+      "find": "all' altro",
+      "replace": "all'altro"
+    },
+    {
+      "ref": "PSA 42:7",
+      "find": "l' altro",
+      "replace": "l'altro"
+    },
+    {
+      "ref": "PSA 43:3",
+      "find": "giudinmi",
+      "replace": "guidinmi"
+    },
+    {
+      "ref": "PSA 44:23",
+      "find": "iscacciar ci",
+      "replace": "iscacciarci"
+    },
+    {
+      "ref": "PSA 48:14",
+      "find": "giuderà",
+      "replace": "guiderà"
+    },
+    {
+      "ref": "PSA 49:5",
+      "find": "gioni",
+      "replace": "giorni"
+    },
+    {
+      "ref": "PSA 52:1",
+      "find": "Possente",
+      "replace": "possente"
+    },
+    {
+      "ref": "PSA 54:6",
+      "find": "d' animo",
+      "replace": "d'animo"
+    },
+    {
+      "ref": "PSA 55:9",
+      "find": "Disperdi li",
+      "replace": "Disperdili"
+    },
+    {
+      "ref": "PSA 56:4",
+      "find": "Coll' aiuto",
+      "replace": "Coll'aiuto"
+    },
+    {
+      "ref": "PSA 59:13",
+      "find": "Distruggi li",
+      "replace": "Distruggili"
+    },
+    {
+      "ref": "PSA 60:5",
+      "find": "Salva mi",
+      "replace": "Salvami"
+    },
+    {
+      "ref": "PSA 62:9",
+      "find": "pi ù",
+      "replace": "più"
+    },
+    {
+      "ref": "PSA 64:4",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PSA 71:11",
+      "find": "Perseguitate lo",
+      "replace": "Perseguitatelo"
+    },
+    {
+      "ref": "PSA 71:15",
+      "find": "Bench è",
+      "replace": "Benchè"
+    },
+    {
+      "ref": "PSA 73:27",
+      "find": "fornica ndo",
+      "replace": "fornicando"
+    },
+    {
+      "ref": "PSA 78:6",
+      "find": "narrar le",
+      "replace": "narrarle"
+    },
+    {
+      "ref": "PSA 80:1",
+      "find": "Pastore",
+      "replace": "pastore"
+    },
+    {
+      "ref": "PSA 81:2",
+      "find": "aggiugnete vi",
+      "replace": "aggiugnetevi"
+    },
+    {
+      "ref": "PSA 82:4",
+      "find": "Riscotete lo",
+      "replace": "Riscotetelo"
+    },
+    {
+      "ref": "PSA 88:0",
+      "find": "cantar lo",
+      "replace": "cantarlo"
+    },
+    {
+      "ref": "PSA 89:39",
+      "find": "gettendola",
+      "replace": "gettandola"
+    },
+    {
+      "ref": "PSA 89:49",
+      "find": "verita",
+      "replace": "verità"
+    },
+    {
+      "ref": "PSA 90:12",
+      "find": "Insegna ci",
+      "replace": "Insegnaci"
+    },
+    {
+      "ref": "PSA 90:15",
+      "find": "affliti",
+      "replace": "afflitti"
+    },
+    {
+      "ref": "PSA 105:13",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "PSA 105:39",
+      "find": "alluminar li",
+      "replace": "alluminarli"
+    },
+    {
+      "ref": "PSA 106:30",
+      "find": "feve",
+      "replace": "fece"
+    },
+    {
+      "ref": "PSA 106:37",
+      "find": "figluoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "PSA 108:6",
+      "find": "Salva mi",
+      "replace": "Salvami"
+    },
+    {
+      "ref": "PSA 109:16",
+      "find": "uccider lo",
+      "replace": "ucciderlo"
+    },
+    {
+      "ref": "PSA 109:31",
+      "find": "salvar lo",
+      "replace": "salvarlo"
+    },
+    {
+      "ref": "PSA 119:153",
+      "find": "tramme ne",
+      "replace": "trammene"
+    },
+    {
+      "ref": "PSA 127:4",
+      "find": "valent' uomo",
+      "replace": "valent'uomo"
+    },
+    {
+      "ref": "PSA 133:1",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "PSA 135:1",
+      "find": "Lodate lo",
+      "replace": "Lodatelo"
+    },
+    {
+      "ref": "PSA 137:6",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "PSA 143:10",
+      "find": "giudi",
+      "replace": "guidi"
+    },
+    {
+      "ref": "PSA 146:6",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "PSA 149:2",
+      "find": "Festiggino",
+      "replace": "Festeggino"
+    },
+    {
+      "ref": "PRO 1:1",
+      "find": "Proverbi",
+      "replace": "proverbi"
+    },
+    {
+      "ref": "PRO 1:5",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 3:27",
+      "find": "far lo",
+      "replace": "farlo"
+    },
+    {
+      "ref": "PRO 3:32",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 4:13",
+      "find": "lasciar lo",
+      "replace": "lasciarlo"
+    },
+    {
+      "ref": "PRO 8:27",
+      "find": "v' era",
+      "replace": "v'era"
+    },
+    {
+      "ref": "PRO 10:1",
+      "find": "solto",
+      "replace": "stolto"
+    },
+    {
+      "ref": "PRO 10:29",
+      "find": "all' uomo",
+      "replace": "all'uomo"
+    },
+    {
+      "ref": "PRO 11:5",
+      "find": "dell' uomo",
+      "replace": "dell'uomo"
+    },
+    {
+      "ref": "PRO 13:16",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PRO 14:6",
+      "find": "dall' uomo",
+      "replace": "dall'uomo"
+    },
+    {
+      "ref": "PRO 14:33",
+      "find": "dell' uomo",
+      "replace": "dell'uomo"
+    },
+    {
+      "ref": "PRO 15:14",
+      "find": "dell' uomo",
+      "replace": "dell'uomo"
+    },
+    {
+      "ref": "PRO 15:23",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "PRO 16:16",
+      "find": "Quant' è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "PRO 17:10",
+      "find": "nell' uomo",
+      "replace": "nell'uomo"
+    },
+    {
+      "ref": "PRO 17:20",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PRO 17:20",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 18:15",
+      "find": "dell' uomo",
+      "replace": "dell'uomo"
+    },
+    {
+      "ref": "PRO 19:25",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 21:5",
+      "find": "dell' uomo",
+      "replace": "dell'uomo"
+    },
+    {
+      "ref": "PRO 21:29",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 22:3",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PRO 23:23",
+      "find": "vender la",
+      "replace": "venderla"
+    },
+    {
+      "ref": "PRO 24:32",
+      "find": "Veduto lo",
+      "replace": "Vedutolo"
+    },
+    {
+      "ref": "PRO 25:16",
+      "find": "mangia ne",
+      "replace": "mangiane"
+    },
+    {
+      "ref": "PRO 26:25",
+      "find": "Perciocch è",
+      "replace": "Perciocchè"
+    },
+    {
+      "ref": "PRO 27:12",
+      "find": "L' uomo",
+      "replace": "L'uomo"
+    },
+    {
+      "ref": "PRO 29:10",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "PRO 30:7",
+      "find": "rifiutarme le",
+      "replace": "rifiutarmele"
+    },
+    {
+      "ref": "ECC 1:4",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "ECC 2:11",
+      "find": "far le",
+      "replace": "farle"
+    },
+    {
+      "ref": "ECC 3:16",
+      "find": "nel'luogo",
+      "replace": "nel luogo"
+    },
+    {
+      "ref": "ECC 3:16",
+      "find": "nelluogo",
+      "replace": "nel luogo"
+    },
+    {
+      "ref": "ECC 4:7",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "ECC 5:9",
+      "find": "l' altre",
+      "replace": "l'altre"
+    },
+    {
+      "ref": "ECC 5:19",
+      "find": "prender ne",
+      "replace": "prenderne"
+    },
+    {
+      "ref": "ECC 6:4",
+      "find": "quell' abortivo",
+      "replace": "quell'abortivo"
+    },
+    {
+      "ref": "ECC 6:5",
+      "find": "quell' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "ECC 8:17",
+      "find": "cercando le",
+      "replace": "cercandole"
+    },
+    {
+      "ref": "ECC 9:3",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ECC 10:20",
+      "find": "potrebbe portar ne",
+      "replace": "potrebbe portarne"
+    },
+    {
+      "ref": "ECC 10:20",
+      "find": "rapportar ne",
+      "replace": "rapportarne"
+    },
+    {
+      "ref": "SNG 1:13",
+      "find": "m' è",
+      "replace": "m'è"
+    },
+    {
+      "ref": "SNG 1:14",
+      "find": "m' è",
+      "replace": "m'è"
+    },
+    {
+      "ref": "SNG 3:7",
+      "find": "sessant' uomini",
+      "replace": "sessant'uomini"
+    },
+    {
+      "ref": "SNG 8:13",
+      "find": "Famme la",
+      "replace": "Fammela"
+    },
+    {
+      "ref": "ISA 1:14",
+      "find": "portar le",
+      "replace": "portarle"
+    },
+    {
+      "ref": "ISA 2:4",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "ISA 3:3",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "ISA 7:11",
+      "find": "domanda lo",
+      "replace": "domandalo"
+    },
+    {
+      "ref": "ISA 9:14",
+      "find": "cosda",
+      "replace": "coda"
+    },
+    {
+      "ref": "ISA 10:19",
+      "find": "metter ne",
+      "replace": "metterne"
+    },
+    {
+      "ref": "ISA 14:26",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ISA 14:31",
+      "find": "stuggiti",
+      "replace": "struggiti"
+    },
+    {
+      "ref": "ISA 15:5",
+      "find": "percioccè",
+      "replace": "perciocchè"
+    },
+    {
+      "ref": "ISA 16:13",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ISA 17:14",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ISA 19:13",
+      "find": "principli",
+      "replace": "principi"
+    },
+    {
+      "ref": "ISA 19:22",
+      "find": "percosterà",
+      "replace": "percoterà"
+    },
+    {
+      "ref": "ISA 21:5",
+      "find": "berra",
+      "replace": "berrà"
+    },
+    {
+      "ref": "ISA 21:6",
+      "find": "Percioechè",
+      "replace": "Perciocchè"
+    },
+    {
+      "ref": "ISA 29:11",
+      "find": "dicendo gli",
+      "replace": "dicendogli"
+    },
+    {
+      "ref": "ISA 29:12",
+      "find": "dicendo gli",
+      "replace": "dicendogli"
+    },
+    {
+      "ref": "ISA 30:1",
+      "find": "preccato",
+      "replace": "peccato"
+    },
+    {
+      "ref": "ISA 30:2",
+      "find": "aver ne",
+      "replace": "averne"
+    },
+    {
+      "ref": "ISA 30:14",
+      "find": "risparmiar lo",
+      "replace": "risparmiarlo"
+    },
+    {
+      "ref": "ISA 31:5",
+      "find": "facendo le",
+      "replace": "facendole"
+    },
+    {
+      "ref": "ISA 31:5",
+      "find": "riscotendo la",
+      "replace": "riscotendola"
+    },
+    {
+      "ref": "ISA 31:5",
+      "find": "salvando la",
+      "replace": "salvandola"
+    },
+    {
+      "ref": "ISA 33:4",
+      "find": "ogli",
+      "replace": "egli"
+    },
+    {
+      "ref": "ISA 34:17",
+      "find": "possederanna",
+      "replace": "possederanno"
+    },
+    {
+      "ref": "ISA 37:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "ISA 38:20",
+      "find": "salvera",
+      "replace": "salverà"
+    },
+    {
+      "ref": "ISA 42:13",
+      "find": "d' uomo",
+      "replace": "d'uomo"
+    },
+    {
+      "ref": "ISA 44:8",
+      "find": "alcun' altra",
+      "replace": "alcun'altra"
+    },
+    {
+      "ref": "ISA 45:8",
+      "find": "faccia le",
+      "replace": "facciale"
+    },
+    {
+      "ref": "ISA 46:8",
+      "find": "recateve lo",
+      "replace": "recatevelo"
+    },
+    {
+      "ref": "ISA 49:5",
+      "find": "avendo mi",
+      "replace": "avendomi"
+    },
+    {
+      "ref": "ISA 49:7",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ISA 49:24",
+      "find": "all' uomo",
+      "replace": "all'uomo"
+    },
+    {
+      "ref": "ISA 50:5",
+      "find": "operto",
+      "replace": "aperto"
+    },
+    {
+      "ref": "ISA 54:2",
+      "find": "divietar lo",
+      "replace": "divietarlo"
+    },
+    {
+      "ref": "ISA 54:17",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ISA 55:1",
+      "find": "Voi",
+      "replace": "voi"
+    },
+    {
+      "ref": "ISA 57:16",
+      "find": "centenda",
+      "replace": "contenda"
+    },
+    {
+      "ref": "ISA 62:8",
+      "find": "afaticata",
+      "replace": "affaticata"
+    },
+    {
+      "ref": "ISA 65:13",
+      "find": "vio",
+      "replace": "voi"
+    },
+    {
+      "ref": "ISA 66:11",
+      "find": "poppaite",
+      "replace": "poppiate"
+    },
+    {
+      "ref": "JER 2:12",
+      "find": "abbiate ne",
+      "replace": "abbiatene"
+    },
+    {
+      "ref": "JER 2:12",
+      "find": "siate ne",
+      "replace": "siatene"
+    },
+    {
+      "ref": "JER 3:10",
+      "find": "quell' altra",
+      "replace": "quell'altra"
+    },
+    {
+      "ref": "JER 5:19",
+      "find": "vio",
+      "replace": "voi"
+    },
+    {
+      "ref": "JER 5:27",
+      "find": "arrichiti",
+      "replace": "arricchiti"
+    },
+    {
+      "ref": "JER 6:1",
+      "find": "Setentrione",
+      "replace": "Settentrione"
+    },
+    {
+      "ref": "JER 6:11",
+      "find": "ritener la",
+      "replace": "ritenerla"
+    },
+    {
+      "ref": "JER 6:24",
+      "find": "fiacch",
+      "replace": "fiacche"
+    },
+    {
+      "ref": "JER 10:9",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "JER 10:17",
+      "find": "Abitatrice",
+      "replace": "abitatrice"
+    },
+    {
+      "ref": "JER 12:17",
+      "find": "divellendo la",
+      "replace": "divellendola"
+    },
+    {
+      "ref": "JER 12:17",
+      "find": "distruggendo la",
+      "replace": "distruggendola"
+    },
+    {
+      "ref": "JER 13:10",
+      "find": "malva gio",
+      "replace": "malvagio"
+    },
+    {
+      "ref": "JER 13:25",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "JER 15:1",
+      "find": "manda li",
+      "replace": "mandali"
+    },
+    {
+      "ref": "JER 15:5",
+      "find": "domandar ti",
+      "replace": "domandarti"
+    },
+    {
+      "ref": "JER 16:11",
+      "find": "altrii",
+      "replace": "altri"
+    },
+    {
+      "ref": "JER 17:21",
+      "find": "far lo",
+      "replace": "farlo"
+    },
+    {
+      "ref": "JER 18:18",
+      "find": "sacerote",
+      "replace": "sacerdote"
+    },
+    {
+      "ref": "JER 20:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 20:9",
+      "find": "miò",
+      "replace": "mio"
+    },
+    {
+      "ref": "JER 20:9",
+      "find": "ritener lo",
+      "replace": "ritenerlo"
+    },
+    {
+      "ref": "JER 22:10",
+      "find": "pi ù",
+      "replace": "più"
+    },
+    {
+      "ref": "JER 22:17",
+      "find": "far la",
+      "replace": "farla"
+    },
+    {
+      "ref": "JER 23:6",
+      "find": "il Signore Nostra Giustizia.",
+      "replace": "IL SIGNORE NOSTRA GIUSTIZIA."
+    },
+    {
+      "ref": "JER 25:33",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "JER 28:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 28:9",
+      "find": "ricnosciuto",
+      "replace": "riconosciuto"
+    },
+    {
+      "ref": "JER 30:7",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "JER 30:13",
+      "find": "risaldar la",
+      "replace": "risaldarla"
+    },
+    {
+      "ref": "JER 31:10",
+      "find": "annunziate la",
+      "replace": "annunziatela"
+    },
+    {
+      "ref": "JER 32:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 32:7",
+      "find": "dir ti",
+      "replace": "dirti"
+    },
+    {
+      "ref": "JER 32:7",
+      "find": "comperar lo",
+      "replace": "comperarlo"
+    },
+    {
+      "ref": "JER 32:8",
+      "find": "compera lo",
+      "replace": "comperalo"
+    },
+    {
+      "ref": "JER 32:9",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 32:14",
+      "find": "quest' altra",
+      "replace": "quest'altra"
+    },
+    {
+      "ref": "JER 32:25",
+      "find": "prendi ne",
+      "replace": "prendine"
+    },
+    {
+      "ref": "JER 33:16",
+      "find": "il Signore",
+      "replace": "IL SIGNORE"
+    },
+    {
+      "ref": "JER 33:16",
+      "find": "la Nostra Giustizia.",
+      "replace": "LA NOSTRA GIUSTIZIA."
+    },
+    {
+      "ref": "JER 35:15",
+      "find": "dir vi",
+      "replace": "dirvi"
+    },
+    {
+      "ref": "JER 36:14",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "JER 36:23",
+      "find": "nel fuoco, ch' era",
+      "replace": "nel fuoco, ch'era"
+    },
+    {
+      "ref": "JER 36:23",
+      "find": "sul fuoco, ch' era",
+      "replace": "sul fuoco, ch'era"
+    },
+    {
+      "ref": "JER 37:3",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "JER 38:6",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 38:21",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "JER 40:7",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 40:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 41:10",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 41:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 41:16",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 42:1",
+      "find": "Tutti",
+      "replace": "tutti"
+    },
+    {
+      "ref": "JER 42:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 43:9",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JER 44:15",
+      "find": "paes",
+      "replace": "paese"
+    },
+    {
+      "ref": "JER 44:17",
+      "find": "siemo",
+      "replace": "siamo"
+    },
+    {
+      "ref": "JER 45:5",
+      "find": "cercar le",
+      "replace": "cercarle"
+    },
+    {
+      "ref": "JER 46:11",
+      "find": "prendi ne",
+      "replace": "prendine"
+    },
+    {
+      "ref": "JER 49:30",
+      "find": "dimorar vi",
+      "replace": "dimorarvi"
+    },
+    {
+      "ref": "JER 50:2",
+      "find": "bandite lo",
+      "replace": "banditelo"
+    },
+    {
+      "ref": "JER 50:2",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "JER 50:33",
+      "find": "figluoli",
+      "replace": "figliuoli"
+    },
+    {
+      "ref": "JER 51:31",
+      "find": "correrà incontro all' altro",
+      "replace": "correrà incontro all'altro"
+    },
+    {
+      "ref": "JER 51:31",
+      "find": "messo incontro all' altro",
+      "replace": "messo incontro all'altro"
+    },
+    {
+      "ref": "JER 51:35",
+      "find": "mi e stata",
+      "replace": "mi è stata"
+    },
+    {
+      "ref": "JER 51:48",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "JER 51:58",
+      "find": "saronno",
+      "replace": "saranno"
+    },
+    {
+      "ref": "JER 52:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 52:14",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JER 52:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "JER 52:29",
+      "find": "L' anno",
+      "replace": "L'anno"
+    },
+    {
+      "ref": "JER 52:30",
+      "find": "quardie",
+      "replace": "guardie"
+    },
+    {
+      "ref": "JER 52:32",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "LAM 2:2",
+      "find": "risparmiar le",
+      "replace": "risparmiarle"
+    },
+    {
+      "ref": "LAM 3:40",
+      "find": "ricerchiamo le",
+      "replace": "ricerchiamole"
+    },
+    {
+      "ref": "EZK 1:16",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 1:25",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 1:26",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 1:27",
+      "find": "quell' uomo",
+      "replace": "quell'uomo"
+    },
+    {
+      "ref": "EZK 3:10",
+      "find": "ascolta le",
+      "replace": "ascoltale"
+    },
+    {
+      "ref": "EZK 4:1",
+      "find": "Tu,",
+      "replace": "tu,"
+    },
+    {
+      "ref": "EZK 5:2",
+      "find": "percuoti la",
+      "replace": "percuotila"
+    },
+    {
+      "ref": "EZK 5:2",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 5:2",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "EZK 5:6",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 5:7",
+      "find": "sopravanzate le genti ch' erano",
+      "replace": "sopravanzate le genti ch'erano"
+    },
+    {
+      "ref": "EZK 5:7",
+      "find": "delle genti ch' erano",
+      "replace": "delle genti ch'erano"
+    },
+    {
+      "ref": "EZK 5:12",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 5:12",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "EZK 7:7",
+      "find": "sopaggiunto",
+      "replace": "sopraggiunto"
+    },
+    {
+      "ref": "EZK 9:6",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 10:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 10:2",
+      "find": "spargi le",
+      "replace": "spargile"
+    },
+    {
+      "ref": "EZK 10:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 12:6",
+      "find": "porta li",
+      "replace": "portali"
+    },
+    {
+      "ref": "EZK 12:28",
+      "find": "Sigore",
+      "replace": "Signore"
+    },
+    {
+      "ref": "EZK 16:27",
+      "find": "ogio",
+      "replace": "odio"
+    },
+    {
+      "ref": "EZK 16:30",
+      "find": "Quant' è",
+      "replace": "Quant'è"
+    },
+    {
+      "ref": "EZK 17:7",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 17:12",
+      "find": "Babilona",
+      "replace": "Babilonia"
+    },
+    {
+      "ref": "EZK 19:14",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EZK 21:15",
+      "find": "portremmo",
+      "replace": "potremmo"
+    },
+    {
+      "ref": "EZK 22:4",
+      "find": "al la",
+      "replace": "alla"
+    },
+    {
+      "ref": "EZK 23:37",
+      "find": "consumar li",
+      "replace": "consumarli"
+    },
+    {
+      "ref": "EZK 24:3",
+      "find": "metti vela",
+      "replace": "mettivela"
+    },
+    {
+      "ref": "EZK 24:4",
+      "find": "empi la",
+      "replace": "empila"
+    },
+    {
+      "ref": "EZK 24:10",
+      "find": "riducendo la",
+      "replace": "riducendola"
+    },
+    {
+      "ref": "EZK 24:16",
+      "find": "far ne",
+      "replace": "farne"
+    },
+    {
+      "ref": "EZK 24:16",
+      "find": "pianger ne",
+      "replace": "piangerne"
+    },
+    {
+      "ref": "EZK 24:16",
+      "find": "ispander ne",
+      "replace": "ispanderne"
+    },
+    {
+      "ref": "EZK 26:10",
+      "find": "entrà",
+      "replace": "entra"
+    },
+    {
+      "ref": "EZK 27:27",
+      "find": "guerra, ch' era",
+      "replace": "guerra, ch'era"
+    },
+    {
+      "ref": "EZK 27:27",
+      "find": "popolo, ch' era",
+      "replace": "popolo, ch'era"
+    },
+    {
+      "ref": "EZK 28:7",
+      "find": "spendore",
+      "replace": "splendore"
+    },
+    {
+      "ref": "EZK 29:16",
+      "find": "l' Egitto",
+      "replace": "l'Egitto"
+    },
+    {
+      "ref": "EZK 30:21",
+      "find": "applicando vi",
+      "replace": "applicandovi"
+    },
+    {
+      "ref": "EZK 30:21",
+      "find": "ponendo vi",
+      "replace": "ponendovi"
+    },
+    {
+      "ref": "EZK 31:9",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 32:12",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "EZK 33:30",
+      "find": "porceduta",
+      "replace": "proceduta"
+    },
+    {
+      "ref": "EZK 35:12",
+      "find": "divorar li",
+      "replace": "divorarli"
+    },
+    {
+      "ref": "EZK 36:1",
+      "find": "Tu",
+      "replace": "tu"
+    },
+    {
+      "ref": "EZK 36:5",
+      "find": "iscacciar ne",
+      "replace": "iscacciarne"
+    },
+    {
+      "ref": "EZK 36:32",
+      "find": "voster",
+      "replace": "vostre"
+    },
+    {
+      "ref": "EZK 39:18",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "EZK 39:20",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "EZK 39:24",
+      "find": "mifatti",
+      "replace": "misfatti"
+    },
+    {
+      "ref": "EZK 40:13",
+      "find": "dell' altra",
+      "replace": "dell'altra"
+    },
+    {
+      "ref": "EZK 40:23",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "EZK 40:40",
+      "find": "dell' altra",
+      "replace": "dell'altra"
+    },
+    {
+      "ref": "EZK 40:46",
+      "find": "quell' altra",
+      "replace": "quell'altra"
+    },
+    {
+      "ref": "EZK 41:11",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 41:19",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "EZK 42:1",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 42:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 42:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 42:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 42:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 42:12",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "EZK 43:12",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EZK 43:12",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "EZK 43:13",
+      "find": "altresi",
+      "replace": "altresì"
+    },
+    {
+      "ref": "EZK 43:13",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 43:17",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "EZK 43:17",
+      "find": "all' altra",
+      "replace": "all'altra"
+    },
+    {
+      "ref": "EZK 45:13",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EZK 46:2",
+      "find": "entri vi",
+      "replace": "entrivi"
+    },
+    {
+      "ref": "EZK 46:10",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "EZK 46:12",
+      "find": "sacrificci",
+      "replace": "sacrificii"
+    },
+    {
+      "ref": "EZK 46:14",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "EZK 46:17",
+      "find": "liberta",
+      "replace": "libertà"
+    },
+    {
+      "ref": "EZK 46:20",
+      "find": "portar le",
+      "replace": "portarle"
+    },
+    {
+      "ref": "EZK 46:20",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "DAN 1:20",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "DAN 2:9",
+      "find": "vio",
+      "replace": "voi"
+    },
+    {
+      "ref": "DAN 2:14",
+      "find": "l' esecuzione",
+      "replace": "l'esecuzione"
+    },
+    {
+      "ref": "DAN 2:22",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "DAN 2:34",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "DAN 2:36",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "DAN 3:17",
+      "find": "liberi ci",
+      "replace": "liberici"
+    },
+    {
+      "ref": "DAN 3:20",
+      "find": "gettar li",
+      "replace": "gettarli"
+    },
+    {
+      "ref": "DAN 4:18",
+      "find": "din ne",
+      "replace": "dinne"
+    },
+    {
+      "ref": "DAN 5:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "DAN 5:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "DAN 5:25",
+      "find": "Mene, Mene, Techel, Upharsin.",
+      "replace": "MENE, MENE, TECHEL, UPHARSIN."
+    },
+    {
+      "ref": "DAN 5:25",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "DAN 5:26",
+      "find": "Mene:",
+      "replace": "MENE:"
+    },
+    {
+      "ref": "DAN 6:7",
+      "find": "chiunqu",
+      "replace": "chiunque"
+    },
+    {
+      "ref": "DAN 6:8",
+      "find": "scrivi ne",
+      "replace": "scrivine"
+    },
+    {
+      "ref": "DAN 7:7",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "DAN 8:2",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "DAN 8:21",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "DAN 9:15",
+      "find": "fuoro",
+      "replace": "fuori"
+    },
+    {
+      "ref": "DAN 9:15",
+      "find": "qual' è",
+      "replace": "qual'è"
+    },
+    {
+      "ref": "DAN 9:23",
+      "find": "annunziar tela",
+      "replace": "annunziartela"
+    },
+    {
+      "ref": "DAN 9:25",
+      "find": "settimaane",
+      "replace": "settimane"
+    },
+    {
+      "ref": "DAN 10:17",
+      "find": "portrebbe",
+      "replace": "porterebbe"
+    },
+    {
+      "ref": "DAN 11:23",
+      "find": "quell' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "DAN 11:28",
+      "find": "far à",
+      "replace": "farà"
+    },
+    {
+      "ref": "DAN 12:7",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "DAN 12:8",
+      "find": "intensi",
+      "replace": "intesi"
+    },
+    {
+      "ref": "HOS 12:6",
+      "find": "il Signore.",
+      "replace": "IL SIGNORE."
+    },
+    {
+      "ref": "HOS 13:8",
+      "find": "d' altra",
+      "replace": "d'altra"
+    },
+    {
+      "ref": "JOL 2:1",
+      "find": "n Sion",
+      "replace": "in Sion"
+    },
+    {
+      "ref": "JOL 2:27",
+      "find": "vio",
+      "replace": "voi"
+    },
+    {
+      "ref": "JOL 2:27",
+      "find": "vonoscerete",
+      "replace": "conoscerete"
+    },
+    {
+      "ref": "AMO 1:6",
+      "find": "mettendo lo",
+      "replace": "mettendolo"
+    },
+    {
+      "ref": "AMO 1:9",
+      "find": "Pre",
+      "replace": "Per"
+    },
+    {
+      "ref": "AMO 4:11",
+      "find": "sovvertit",
+      "replace": "sovvertiti"
+    },
+    {
+      "ref": "AMO 5:13",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "AMO 8:10",
+      "find": "figiuolo",
+      "replace": "figliuolo"
+    },
+    {
+      "ref": "AMO 9:7",
+      "find": "vio",
+      "replace": "voi"
+    },
+    {
+      "ref": "OBA 1:20",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JON 1:5",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "MIC 1:2",
+      "find": "Popoli",
+      "replace": "popoli"
+    },
+    {
+      "ref": "MIC 2:4",
+      "find": "restituir mele",
+      "replace": "restituirmele"
+    },
+    {
+      "ref": "NAM 2:11",
+      "find": "Dov' è",
+      "replace": "Dov'è"
+    },
+    {
+      "ref": "HAB 2:2",
+      "find": "distendi la",
+      "replace": "distendila"
+    },
+    {
+      "ref": "HAB 3:4",
+      "find": "egi",
+      "replace": "egli"
+    },
+    {
+      "ref": "HAB 3:13",
+      "find": "Spianando la",
+      "replace": "Spianandola"
+    },
+    {
+      "ref": "ZEC 1:8",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ZEC 4:6",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ZEC 5:3",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ZEC 5:6",
+      "find": "egli disse: Quest' è",
+      "replace": "egli disse: Quest'è"
+    },
+    {
+      "ref": "ZEC 5:6",
+      "find": "Poi disse: Quest' è",
+      "replace": "Poi disse: Quest'è"
+    },
+    {
+      "ref": "ZEC 5:8",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "ZEC 6:10",
+      "find": "Babilolonia",
+      "replace": "Babilonia"
+    },
+    {
+      "ref": "ZEC 6:11",
+      "find": "metti le",
+      "replace": "mettile"
+    },
+    {
+      "ref": "ZEC 6:14",
+      "find": "quant' è",
+      "replace": "quant'è"
+    },
+    {
+      "ref": "ZEC 12:9",
+      "find": "distrugger le",
+      "replace": "distruggerle"
+    },
+    {
+      "ref": "ZEC 13:7",
+      "find": "Spada,",
+      "replace": "spada,"
+    },
+    {
+      "ref": "ZEC 14:4",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "ZEC 14:8",
+      "find": "l' altra",
+      "replace": "l'altra"
+    },
+    {
+      "ref": "ZEC 14:20",
+      "find": "Santità al Signore;",
+      "replace": "SANTITÀ AL SIGNORE;"
+    },
+    {
+      "ref": "MAL 1:4",
+      "find": "coseì",
+      "replace": "così"
+    },
+    {
+      "ref": "MAL 1:6",
+      "find": "Padre, ov' è",
+      "replace": "Padre, ov'è"
+    },
+    {
+      "ref": "MAL 1:6",
+      "find": "Signore, ov' è",
+      "replace": "Signore, ov'è"
+    },
+    {
+      "ref": "MAL 1:8",
+      "find": "sacrificar lo",
+      "replace": "sacrificarlo"
+    },
+    {
+      "ref": "MAL 1:9",
+      "find": "prodeduto",
+      "replace": "proceduto"
+    },
+    {
+      "ref": "MAL 2:7",
+      "find": "percicochè",
+      "replace": "perciocchè"
+    },
+    {
+      "ref": "MAL 2:16",
+      "find": "rimandi la",
+      "replace": "rimandila"
+    },
+    {
+      "ref": "MAL 2:17",
+      "find": "Ov' è",
+      "replace": "Ov'è"
+    },
+    {
+      "ref": "MAL 3:11",
+      "find": "olte",
+      "replace": "oltre"
+    },
+    {
+      "ref": "MAT 5:17",
+      "find": "prefeti",
+      "replace": "profeti"
+    },
+    {
+      "ref": "MAT 6:8",
+      "find": "bosogno",
+      "replace": "bisogno"
+    },
+    {
+      "ref": "MAT 6:9",
+      "find": "Padre Nostro",
+      "replace": "PADRE NOSTRO"
+    },
+    {
+      "ref": "MAT 6:23",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MAT 6:26",
+      "find": "veleste",
+      "replace": "celeste"
+    },
+    {
+      "ref": "MAT 7:3",
+      "find": "fuscello ch' è",
+      "replace": "fuscello ch'è"
+    },
+    {
+      "ref": "MAT 7:3",
+      "find": "trave ch' è",
+      "replace": "trave ch'è"
+    },
+    {
+      "ref": "MAT 8:9",
+      "find": "sotto posto",
+      "replace": "sottoposto"
+    },
+    {
+      "ref": "MAT 8:28",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MAT 9:12",
+      "find": "avendo li",
+      "replace": "avendoli"
+    },
+    {
+      "ref": "MAT 9:27",
+      "find": "Partendosi",
+      "replace": "partendosi"
+    },
+    {
+      "ref": "MAT 10:34",
+      "find": "metter vi",
+      "replace": "mettervi"
+    },
+    {
+      "ref": "MAT 10:42",
+      "find": "d' acqua",
+      "replace": "d'acqua"
+    },
+    {
+      "ref": "MAT 11:1",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "MAT 14:33",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "MAT 16:1",
+      "find": "tentando lo",
+      "replace": "tentandolo"
+    },
+    {
+      "ref": "MAT 16:18",
+      "find": "portranno",
+      "replace": "potranno"
+    },
+    {
+      "ref": "MAT 17:1",
+      "find": "Sei",
+      "replace": "sei"
+    },
+    {
+      "ref": "MAT 17:14",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MAT 17:24",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MAT 18:8",
+      "find": "getta li",
+      "replace": "gettali"
+    },
+    {
+      "ref": "MAT 18:14",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MAT 19:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MAT 20:11",
+      "find": "ricevuto lo",
+      "replace": "ricevutolo"
+    },
+    {
+      "ref": "MAT 20:19",
+      "find": "metterano",
+      "replace": "metteranno"
+    },
+    {
+      "ref": "MAT 21:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MAT 22:5",
+      "find": "curando sene",
+      "replace": "curandosene"
+    },
+    {
+      "ref": "MAT 23:9",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MAT 24:26",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "MAT 24:27",
+      "find": "Perciochè",
+      "replace": "Perciocchè"
+    },
+    {
+      "ref": "MAT 26:30",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "MAT 26:47",
+      "find": "Mentre",
+      "replace": "mentre"
+    },
+    {
+      "ref": "MAT 26:51",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "MAT 26:71",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "MAT 27:37",
+      "find": "Costui",
+      "replace": "COSTUI"
+    },
+    {
+      "ref": "MAT 27:37",
+      "find": "Gesù, il Re De' Giudei.",
+      "replace": "GESÙ, IL RE DE' GIUDEI."
+    },
+    {
+      "ref": "MAT 27:54",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "MAT 27:65",
+      "find": "assicurate lo",
+      "replace": "assicuratelo"
+    },
+    {
+      "ref": "MAT 28:11",
+      "find": "Mentre",
+      "replace": "mentre"
+    },
+    {
+      "ref": "MRK 1:29",
+      "find": "Tosto",
+      "replace": "tosto"
+    },
+    {
+      "ref": "MRK 1:36",
+      "find": "ch' eran",
+      "replace": "ch'eran"
+    },
+    {
+      "ref": "MRK 3:20",
+      "find": "moltidune",
+      "replace": "moltitudine"
+    },
+    {
+      "ref": "MRK 3:31",
+      "find": "Suoi",
+      "replace": "suoi"
+    },
+    {
+      "ref": "MRK 5:1",
+      "find": "Giunsero",
+      "replace": "giunsero"
+    },
+    {
+      "ref": "MRK 6:45",
+      "find": "Tosto",
+      "replace": "tosto"
+    },
+    {
+      "ref": "MRK 7:27",
+      "find": "gettar lo",
+      "replace": "gettarlo"
+    },
+    {
+      "ref": "MRK 8:26",
+      "find": "dir lo",
+      "replace": "dirlo"
+    },
+    {
+      "ref": "MRK 8:34",
+      "find": "Chiamata",
+      "replace": "chiamata"
+    },
+    {
+      "ref": "MRK 9:2",
+      "find": "Sei",
+      "replace": "sei"
+    },
+    {
+      "ref": "MRK 9:42",
+      "find": "Chiunque",
+      "replace": "chiunque"
+    },
+    {
+      "ref": "MRK 11:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "MRK 11:2",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MRK 11:11",
+      "find": "Gersualemme",
+      "replace": "Gerusalemme"
+    },
+    {
+      "ref": "MRK 11:25",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MRK 11:26",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "MRK 12:30",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "MRK 13:1",
+      "find": "Come",
+      "replace": "come"
+    },
+    {
+      "ref": "MRK 15:1",
+      "find": "Subito",
+      "replace": "subito"
+    },
+    {
+      "ref": "MRK 15:26",
+      "find": "il Re De' Giudei.",
+      "replace": "IL RE DE' GIUDEI."
+    },
+    {
+      "ref": "MRK 16:11",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "LUK 1:5",
+      "find": "Dì",
+      "replace": "dì"
+    },
+    {
+      "ref": "LUK 1:31",
+      "find": "Gesù.",
+      "replace": "GESÙ."
+    },
+    {
+      "ref": "LUK 1:68",
+      "find": "Percicochè",
+      "replace": "Perciocchè"
+    },
+    {
+      "ref": "LUK 2:5",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "LUK 2:21",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "LUK 2:21",
+      "find": "Gesù,",
+      "replace": "GESÙ,"
+    },
+    {
+      "ref": "LUK 5:7",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "LUK 5:27",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "LUK 6:4",
+      "find": "ch' eran",
+      "replace": "ch'eran"
+    },
+    {
+      "ref": "LUK 6:29",
+      "find": "porgi gli",
+      "replace": "porgigli"
+    },
+    {
+      "ref": "LUK 6:41",
+      "find": "fuscello ch' è",
+      "replace": "fuscello ch'è"
+    },
+    {
+      "ref": "LUK 6:41",
+      "find": "trave ch' è",
+      "replace": "trave ch'è"
+    },
+    {
+      "ref": "LUK 6:42",
+      "find": "fuscello ch' è",
+      "replace": "fuscello ch'è"
+    },
+    {
+      "ref": "LUK 6:42",
+      "find": "trave ch' è",
+      "replace": "trave ch'è"
+    },
+    {
+      "ref": "LUK 6:42",
+      "find": "fuscello, ch' è",
+      "replace": "fuscello, ch'è"
+    },
+    {
+      "ref": "LUK 6:48",
+      "find": "l' ha",
+      "replace": "l'ha"
+    },
+    {
+      "ref": "LUK 7:19",
+      "find": "dir gli",
+      "replace": "dirgli"
+    },
+    {
+      "ref": "LUK 7:20",
+      "find": "dir ti",
+      "replace": "dirti"
+    },
+    {
+      "ref": "LUK 8:26",
+      "find": "Navigarono",
+      "replace": "navigarono"
+    },
+    {
+      "ref": "LUK 8:45",
+      "find": "ch' eran",
+      "replace": "ch'eran"
+    },
+    {
+      "ref": "LUK 9:11",
+      "find": "avendo lo",
+      "replace": "avendolo"
+    },
+    {
+      "ref": "LUK 9:16",
+      "find": "metter li",
+      "replace": "metterli"
+    },
+    {
+      "ref": "LUK 9:32",
+      "find": "ch' eran",
+      "replace": "ch'eran"
+    },
+    {
+      "ref": "LUK 10:22",
+      "find": "rivelar lo",
+      "replace": "rivelarlo"
+    },
+    {
+      "ref": "LUK 10:32",
+      "find": "veduto lo",
+      "replace": "vedutolo"
+    },
+    {
+      "ref": "LUK 11:2",
+      "find": "Padre Nostro,",
+      "replace": "PADRE NOSTRO,"
+    },
+    {
+      "ref": "LUK 11:24",
+      "find": "trovando ne",
+      "replace": "trovandone"
+    },
+    {
+      "ref": "LUK 11:25",
+      "find": "essendo vi",
+      "replace": "essendovi"
+    },
+    {
+      "ref": "LUK 12:26",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "LUK 12:35",
+      "find": "Vostri",
+      "replace": "vostri"
+    },
+    {
+      "ref": "LUK 14:31",
+      "find": "quell' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "LUK 14:32",
+      "find": "quel l' altro",
+      "replace": "quell'altro"
+    },
+    {
+      "ref": "LUK 17:14",
+      "find": "veduti li",
+      "replace": "vedutili"
+    },
+    {
+      "ref": "LUK 18:22",
+      "find": "distribuisci lo",
+      "replace": "distribuiscilo"
+    },
+    {
+      "ref": "LUK 21:12",
+      "find": "dando vi",
+      "replace": "dandovi"
+    },
+    {
+      "ref": "LUK 21:12",
+      "find": "mettendo vi",
+      "replace": "mettendovi"
+    },
+    {
+      "ref": "LUK 21:12",
+      "find": "traendo vi",
+      "replace": "traendovi"
+    },
+    {
+      "ref": "LUK 22:17",
+      "find": "distribuite lo",
+      "replace": "distribuitelo"
+    },
+    {
+      "ref": "LUK 22:63",
+      "find": "Coloro",
+      "replace": "coloro"
+    },
+    {
+      "ref": "LUK 22:63",
+      "find": "percotendo lo",
+      "replace": "percotendolo"
+    },
+    {
+      "ref": "LUK 23:26",
+      "find": "Come",
+      "replace": "come"
+    },
+    {
+      "ref": "LUK 23:33",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "LUK 23:38",
+      "find": "Costui",
+      "replace": "COSTUI"
+    },
+    {
+      "ref": "LUK 23:38",
+      "find": "il Re De' Giudei.",
+      "replace": "IL RE DE' GIUDEI."
+    },
+    {
+      "ref": "LUK 24:1",
+      "find": "Nel",
+      "replace": "nel"
+    },
+    {
+      "ref": "LUK 24:30",
+      "find": "rotto lo",
+      "replace": "rottolo"
+    },
+    {
+      "ref": "JHN 1:39",
+      "find": "vedete lo",
+      "replace": "vedetelo"
+    },
+    {
+      "ref": "JHN 2:1",
+      "find": "Tre",
+      "replace": "tre"
+    },
+    {
+      "ref": "JHN 4:53",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JHN 6:16",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "JHN 6:35",
+      "find": "vità",
+      "replace": "vita"
+    },
+    {
+      "ref": "JHN 6:60",
+      "find": "udito lo",
+      "replace": "uditolo"
+    },
+    {
+      "ref": "JHN 7:51",
+      "find": "l' uomo",
+      "replace": "l'uomo"
+    },
+    {
+      "ref": "JHN 8:59",
+      "find": "gettar le",
+      "replace": "gettarle"
+    },
+    {
+      "ref": "JHN 9:1",
+      "find": "Passando,",
+      "replace": "passando,"
+    },
+    {
+      "ref": "JHN 11:44",
+      "find": "lasciate lo",
+      "replace": "lasciatelo"
+    },
+    {
+      "ref": "JHN 12:21",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "JHN 13:19",
+      "find": "ve l",
+      "replace": "vel"
+    },
+    {
+      "ref": "JHN 19:19",
+      "find": "Gesù il Nazareo, il Re De' Giudei.",
+      "replace": "GESÙ IL NAZAREO, IL RE DE' GIUDEI."
+    },
+    {
+      "ref": "JHN 21:2",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "ACT 1:21",
+      "find": "d' infra",
+      "replace": "d'infra"
+    },
+    {
+      "ref": "ACT 2:1",
+      "find": "Come",
+      "replace": "come"
+    },
+    {
+      "ref": "ACT 2:10",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ACT 2:30",
+      "find": "far lo",
+      "replace": "farlo"
+    },
+    {
+      "ref": "ACT 3:16",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ACT 4:24",
+      "find": "udite le",
+      "replace": "uditele"
+    },
+    {
+      "ref": "ACT 5:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 5:23",
+      "find": "avendo le",
+      "replace": "avendole"
+    },
+    {
+      "ref": "ACT 7:24",
+      "find": "veduto ne",
+      "replace": "vedutone"
+    },
+    {
+      "ref": "ACT 7:31",
+      "find": "avendo la",
+      "replace": "avendola"
+    },
+    {
+      "ref": "ACT 7:34",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ACT 8:1",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "ACT 8:14",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 8:31",
+      "find": "giudi",
+      "replace": "guidi"
+    },
+    {
+      "ref": "ACT 9:30",
+      "find": "avendo lo",
+      "replace": "avendolo"
+    },
+    {
+      "ref": "ACT 11:22",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "ACT 12:16",
+      "find": "avendo gli",
+      "replace": "avendogli"
+    },
+    {
+      "ref": "ACT 13:10",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "ACT 16:2",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 16:3",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 16:4",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 16:15",
+      "find": "dimorate vi",
+      "replace": "dimoratevi"
+    },
+    {
+      "ref": "ACT 16:18",
+      "find": "essendo ne",
+      "replace": "essendone"
+    },
+    {
+      "ref": "ACT 16:39",
+      "find": "menati li",
+      "replace": "menatili"
+    },
+    {
+      "ref": "ACT 17:11",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "ACT 17:15",
+      "find": "Coloro",
+      "replace": "coloro"
+    },
+    {
+      "ref": "ACT 17:23",
+      "find": "All'iddio Sconosciuto.",
+      "replace": "ALL'IDDIO SCONOSCIUTO."
+    },
+    {
+      "ref": "ACT 19:35",
+      "find": "dell' immagine",
+      "replace": "dell'immagine"
+    },
+    {
+      "ref": "ACT 20:31",
+      "find": "d' ammonir",
+      "replace": "d'ammonir"
+    },
+    {
+      "ref": "ACT 21:20",
+      "find": "udite le",
+      "replace": "uditele"
+    },
+    {
+      "ref": "ACT 23:12",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "ACT 25:13",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "ACT 28:1",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "ACT 28:11",
+      "find": "Tre",
+      "replace": "tre"
+    },
+    {
+      "ref": "ACT 28:26",
+      "find": "di gli",
+      "replace": "digli"
+    },
+    {
+      "ref": "ROM 2:9",
+      "find": "d' uomo",
+      "replace": "d'uomo"
+    },
+    {
+      "ref": "ROM 2:21",
+      "find": "ammestri",
+      "replace": "ammaestri"
+    },
+    {
+      "ref": "ROM 2:27",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ROM 3:24",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ROM 7:14",
+      "find": "sotto posto",
+      "replace": "sottoposto"
+    },
+    {
+      "ref": "ROM 7:16",
+      "find": "ch' ella",
+      "replace": "ch'ella"
+    },
+    {
+      "ref": "ROM 8:39",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "ROM 11:4",
+      "find": "all' idolo",
+      "replace": "all'idolo"
+    },
+    {
+      "ref": "ROM 11:33",
+      "find": "Profondità",
+      "replace": "profondità"
+    },
+    {
+      "ref": "ROM 11:35",
+      "find": "glie ne",
+      "replace": "gliene"
+    },
+    {
+      "ref": "ROM 12:14",
+      "find": "benedite li",
+      "replace": "benediteli"
+    },
+    {
+      "ref": "ROM 12:18",
+      "find": "S' egli",
+      "replace": "S'egli"
+    },
+    {
+      "ref": "ROM 14:2",
+      "find": "l' altro",
+      "replace": "l'altro"
+    },
+    {
+      "ref": "1CO 1:20",
+      "find": "Dov' è",
+      "replace": "Dov'è"
+    },
+    {
+      "ref": "1CO 1:20",
+      "find": "savio? dov' è",
+      "replace": "savio? dov'è"
+    },
+    {
+      "ref": "1CO 1:20",
+      "find": "scriba? dov' è",
+      "replace": "scriba? dov'è"
+    },
+    {
+      "ref": "1CO 4:7",
+      "find": "avendo lo",
+      "replace": "avendolo"
+    },
+    {
+      "ref": "1CO 6:19",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1CO 9:10",
+      "find": "d' esser",
+      "replace": "d'esser"
+    },
+    {
+      "ref": "1CO 15:10",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1CO 15:41",
+      "find": "dall' altro",
+      "replace": "dall'altro"
+    },
+    {
+      "ref": "1CO 15:55",
+      "find": "morte, ov' è",
+      "replace": "morte, ov'è"
+    },
+    {
+      "ref": "1CO 15:55",
+      "find": "inferno, ov' è",
+      "replace": "inferno, ov'è"
+    },
+    {
+      "ref": "2CO 2:5",
+      "find": "aggravar lo",
+      "replace": "aggravarlo"
+    },
+    {
+      "ref": "2CO 2:7",
+      "find": "perdonar gli",
+      "replace": "perdonargli"
+    },
+    {
+      "ref": "2CO 2:7",
+      "find": "consolar lo",
+      "replace": "consolarlo"
+    },
+    {
+      "ref": "2CO 8:2",
+      "find": "provertà",
+      "replace": "povertà"
+    },
+    {
+      "ref": "2CO 10:14",
+      "find": "nel la",
+      "replace": "nella"
+    },
+    {
+      "ref": "GAL 1:17",
+      "find": "ch' erano",
+      "replace": "ch'erano"
+    },
+    {
+      "ref": "GAL 2:3",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "GAL 2:19",
+      "find": "un' altra",
+      "replace": "un'altra"
+    },
+    {
+      "ref": "GAL 3:1",
+      "find": "Galati",
+      "replace": "galati"
+    },
+    {
+      "ref": "GAL 4:5",
+      "find": "ch' eran",
+      "replace": "ch'eran"
+    },
+    {
+      "ref": "EPH 1:20",
+      "find": "fatto lo",
+      "replace": "fattolo"
+    },
+    {
+      "ref": "EPH 2:1",
+      "find": "V'ha",
+      "replace": "v'ha"
+    },
+    {
+      "ref": "EPH 5:26",
+      "find": "avendo la",
+      "replace": "avendola"
+    },
+    {
+      "ref": "EPH 6:9",
+      "find": "v' è",
+      "replace": "v'è"
+    },
+    {
+      "ref": "PHP 2:18",
+      "find": "Gioite ne",
+      "replace": "Gioitene"
+    },
+    {
+      "ref": "PHP 2:18",
+      "find": "congioite ne",
+      "replace": "congioitene"
+    },
+    {
+      "ref": "PHP 4:11",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "COL 1:10",
+      "find": "compiacer gli",
+      "replace": "compiacergli"
+    },
+    {
+      "ref": "1TH 3:2",
+      "find": "confortar vi",
+      "replace": "confortarvi"
+    },
+    {
+      "ref": "1TI 2:3",
+      "find": "quest' è",
+      "replace": "quest'è"
+    },
+    {
+      "ref": "1TI 2:9",
+      "find": "d' oro",
+      "replace": "d'oro"
+    },
+    {
+      "ref": "1TI 3:13",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1TI 4:2",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "1TI 4:11",
+      "find": "insegna le",
+      "replace": "insegnale"
+    },
+    {
+      "ref": "1TI 5:1",
+      "find": "esorta lo",
+      "replace": "esortalo"
+    },
+    {
+      "ref": "1TI 5:25",
+      "find": "d' alcuni",
+      "replace": "d'alcuni"
+    },
+    {
+      "ref": "HEB 3:16",
+      "find": "avendo la",
+      "replace": "avendola"
+    },
+    {
+      "ref": "HEB 9:5",
+      "find": "abombravano",
+      "replace": "adombravano"
+    },
+    {
+      "ref": "HEB 10:16",
+      "find": "Quest' è",
+      "replace": "Quest'è"
+    },
+    {
+      "ref": "HEB 10:18",
+      "find": "dov' è",
+      "replace": "dov'è"
+    },
+    {
+      "ref": "HEB 10:24",
+      "find": "incitar ci",
+      "replace": "incitarci"
+    },
+    {
+      "ref": "HEB 11:6",
+      "find": "piacer gli",
+      "replace": "piacergli"
+    },
+    {
+      "ref": "HEB 11:15",
+      "find": "ritornar vi",
+      "replace": "ritornarvi"
+    },
+    {
+      "ref": "HEB 11:19",
+      "find": "suscitar lo",
+      "replace": "suscitarlo"
+    },
+    {
+      "ref": "HEB 12:1",
+      "find": "dar ci",
+      "replace": "darci"
+    },
+    {
+      "ref": "JAS 1:5",
+      "find": "chiegga la",
+      "replace": "chieggala"
+    },
+    {
+      "ref": "JAS 1:6",
+      "find": "chiegga la",
+      "replace": "chieggala"
+    },
+    {
+      "ref": "JAS 1:13",
+      "find": "tantato",
+      "replace": "tentato"
+    },
+    {
+      "ref": "JAS 2:25",
+      "find": "mandati li",
+      "replace": "mandatili"
+    },
+    {
+      "ref": "JAS 3:16",
+      "find": "dov' è",
+      "replace": "dov'è"
+    },
+    {
+      "ref": "JAS 4:14",
+      "find": "qual' è",
+      "replace": "qual'è"
+    },
+    {
+      "ref": "JAS 5:14",
+      "find": "anziami",
+      "replace": "anziani"
+    },
+    {
+      "ref": "1PE 1:11",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "1PE 3:15",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1PE 4:19",
+      "find": "raccomandin gli",
+      "replace": "raccomandingli"
+    },
+    {
+      "ref": "1PE 5:2",
+      "find": "avendo ne",
+      "replace": "avendone"
+    },
+    {
+      "ref": "2PE 2:21",
+      "find": "aver la",
+      "replace": "averla"
+    },
+    {
+      "ref": "2PE 3:13",
+      "find": "d' esso",
+      "replace": "d'esso"
+    },
+    {
+      "ref": "1JN 4:4",
+      "find": "ch' è",
+      "replace": "ch'è"
+    },
+    {
+      "ref": "1JN 5:14",
+      "find": "Questa",
+      "replace": "questa"
+    },
+    {
+      "ref": "JUD 1:23",
+      "find": "rapendo li",
+      "replace": "rapendoli"
+    },
+    {
+      "ref": "JUD 1:24",
+      "find": "far vi",
+      "replace": "farvi"
+    },
+    {
+      "ref": "REV 1:1",
+      "find": "avendo la",
+      "replace": "avendola"
+    },
+    {
+      "ref": "REV 2:1",
+      "find": "All'angelo",
+      "replace": "All'Angelo"
+    },
+    {
+      "ref": "REV 2:2",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "REV 2:8",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 2:9",
+      "find": "no l",
+      "replace": "nol"
+    },
+    {
+      "ref": "REV 2:12",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 2:18",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 3:1",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 3:3",
+      "find": "serba lo",
+      "replace": "serbalo"
+    },
+    {
+      "ref": "REV 3:7",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 3:14",
+      "find": "All'angelo",
+      "replace": "all'Angelo"
+    },
+    {
+      "ref": "REV 5:9",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "REV 7:1",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "REV 8:1",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "REV 9:5",
+      "find": "tormentar li",
+      "replace": "tormentarli"
+    },
+    {
+      "ref": "REV 9:13",
+      "find": "ch' era",
+      "replace": "ch'era"
+    },
+    {
+      "ref": "REV 10:9",
+      "find": "Prendi lo",
+      "replace": "Prendilo"
+    },
+    {
+      "ref": "REV 11:1",
+      "find": "l' angelo",
+      "replace": "l'angelo"
+    },
+    {
+      "ref": "REV 18:1",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "REV 19:1",
+      "find": "Dopo",
+      "replace": "dopo"
+    },
+    {
+      "ref": "REV 19:16",
+      "find": "il Re Dei Re,",
+      "replace": "IL RE DEI RE,"
+    },
+    {
+      "ref": "REV 19:16",
+      "find": "il Signor De' Signori.",
+      "replace": "IL SIGNOR DE' SIGNORI."
+    },
+    {
+      "ref": "REV 19:18",
+      "find": "d' uomini",
+      "replace": "d'uomini"
+    },
+    {
+      "ref": "REV 20:7",
+      "find": "Quando",
+      "replace": "quando"
+    },
+    {
+      "ref": "REV 21:19",
+      "find": "d' ogni",
+      "replace": "d'ogni"
+    },
+    {
+      "ref": "REV 21:26",
+      "find": "l' onor",
+      "replace": "l'onor"
+    }
+  ],
+  "index": {
+    "searchFold": "accents",
+    "modernLetters": false,
+    "ordinals": {
+      "1": "1",
+      "primo": "1",
+      "prima": "1",
+      "1o": "1",
+      "1a": "1",
+      "1°": "1",
+      "1ª": "1",
+      "i": "1",
+      "2": "2",
+      "secondo": "2",
+      "seconda": "2",
+      "2o": "2",
+      "2a": "2",
+      "2°": "2",
+      "2ª": "2",
+      "ii": "2",
+      "3": "3",
+      "terzo": "3",
+      "terza": "3",
+      "3o": "3",
+      "3a": "3",
+      "3°": "3",
+      "3ª": "3",
+      "iii": "3"
+    }
+  },
+  "books": {
+    "GEN": {
+      "name": "Genesi",
+      "longName": "LA GENESI",
+      "abbrev": "Gen",
+      "aliases": [
+        "gen",
+        "ge",
+        "gns"
+      ]
+    },
+    "EXO": {
+      "name": "Esodo",
+      "longName": "L'ESODO",
+      "abbrev": "Es",
+      "aliases": [
+        "es",
+        "eso",
+        "esod",
+        "ex"
+      ]
+    },
+    "LEV": {
+      "name": "Levitico",
+      "longName": "IL LEVITICO",
+      "abbrev": "Lv",
+      "aliases": [
+        "lv",
+        "lev",
+        "le"
+      ]
+    },
+    "NUM": {
+      "name": "Numeri",
+      "longName": "I NUMERI",
+      "abbrev": "Nm",
+      "aliases": [
+        "nm",
+        "num",
+        "nu"
+      ]
+    },
+    "DEU": {
+      "name": "Deuteronomio",
+      "longName": "IL DEUTERONOMIO",
+      "abbrev": "Dt",
+      "aliases": [
+        "dt",
+        "deu",
+        "deut",
+        "de"
+      ]
+    },
+    "JOS": {
+      "name": "Giosuè",
+      "longName": "IL LIBRO DI GIOSUÈ",
+      "abbrev": "Gs",
+      "aliases": [
+        "gs",
+        "gios",
+        "gsu"
+      ]
+    },
+    "JDG": {
+      "name": "Giudici",
+      "longName": "IL LIBRO DEI GIUDICI",
+      "abbrev": "Gdc",
+      "aliases": [
+        "gdc",
+        "giud",
+        "gdi"
+      ]
+    },
+    "RUT": {
+      "name": "Rut",
+      "longName": "IL LIBRO DI RUT",
+      "abbrev": "Rt",
+      "aliases": [
+        "rt",
+        "ru",
+        "ruth"
+      ]
+    },
+    "1SA": {
+      "name": "1 Samuele",
+      "longName": "IL PRIMO LIBRO DI SAMUELE",
+      "abbrev": "1 Sam",
+      "aliases": [
+        "1sam",
+        "1sa",
+        "1s",
+        "1sm"
+      ],
+      "spoken": "Primo libro di Samuele"
+    },
+    "2SA": {
+      "name": "2 Samuele",
+      "longName": "IL SECONDO LIBRO DI SAMUELE",
+      "abbrev": "2 Sam",
+      "aliases": [
+        "2sam",
+        "2sa",
+        "2s",
+        "2sm"
+      ],
+      "spoken": "Secondo libro di Samuele"
+    },
+    "1KI": {
+      "name": "1 Re",
+      "longName": "IL PRIMO LIBRO DEI RE",
+      "abbrev": "1 Re",
+      "aliases": [
+        "1re",
+        "1r"
+      ],
+      "spoken": "Primo libro dei Re"
+    },
+    "2KI": {
+      "name": "2 Re",
+      "longName": "IL SECONDO LIBRO DEI RE",
+      "abbrev": "2 Re",
+      "aliases": [
+        "2re",
+        "2r"
+      ],
+      "spoken": "Secondo libro dei Re"
+    },
+    "1CH": {
+      "name": "1 Cronache",
+      "longName": "IL PRIMO LIBRO DELLE CRONICHE",
+      "abbrev": "1 Cr",
+      "aliases": [
+        "1cr",
+        "1cron",
+        "1cro",
+        "1croniche"
+      ],
+      "spoken": "Primo libro delle Cronache"
+    },
+    "2CH": {
+      "name": "2 Cronache",
+      "longName": "IL SECONDO LIBRO DELLE CRONICHE",
+      "abbrev": "2 Cr",
+      "aliases": [
+        "2cr",
+        "2cron",
+        "2cro",
+        "2croniche"
+      ],
+      "spoken": "Secondo libro delle Cronache"
+    },
+    "EZR": {
+      "name": "Esdra",
+      "longName": "IL LIBRO D'ESDRA",
+      "abbrev": "Esd",
+      "aliases": [
+        "esd",
+        "esdr"
+      ]
+    },
+    "NEH": {
+      "name": "Neemia",
+      "longName": "IL LIBRO DI NEEMIA",
+      "abbrev": "Ne",
+      "aliases": [
+        "ne",
+        "neem",
+        "nee"
+      ]
+    },
+    "EST": {
+      "name": "Ester",
+      "longName": "IL LIBRO DI ESTER",
+      "abbrev": "Est",
+      "aliases": [
+        "est"
+      ]
+    },
+    "JOB": {
+      "name": "Giobbe",
+      "longName": "IL LIBRO DI GIOBBE",
+      "abbrev": "Gb",
+      "aliases": [
+        "gb",
+        "giob",
+        "job"
+      ]
+    },
+    "PSA": {
+      "name": "Salmi",
+      "longName": "IL LIBRO DE' SALMI",
+      "abbrev": "Sal",
+      "aliases": [
+        "sal",
+        "salmo",
+        "sl",
+        "ps"
+      ],
+      "chapterName": "Salmo"
+    },
+    "PRO": {
+      "name": "Proverbi",
+      "longName": "IL LIBRO DEI PROVERBI DI SALOMONE",
+      "abbrev": "Pr",
+      "aliases": [
+        "pr",
+        "prov",
+        "prv"
+      ]
+    },
+    "ECC": {
+      "name": "Ecclesiaste",
+      "longName": "IL LIBRO DELL'ECCLESIASTE",
+      "abbrev": "Ec",
+      "aliases": [
+        "ec",
+        "ecc",
+        "eccl",
+        "qo",
+        "qoelet"
+      ]
+    },
+    "SNG": {
+      "name": "Cantico dei Cantici",
+      "longName": "IL LIBRO DEL CANTICO DE' CANTICI",
+      "abbrev": "Ct",
+      "aliases": [
+        "ct",
+        "cant",
+        "ca",
+        "cantico"
+      ]
+    },
+    "ISA": {
+      "name": "Isaia",
+      "longName": "IL LIBRO DEL PROFETA ISAIA",
+      "abbrev": "Is",
+      "aliases": [
+        "is",
+        "isa"
+      ]
+    },
+    "JER": {
+      "name": "Geremia",
+      "longName": "IL LIBRO DEL PROFETA GEREMIA",
+      "abbrev": "Ger",
+      "aliases": [
+        "ger",
+        "gr"
+      ]
+    },
+    "LAM": {
+      "name": "Lamentazioni",
+      "longName": "IL LIBRO DELLE LAMENTAZIONI DI GEREMIA",
+      "abbrev": "Lam",
+      "aliases": [
+        "lam",
+        "la"
+      ]
+    },
+    "EZK": {
+      "name": "Ezechiele",
+      "longName": "IL LIBRO DEL PROFETA EZECHIELE",
+      "abbrev": "Ez",
+      "aliases": [
+        "ez",
+        "ezec",
+        "eze"
+      ]
+    },
+    "DAN": {
+      "name": "Daniele",
+      "longName": "IL LIBRO DEL PROFETA DANIELE",
+      "abbrev": "Dn",
+      "aliases": [
+        "dn",
+        "dan",
+        "da"
+      ]
+    },
+    "HOS": {
+      "name": "Osea",
+      "longName": "IL LIBRO DEL PROFETA OSEA",
+      "abbrev": "Os",
+      "aliases": [
+        "os",
+        "ose"
+      ]
+    },
+    "JOL": {
+      "name": "Gioele",
+      "longName": "IL LIBRO DEL PROFETA GIOELE",
+      "abbrev": "Gl",
+      "aliases": [
+        "gl",
+        "gioel"
+      ]
+    },
+    "AMO": {
+      "name": "Amos",
+      "longName": "IL LIBRO DEL PROFETA AMOS",
+      "abbrev": "Am",
+      "aliases": [
+        "am",
+        "amo"
+      ]
+    },
+    "OBA": {
+      "name": "Abdia",
+      "longName": "LA PROFEZIA DI ABDIA",
+      "abbrev": "Abd",
+      "aliases": [
+        "abd",
+        "abdi"
+      ]
+    },
+    "JON": {
+      "name": "Giona",
+      "longName": "IL LIBRO DEL PROFETA GIONA",
+      "abbrev": "Gna",
+      "aliases": [
+        "gna",
+        "gion",
+        "gn"
+      ]
+    },
+    "MIC": {
+      "name": "Michea",
+      "longName": "IL LIBRO DEL PROFETA MICHEA",
+      "abbrev": "Mi",
+      "aliases": [
+        "mi",
+        "mic",
+        "mich"
+      ]
+    },
+    "NAM": {
+      "name": "Naum",
+      "longName": "IL LIBRO DEL PROFETA NAHUM",
+      "abbrev": "Na",
+      "aliases": [
+        "na",
+        "nau",
+        "nahum"
+      ]
+    },
+    "HAB": {
+      "name": "Abacuc",
+      "longName": "IL LIBRO DEL PROFETA ABACUC",
+      "abbrev": "Ab",
+      "aliases": [
+        "ab",
+        "abac",
+        "aba"
+      ]
+    },
+    "ZEP": {
+      "name": "Sofonia",
+      "longName": "IL LIBRO DEL PROFETA SOFONIA",
+      "abbrev": "Sof",
+      "aliases": [
+        "sof",
+        "so"
+      ]
+    },
+    "HAG": {
+      "name": "Aggeo",
+      "longName": "IL LIBRO DEL PROFETA AGGEO",
+      "abbrev": "Ag",
+      "aliases": [
+        "ag",
+        "agg"
+      ]
+    },
+    "ZEC": {
+      "name": "Zaccaria",
+      "longName": "IL LIBRO DEL PROFETA ZACCARIA",
+      "abbrev": "Zc",
+      "aliases": [
+        "zc",
+        "zac",
+        "zacc",
+        "za"
+      ]
+    },
+    "MAL": {
+      "name": "Malachia",
+      "longName": "IL LIBRO DEL PROFETA MALACHIA",
+      "abbrev": "Ml",
+      "aliases": [
+        "ml",
+        "mal"
+      ]
+    },
+    "MAT": {
+      "name": "Matteo",
+      "longName": "EVANGELO DI SAN MATTEO",
+      "abbrev": "Mt",
+      "aliases": [
+        "mt",
+        "mat",
+        "matt"
+      ]
+    },
+    "MRK": {
+      "name": "Marco",
+      "longName": "EVANGELO DI SAN MARCO",
+      "abbrev": "Mc",
+      "aliases": [
+        "mc",
+        "mar",
+        "mr",
+        "mrc"
+      ]
+    },
+    "LUK": {
+      "name": "Luca",
+      "longName": "EVANGELO DI SAN LUCA",
+      "abbrev": "Lc",
+      "aliases": [
+        "lc",
+        "luc",
+        "lu"
+      ]
+    },
+    "JHN": {
+      "name": "Giovanni",
+      "longName": "EVANGELO DI SAN GIOVANNI",
+      "abbrev": "Gv",
+      "aliases": [
+        "gv",
+        "giov",
+        "gio"
+      ]
+    },
+    "ACT": {
+      "name": "Atti",
+      "longName": "FATTI DEGLI APOSTOLI",
+      "abbrev": "At",
+      "aliases": [
+        "at",
+        "att"
+      ]
+    },
+    "ROM": {
+      "name": "Romani",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A' ROMANI",
+      "abbrev": "Rm",
+      "aliases": [
+        "rm",
+        "rom",
+        "ro"
+      ]
+    },
+    "1CO": {
+      "name": "1 Corinzi",
+      "longName": "PRIMA EPISTOLA DI S. PAOLO APOSTOLO A' CORINTI",
+      "abbrev": "1 Cor",
+      "aliases": [
+        "1cor",
+        "1co",
+        "1corinti"
+      ],
+      "spoken": "Prima lettera ai Corinzi"
+    },
+    "2CO": {
+      "name": "2 Corinzi",
+      "longName": "SECONDA EPISTOLA DI S. PAOLO APOSTOLO A' CORINTI",
+      "abbrev": "2 Cor",
+      "aliases": [
+        "2cor",
+        "2co",
+        "2corinti"
+      ],
+      "spoken": "Seconda lettera ai Corinzi"
+    },
+    "GAL": {
+      "name": "Galati",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A' GALATI",
+      "abbrev": "Gal",
+      "aliases": [
+        "gal",
+        "ga"
+      ]
+    },
+    "EPH": {
+      "name": "Efesini",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO AGLI EFESI",
+      "abbrev": "Ef",
+      "aliases": [
+        "ef",
+        "efe",
+        "efes",
+        "efesi"
+      ]
+    },
+    "PHP": {
+      "name": "Filippesi",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A' FILIPPESI",
+      "abbrev": "Fil",
+      "aliases": [
+        "fil",
+        "fl",
+        "flp"
+      ]
+    },
+    "COL": {
+      "name": "Colossesi",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A' COLOSSESI",
+      "abbrev": "Col",
+      "aliases": [
+        "col",
+        "cl"
+      ]
+    },
+    "1TH": {
+      "name": "1 Tessalonicesi",
+      "longName": "PRIMA EPISTOLA DI S. PAOLO APOSTOLO A' TESSALONICESI",
+      "abbrev": "1 Ts",
+      "aliases": [
+        "1ts",
+        "1tess",
+        "1te",
+        "1tes"
+      ],
+      "spoken": "Prima lettera ai Tessalonicesi"
+    },
+    "2TH": {
+      "name": "2 Tessalonicesi",
+      "longName": "SECONDA EPISTOLA DI S. PAOLO APOSTOLO A' TESSALONICESI",
+      "abbrev": "2 Ts",
+      "aliases": [
+        "2ts",
+        "2tess",
+        "2te",
+        "2tes"
+      ],
+      "spoken": "Seconda lettera ai Tessalonicesi"
+    },
+    "1TI": {
+      "name": "1 Timoteo",
+      "longName": "PRIMA EPISTOLA DI S. PAOLO APOSTOLO A TIMOTEO",
+      "abbrev": "1 Tm",
+      "aliases": [
+        "1tm",
+        "1tim",
+        "1ti"
+      ],
+      "spoken": "Prima lettera a Timoteo"
+    },
+    "2TI": {
+      "name": "2 Timoteo",
+      "longName": "SECONDA EPISTOLA DI S. PAOLO APOSTOLO A TIMOTEO",
+      "abbrev": "2 Tm",
+      "aliases": [
+        "2tm",
+        "2tim",
+        "2ti"
+      ],
+      "spoken": "Seconda lettera a Timoteo"
+    },
+    "TIT": {
+      "name": "Tito",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A TITO",
+      "abbrev": "Tt",
+      "aliases": [
+        "tt",
+        "tit"
+      ]
+    },
+    "PHM": {
+      "name": "Filemone",
+      "longName": "EPISTOLA DI S. PAOLO APOSTOLO A FILEMONE",
+      "abbrev": "Fm",
+      "aliases": [
+        "fm",
+        "filem",
+        "flm"
+      ]
+    },
+    "HEB": {
+      "name": "Ebrei",
+      "longName": "EPISTOLA AGLI EBREI",
+      "abbrev": "Eb",
+      "aliases": [
+        "eb",
+        "ebr"
+      ]
+    },
+    "JAS": {
+      "name": "Giacomo",
+      "longName": "EPISTOLA CATTOLICA DI S. GIACOMO APOSTOLO",
+      "abbrev": "Gc",
+      "aliases": [
+        "gc",
+        "giac",
+        "gm"
+      ]
+    },
+    "1PE": {
+      "name": "1 Pietro",
+      "longName": "LA PRIMA EPISTOLA CATTOLICA DI S. PIETRO APOSTOLO",
+      "abbrev": "1 Pt",
+      "aliases": [
+        "1pt",
+        "1pie",
+        "1piet",
+        "1p",
+        "1pi"
+      ],
+      "spoken": "Prima lettera di Pietro"
+    },
+    "2PE": {
+      "name": "2 Pietro",
+      "longName": "LA SECONDA EPISTOLA CATTOLICA DI S. PIETRO APOSTOLO",
+      "abbrev": "2 Pt",
+      "aliases": [
+        "2pt",
+        "2pie",
+        "2piet",
+        "2p",
+        "2pi"
+      ],
+      "spoken": "Seconda lettera di Pietro"
+    },
+    "1JN": {
+      "name": "1 Giovanni",
+      "longName": "LA PRIMA EPISTOLA CATTOLICA DI S. GIOVANNI APOSTOLO",
+      "abbrev": "1 Gv",
+      "aliases": [
+        "1gv",
+        "1giov",
+        "1gio"
+      ],
+      "spoken": "Prima lettera di Giovanni"
+    },
+    "2JN": {
+      "name": "2 Giovanni",
+      "longName": "LA SECONDA EPISTOLA DI S. GIOVANNI APOSTOLO",
+      "abbrev": "2 Gv",
+      "aliases": [
+        "2gv",
+        "2giov",
+        "2gio"
+      ],
+      "spoken": "Seconda lettera di Giovanni"
+    },
+    "3JN": {
+      "name": "3 Giovanni",
+      "longName": "LA TERZA EPISTOLA DI S. GIOVANNI APOSTOLO",
+      "abbrev": "3 Gv",
+      "aliases": [
+        "3gv",
+        "3giov",
+        "3gio"
+      ],
+      "spoken": "Terza lettera di Giovanni"
+    },
+    "JUD": {
+      "name": "Giuda",
+      "longName": "EPISTOLA CATTOLICA DI S. GIUDA APOSTOLO",
+      "abbrev": "Gd",
+      "aliases": [
+        "gd",
+        "giu"
+      ]
+    },
+    "REV": {
+      "name": "Apocalisse",
+      "longName": "L'APOCALISSE",
+      "abbrev": "Ap",
+      "aliases": [
+        "ap",
+        "apoc",
+        "apo",
+        "ape"
+      ]
+    }
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "im_nicola",
+    "langCode": "i",
+    "sounds": "it",
+    "speed": 1.0
+  },
+  "spoken": {
+    "headings": {
+      "chapter": "{book}, capitolo {n}.",
+      "singleChapter": "{book}.",
+      "psalm": "Salmo {n}."
+    },
+    "respell": [
+      [
+        "\\bch'(?=[aeiouàèéìòùh])",
+        "k"
+      ],
+      [
+        "\\bCh'(?=[aeiouàèéìòùhAEIOUÈ])",
+        "K"
+      ],
+      [
+        "(\\w)cch'(?=[aeiouàèéìòùh])",
+        "\\1kk"
+      ],
+      [
+        "\\b([Tt]utto) quanto\\b",
+        "\\1 quànto"
+      ],
+      [
+        "\\bal seguito\\b",
+        "al séguito"
+      ]
+    ],
+    "words": {
+      "l": "lo"
+    },
+    "phonemes": {}
+  },
+  "attribution": {
+    "sections": [
+      {
+        "heading": "IL TESTO",
+        "paragraphs": [
+          "Fonte: eBible.org, «Diodati Bibbia 1885» (codice ita1885): la Sacra Bibbia in italiano, tradotta da Giovanni Diodati nel 1641 e riveduta nel 1821, come la descrive eBible.org, che indica come fornitrici del testo le Società Bibliche Unite.",
+          "Licenza: Pubblico dominio, come dichiara eBible.org.",
+          "Il testo è mostrato come lo dà la fonte, con queste sole modifiche: le parole che la fonte stampa tutte in maiuscolo all'inizio di molti versetti sono scritte in lettere normali, mentre restano in maiuscolo quelle che stampa così dentro il versetto (iscrizioni, nomi); sono tolti gli spazi prima della punteggiatura; sono corretti 1231 errori di battitura (per lo più spazi di troppo dentro una parola o dopo un apostrofo), ciascuno confrontato con un'altra copia dello stesso testo (CrossWire Bible Society, modulo SWORD «ItaDio»). Le note, i rimandi e i titoli delle sezioni della fonte non sono riportati."
+        ]
+      },
+      {
+        "heading": "LA VOCE",
+        "paragraphs": [
+          "Narrazione: generata per questa app con la sintesi vocale Kokoro (modello Kokoro-82M di hexgrad, Apache-2.0), voce {voice}, a partire dal testo stesso di questa app. Voce sintetica; non è la lettura di una persona. Alcune grafie antiche sono riscritte solo per la voce; le parole mostrate e quelle pronunciate sono le stesse. Codificata in HE-AAC per questa app."
+        ]
+      }
+    ],
+    "android": [
+      {
+        "heading": "I CARATTERI",
+        "paragraphs": [
+          "EB Garamond, Crimson Pro, Lora e Libre Baskerville sono inclusi secondo la SIL Open Font License 1.1; le loro note di copyright e la licenza si trovano più sotto, in Licenze. Gli altri due caratteri sono quelli di questo dispositivo."
+        ]
+      },
+      {
+        "heading": "IL SOFTWARE",
+        "paragraphs": [
+          "Questa app è realizzata con AndroidX, Jetpack Compose e Media3 (The Android Open Source Project, Apache License 2.0) e con kotlinx.serialization e kotlinx.coroutines (JetBrains, Apache License 2.0). I simboli dei comandi provengono da Material Symbols (Google, Apache License 2.0)."
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "target": "Diodati",
+    "bundleId": "com.manugames.diodati",
+    "displayName": "Diodati"
+  },
+  "android": {
+    "flavor": "diodati",
+    "applicationId": "com.manugames.diodati"
+  },
+  "icon": {
+    "word": "BIBBIA",
+    "year": "1641"
+  },
+  "store": {
+    "title": "La Diodati: Leggi e Ascolta",
+    "titleAlternatives": [
+      {
+        "title": "Bibbia Diodati: Leggi, Ascolta",
+        "characters": 30
+      },
+      {
+        "title": "Bibbia Diodati in Audio",
+        "characters": 23
+      },
+      {
+        "title": "Sacra Bibbia Diodati 1641",
+        "characters": 25
+      }
+    ]
+  },
+  "doubts": [
+    "Edition name: 'Bibbia Diodati' (shown in citations, on the lock screen and at the head of shared notes). The icon says 1641, Diodati's own revised edition; the text is a 19th-century revision (eBible: revised 1821; its files say 1885). 'Diodati 1641' was avoided as a citation label because the wording and spelling are not 1641's; 'La Sacra Bibbia (Diodati)' is the longer alternative.",
+    "Store title: 'La Diodati: Leggi e Ascolta' (27). 'La Diodati' is how Italian evangelicals commonly name this Bible, but the title then lacks 'Bibbia', the word most people search for. A native reader would probably expect 'Bibbia Diodati'. The nearest with it within 30 characters: 'Bibbia Diodati: Leggi, Ascolta' (30); 'Bibbia Diodati: Leggi e Ascolta' is 31, one over. Or keep 'La Diodati' and put 'Bibbia' in the subtitle and keywords.",
+    "'Leggi e Ascolta' is the familiar imperative (tu), matching the interface. The infinitive 'Leggere e Ascoltare' is the neutral form some Italian titles use, but is longer.",
+    "Book names are the modern ones Italian readers use (Cronache, Atti, Corinzi), not Diodati's own (Croniche, Fatti degli Apostoli, Corinti); the long names keep the source's own titles in capitals ('IL PRIMO LIBRO DELLE CRONICHE', 'FATTI DEGLI APOSTOLI'). Typing Diodati's forms ('croniche', 'corinti') also finds the book.",
+    "Abbreviations follow the CEI style most Italians know (Gen, Es, Lv, Gdc, Sal, Gv, Rm, 1 Cor, Gc, Ap), except Giona 'Gna' (CEI 'Gn'), to keep 'Gn' from reading as Genesi to readers of the Protestant editions; 'gn' still finds Giona in search. 'Abd' is Abdia and 'Ab' Abacuc, as in CEI; Nuova Riveduta readers know 'Ab' as Abdia.",
+    "Spoken names of numbered books: 'Primo libro di Samuele', 'Primo libro dei Re', 'Primo libro delle Cronache', 'Prima lettera ai Corinzi', 'Prima lettera di Pietro', and so on. Shorter spoken forms ('Primo Samuele', 'Prima Corinzi') are common in speech; check which sounds natural before every chapter.",
+    "Typing 'primo libro di samuele 3' is not read as a reference ('primo samuele 3' and '1 sam 3' are): the known gap in docs/SIBLINGS.md. Typing a book's name alone ('giuda', 'rut', 'amos') opens the book rather than searching for the word, as names do in every edition; 'giuda' occurs often in the Old Testament.",
+    "Credits: 'Società Bibliche Unite' was written for eBible's 'United Bible Societies'; the Italian name of that body may be 'Alleanza Biblica Universale'. Check before release.",
+    "Typing slips: 1,231 corrections, every one checked against ItaDio (docs/siblings/diodati-corrections.md). Seven of them correct a slip both copies share, to this text's own spelling elsewhere; they go beyond the recipe's rule and are listed apart for a reviewer.",
+    "Left as they are because both copies agree or the form is a real period spelling: ambasciadori (16), altrimente (3), consecrato, giovenezza, panatiere, avoltoi, vestigie, quai, elisions such as settecent'uomini, 'sopra sta' (7, written apart more often than joined in this text), 'no 'l' (JOB 37:24). In 683 places this text has 'e gli' where ItaDio has 'egli'; both readings are Italian and none was changed.",
+    "Capitals: the source prints the first word or words of 1,413 verses in capitals. The shared rule lowers them; 130 corrections under 'fixes' put right what it gets wrong (ordinary words given a capital, 'E Quando', and capitals printed inside a verse, such as the inscriptions 'LA SANTITÀ DEL SIGNORE' and 'IL RE DE' GIUDEI', put back). Seven verses where a drop-cap falls mid-verse keep the rule's result.",
+    "Voice: the old conjunctions (perciocchè, acciocchè, poichè) are read with an open e, from their grave accent; whether that sounds right is for a native listener (not respelt, as the recipe says). 'no 'l' (JOB 37:24) is spoken 'no lo'.",
+    "Diodati's six Isaiah oracle titles ('Il carico di Moab.', 'Il carico di Damasco', and four more) are kept as chapter titles, shown under the heading and spoken after it like psalm titles; ISA 15's comes from chapterTitles, because the source marks it as a section heading. Two lack a final full stop in the source (ISA 17 and the psalm titles generally); left as printed. Oracle titles printed inside a verse (ISA 21:11, 21:13, 30:6) stay in the verse."
+  ]
+}

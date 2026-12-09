@@ -1,0 +1,5 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+canon_calvin.h
+  from https://crosswire.org/svn/sword/trunk/include/canon_calvin.h
+  sha256 ccc6ba6cfd9d6db134aeb876d4a865a9602be60f22248d6de2d3d5a0c80ed5f1
+  bytes 11830

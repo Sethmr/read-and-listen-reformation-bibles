@@ -1,0 +1,6 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+ItaDio.zip
+  from https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/ItaDio.zip
+  sha256 03a2b0ed8da7d016da8432ef9d859ce68216f1fbd8bb3facbba2971cfee12f9d
+  bytes 1579402
+LICENCE-itadio.conf: mods.d/itadio.conf copied out of ItaDio.zip

@@ -1,0 +1,23 @@
+{
+ "text": "SpaRV1865",
+ "verses": 31098,
+ "words": 706774,
+ "verses_not_one_to_one": 0,
+ "share_not_one_to_one": 0.0,
+ "verses_over_510_phonemes": 0,
+ "longest_verse_phonemes": 495,
+ "characters_the_model_drops": {
+  "¿": 3231,
+  "¡": 287
+ },
+ "words_spoken_much_longer_than_spelt": {},
+ "words_spoken_much_longer_than_spelt_total": 0,
+ "how_words_were_paired": {
+  "one-to-one": 31098
+ },
+ "words_run_together_by_the_phonemiser": {},
+ "words_run_together_total": 0,
+ "words_read_as_another_language": {},
+ "words_read_as_another_language_total": 0,
+ "mismatch_examples": []
+}

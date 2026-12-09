@@ -1,0 +1,162 @@
+[
+ {
+  "language": "it",
+  "voice": "if_sara",
+  "passage": "john3",
+  "seconds": 49.98,
+  "words": 143,
+  "chars": 814,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/italian/if_sara-john3.m4a"
+ },
+ {
+  "language": "it",
+  "voice": "if_sara",
+  "passage": "psalm23",
+  "seconds": 39.0,
+  "words": 110,
+  "chars": 614,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/italian/if_sara-psalm23.m4a"
+ },
+ {
+  "language": "it",
+  "voice": "im_nicola",
+  "passage": "john3",
+  "seconds": 55.17,
+  "words": 143,
+  "chars": 814,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/italian/im_nicola-john3.m4a"
+ },
+ {
+  "language": "it",
+  "voice": "im_nicola",
+  "passage": "psalm23",
+  "seconds": 42.42,
+  "words": 110,
+  "chars": 614,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/italian/im_nicola-psalm23.m4a"
+ },
+ {
+  "language": "fr",
+  "voice": "ff_siwis",
+  "passage": "john3",
+  "seconds": 50.83,
+  "words": 161,
+  "chars": 867,
+  "exact": false,
+  "file": "docs/lang-pilot/samples/french/ff_siwis-john3.m4a"
+ },
+ {
+  "language": "fr",
+  "voice": "ff_siwis",
+  "passage": "psalm23",
+  "seconds": 41.55,
+  "words": 129,
+  "chars": 682,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/french/ff_siwis-psalm23.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "ef_dora",
+  "passage": "john3",
+  "seconds": 43.55,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/ef_dora-john3.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "ef_dora",
+  "passage": "psalm23",
+  "seconds": 35.7,
+  "words": 101,
+  "chars": 554,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/ef_dora-psalm23.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "em_alex",
+  "passage": "john3",
+  "seconds": 43.83,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_alex-john3.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "em_alex",
+  "passage": "psalm23",
+  "seconds": 35.82,
+  "words": 101,
+  "chars": 554,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_alex-psalm23.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "em_santa",
+  "passage": "john3",
+  "seconds": 43.98,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_santa-john3.m4a"
+ },
+ {
+  "language": "es",
+  "voice": "em_santa",
+  "passage": "psalm23",
+  "seconds": 35.98,
+  "words": 101,
+  "chars": 554,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_santa-psalm23.m4a"
+ },
+ {
+  "language": "fr-1669",
+  "voice": "ff_siwis",
+  "passage": "john3",
+  "seconds": 48.85,
+  "words": 154,
+  "chars": 840,
+  "exact": false,
+  "file": "docs/lang-pilot/samples/french/ff_siwis-john3-1669-spelling.m4a"
+ },
+ {
+  "language": "es-419",
+  "voice": "ef_dora",
+  "passage": "john3",
+  "seconds": 43.55,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/ef_dora-john3-latin-american.m4a"
+ },
+ {
+  "language": "es-419",
+  "voice": "em_alex",
+  "passage": "john3",
+  "seconds": 43.77,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_alex-john3-latin-american.m4a"
+ },
+ {
+  "language": "es-419",
+  "voice": "em_santa",
+  "passage": "john3",
+  "seconds": 43.83,
+  "words": 149,
+  "chars": 739,
+  "exact": true,
+  "file": "docs/lang-pilot/samples/spanish/em_santa-john3-latin-american.m4a"
+ }
+]

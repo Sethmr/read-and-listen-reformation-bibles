@@ -1,0 +1,6 @@
+Downloaded 2026-12-08 for the language pilot (audit only).
+ita1885_usfm.zip
+  from https://ebible.org/Scriptures/ita1885_usfm.zip
+  sha256 c40cc75764ca14f3c4d1dfcb616de87455766b33f54042517f5522db7d3e50db
+  bytes 1929168
+LICENCE-copr.htm: copr.htm copied out of ita1885_usfm.zip

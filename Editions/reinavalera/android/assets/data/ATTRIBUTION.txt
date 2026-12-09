@@ -1,0 +1,17 @@
+Reina-Valera 1865
+
+EL TEXTO
+Fuente: CrossWire Bible Society, módulo SWORD “SpaRV1865” (versión 1.1, 2019): la Santa Biblia, versión de Cipriano de Valera (1602), revisada y corregida (1865), con los acentos escritos actualizados a las reglas ortográficas de hoy (2018).
+
+Licencia: Dominio público, según indica el módulo.
+
+El texto se muestra tal como lo da la fuente. Se omiten las marcas de párrafo y los corchetes que rodean las palabras añadidas por los traductores. No se cambia nada más.
+
+LA VOZ
+Narración: generada para esta aplicación con la síntesis de voz Kokoro (modelo Kokoro-82M de hexgrad, Apache-2.0), voz em_alex, a partir del propio texto de esta aplicación. Voz sintética; no es la lectura de una persona. Codificada en HE-AAC para esta aplicación.
+
+LA TIPOGRAFÍA
+EB Garamond, Crimson Pro, Lora y Libre Baskerville se incluyen bajo la SIL Open Font License 1.1; sus avisos de derechos de autor y la licencia se encuentran más abajo, en Licencias. Los otros dos tipos de letra son los de este dispositivo.
+
+EL SOFTWARE
+Esta aplicación está desarrollada con AndroidX, Jetpack Compose y Media3 (The Android Open Source Project, Apache License 2.0) y con kotlinx.serialization y kotlinx.coroutines (JetBrains, Apache License 2.0). Sus símbolos de control provienen de Material Symbols (Google, Apache License 2.0).

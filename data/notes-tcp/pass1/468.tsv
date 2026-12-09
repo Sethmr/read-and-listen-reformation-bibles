@@ -1,0 +1,40 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+ISA	7	24	y	add	As they that go to seeke wilde beasts among the bushes.	claude-p1 add	468
+ISA	7	25	z	text	The mountains contrary to their woont, shalbe tilled by such as shall flee to them for succour.	claude-p1	468
+ISA	8	1	a	text	That thou maiest write in great letters, to the intent it may be more easily read.	claude-p1	468
+ISA	8	1	b	text	Meaning, after the common fashion, because all men might read it.	claude-p1	468
+ISA	8	2	c	text	Because the thing was of great importance, he tooke these two witnesses, which were of credit with the people, when hee set this vp vpon the doore of the Temple, albeit Vriah was a flattering hypocrite, 2 Kin. 16, 12.	claude-p1	468
+ISA	8	3	d	add	Meaning, to his wife, and this was done in a vision.	claude-p1 add	468
+ISA	8	4	e	text	Before any child be able to speake.	claude-p1	468
+ISA	8	4	f	text	That is, the army of Assyria.	claude-p1	468
+ISA	8	6	g	text	Which was a fountaine at the foote of mount Zion, out of the which ran a small riuer through the city: meaning, that they of Iudah, distrusting their owne power, which was small, desired such power and riches as they saw in Syria and Israel.	claude-p1	468
+ISA	8	7	h	text	That is, the Assyrians which dwell beyond Euphrates.	claude-p1	468
+ISA	8	8	i	text	It shall be ready to drowne them.	claude-p1	468
+ISA	8	8	k	text	He speaketh this to Messiah, or Christ, in whom the faithfull were comforted, and who would not suffer his Church to be destroyed vtterly.	claude-p1	468
+ISA	8	9	l	text	To wit, yee that are enemies to the Church, as the Assyrians, Egyptians, Syrians, etc.	claude-p1	468
+ISA	8	11	m	text	To encourage me that I should not shrinke for the infidelitie of this people, and so neglect mine office.	claude-p1	468
+ISA	8	12	n	text	Consent not yee that are godly, to the league and friendship that this people seeke with strangers and idolaters.	claude-p1	468
+ISA	8	12	o	text	Meaning, that they should not feare the thing that they feared, which haue no hope in God.	claude-p1	468
+ISA	8	13	p	text	In putting your trust onely in him, in calling vpon him in aduersitie, patiently looking for his helpe, and fearing to doe any thing contrary to his will.	claude-p1	468
+ISA	8	14	q	text	Hee will defend you which are his elect, and reiect all the rest, which is meant of Christ, against whom the Iewes should stumble and fall, Luke 2, 34. Rom. 9, 33. 1 Pet. 2, 7, 8.	claude-p1	468
+ISA	8	16	r	text	Though all forsake me, yet ye that are mine, keep my word sure sealed in your hearts.	claude-p1	468
+ISA	8	18	s	text	Meaning, them that were willing to heare and obey the word of God, whom the world hated, as though they were monsters and not worthy to liue.	claude-p1	468
+ISA	8	18	t	text	This was a consolation in their troubles, knowing that nothing could come vnto them, but by the will of the Lord.	claude-p1	468
+ISA	8	19	u	text	Answere the wicked thus, Should not Gods people seeke succour onely at him?	claude-p1	468
+ISA	8	19	x	text	That is, will they refuse to be taught of the Prophet, who is the mouth of God, and seeke helpe at the dead, which is the illusion of Satan?	claude-p1	468
+ISA	8	20	y	text	Seeke remedie in the word of God, where his will is declared.	claude-p1	468
+ISA	8	20	z	text	They haue no knowledge, but are blinde leaders of the blinde.	claude-p1	468
+ISA	8	21	a	text	This is, in Iudah, where they should haue had rest, if they had not thus grieuously offended God.	claude-p1	468
+ISA	8	21	b	text	In whom afore they put their trust.	claude-p1	468
+ISA	8	22	c	text	They shall thinke that heauen and earth and all creatures are bent against them to trouble them.	claude-p1	468
+ISA	9	1	a	text	He comforteth the Church againe after these great threatnings, promising to restore them to great glory in Messiah.	claude-p1	468
+ISA	9	1	b	text	Wherewith Israel was punished, first by Tiglath-pileser, which was a light scourge in respect of that which they suffered afterward by Shalmaneser, who caried the Israelites away captiues.	claude-p1	468
+ISA	9	1	c	text	Whereas the Iewes and Gentiles dwelt together by reason of those twenty cities, which Salomon gaue to Hiram.	claude-p1	468
+ISA	9	2	d	text	Which were captiue in Babylon: and the Prophet speaketh of that thing which should come to passe threescore yeeres after, as though it were now done.	claude-p1	468
+ISA	9	2	e	text	Meaning, the comfort of their deliuerance.	claude-p1	468
+ISA	9	2	f	text	This captiuitie and deliuerance were figures of our captiuitie by sinne, and of our deliuerance by Christ through the preaching of the Gospel, Mathew 4. 15. 16.	claude-p1	468
+ISA	9	3	g	add	Their number was greater when they went into captiuitie, then when they returned, but their ioy was greater at their returne, Hag. 2. 10.	claude-p1 add	468
+ISA	9	4	h	text	Thou gauest them perfite ioy by deliuering them, and by destroying the tyrants, that had kept them in cruell bondage, as thou diddest deliuer them by Gideon from the Midianites, Iudg. 7, 21.	claude-p1	468
+ISA	9	5	i	text	He speaketh of the deliuerance of his Church, which he hath deliuered miraculously from his enemies, but especially by the comming of Christ, of whom he prophecieth in the next verse.	claude-p1	468
+# ISA 8 2 c: staging runs on with "Meaning to his …, and this was do … a vision", which the 1599 prints as its own note d at 8:3 (the add row above).
+# not on page: ISA 7 21 u, ISA 7 22 x (both on page 467), ISA 9 6 k

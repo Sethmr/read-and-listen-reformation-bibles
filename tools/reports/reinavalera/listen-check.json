@@ -1,0 +1,5555 @@
+{
+ "edition": "reinavalera",
+ "voice": "em_alex-es-419",
+ "listener": "mlx-community/whisper-large-v3-turbo",
+ "chapters": 66,
+ "hours": 3.61,
+ "words": 38230,
+ "words_heard_the_same": 37314,
+ "words_heard_differently": 758,
+ "share_heard_the_same": 0.976,
+ "gap_ms": {
+  "median": 30,
+  "p90": 125,
+  "p99": 385,
+  "over_250": 1399
+ },
+ "chapters_drifting": [],
+ "long_runs_heard_a_second_time": 3,
+ "most_frequent_differences": [
+  {
+   "printed": "has",
+   "heard": "haz",
+   "times": 16
+  },
+  {
+   "printed": "ha",
+   "heard": "a",
+   "times": 14
+  },
+  {
+   "printed": "Jerusalem",
+   "heard": "Jerusalén",
+   "times": 13
+  },
+  {
+   "printed": "Empero",
+   "heard": "Pero",
+   "times": 13
+  },
+  {
+   "printed": "sebo",
+   "heard": "cebo",
+   "times": 12
+  },
+  {
+   "printed": "o!",
+   "heard": "oh,",
+   "times": 12
+  },
+  {
+   "printed": "¡Ay",
+   "heard": "Hay",
+   "times": 12
+  },
+  {
+   "printed": "o!",
+   "heard": "oh",
+   "times": 11
+  },
+  {
+   "printed": "Y",
+   "heard": "",
+   "times": 9
+  },
+  {
+   "printed": "he",
+   "heard": "",
+   "times": 8
+  },
+  {
+   "printed": "Jerusalem.",
+   "heard": "Jerusalén.",
+   "times": 8
+  },
+  {
+   "printed": "Aarón",
+   "heard": "Arón",
+   "times": 7
+  },
+  {
+   "printed": "Zebee",
+   "heard": "Sebe",
+   "times": 7
+  },
+  {
+   "printed": "yerro",
+   "heard": "hierro",
+   "times": 6
+  },
+  {
+   "printed": "Efraím",
+   "heard": "Efraín",
+   "times": 6
+  },
+  {
+   "printed": "a",
+   "heard": "",
+   "times": 6
+  },
+  {
+   "printed": "Jerusalem,",
+   "heard": "Jerusalén,",
+   "times": 6
+  },
+  {
+   "printed": "Jerusalem:",
+   "heard": "Jerusalén,",
+   "times": 5
+  },
+  {
+   "printed": "Ben-adad",
+   "heard": "Ben -Hadad",
+   "times": 5
+  },
+  {
+   "printed": "Ocozías,",
+   "heard": "Ocosías,",
+   "times": 5
+  },
+  {
+   "printed": "",
+   "heard": "a",
+   "times": 4
+  },
+  {
+   "printed": "sebo,",
+   "heard": "cebo,",
+   "times": 4
+  },
+  {
+   "printed": "Mosollam,",
+   "heard": "Mosoyam,",
+   "times": 4
+  },
+  {
+   "printed": "Ocozías",
+   "heard": "Ocosías",
+   "times": 4
+  },
+  {
+   "printed": "zelo",
+   "heard": "celo",
+   "times": 4
+  },
+  {
+   "printed": "Sarai",
+   "heard": "Sara y",
+   "times": 3
+  },
+  {
+   "printed": "Aarón,",
+   "heard": "Arón",
+   "times": 3
+  },
+  {
+   "printed": "hin",
+   "heard": "in",
+   "times": 3
+  },
+  {
+   "printed": "se han",
+   "heard": "sean",
+   "times": 3
+  },
+  {
+   "printed": "yerro,",
+   "heard": "hierro,",
+   "times": 3
+  },
+  {
+   "printed": "hubiereis",
+   "heard": "hubierais",
+   "times": 3
+  },
+  {
+   "printed": "Jerusalem,",
+   "heard": "Jerusalén",
+   "times": 3
+  },
+  {
+   "printed": "yerba",
+   "heard": "hierba",
+   "times": 3
+  },
+  {
+   "printed": "trasportados",
+   "heard": "transportados",
+   "times": 3
+  },
+  {
+   "printed": "Arioc,",
+   "heard": "Ariok,",
+   "times": 3
+  },
+  {
+   "printed": "A",
+   "heard": "",
+   "times": 3
+  },
+  {
+   "printed": "Harán,",
+   "heard": "Arán,",
+   "times": 2
+  },
+  {
+   "printed": "viéronla",
+   "heard": "vieron a",
+   "times": 2
+  },
+  {
+   "printed": "Aarón,",
+   "heard": "Arón,",
+   "times": 2
+  },
+  {
+   "printed": "ha",
+   "heard": "",
+   "times": 2
+  },
+  {
+   "printed": "ello",
+   "heard": "ellos",
+   "times": 2
+  },
+  {
+   "printed": "E",
+   "heard": "",
+   "times": 2
+  },
+  {
+   "printed": "Ítem,",
+   "heard": "Y Tem",
+   "times": 2
+  },
+  {
+   "printed": "Amalec",
+   "heard": "Amalek",
+   "times": 2
+  },
+  {
+   "printed": "Get-remmon",
+   "heard": "Jetremón",
+   "times": 2
+  },
+  {
+   "printed": "Socot",
+   "heard": "Sokot",
+   "times": 2
+  },
+  {
+   "printed": "hubiere",
+   "heard": "hubiera",
+   "times": 2
+  },
+  {
+   "printed": "Zebee",
+   "heard": "Sebé",
+   "times": 2
+  },
+  {
+   "printed": "Socot,",
+   "heard": "Sokot,",
+   "times": 2
+  },
+  {
+   "printed": "os",
+   "heard": "",
+   "times": 2
+  },
+  {
+   "printed": "Rafaim.",
+   "heard": "Rafa.",
+   "times": 2
+  },
+  {
+   "printed": "Jerusalem?",
+   "heard": "Jerusalén.",
+   "times": 2
+  },
+  {
+   "printed": "Jeroham,",
+   "heard": "Jeroam,",
+   "times": 2
+  },
+  {
+   "printed": "Sellum",
+   "heard": "Seyum",
+   "times": 2
+  },
+  {
+   "printed": "Cis,",
+   "heard": "Sis,",
+   "times": 2
+  },
+  {
+   "printed": "Asuero",
+   "heard": "Azuero",
+   "times": 2
+  },
+  {
+   "printed": "Amadati Agageo,",
+   "heard": "Amadate Agajeo,",
+   "times": 2
+  },
+  {
+   "printed": "Asuero,",
+   "heard": "Azuero,",
+   "times": 2
+  },
+  {
+   "printed": "Galaad.",
+   "heard": "Galahad.",
+   "times": 2
+  },
+  {
+   "printed": "ollero,",
+   "heard": "hoyero,",
+   "times": 2
+  },
+  {
+   "printed": "Tofet,",
+   "heard": "Tophet,",
+   "times": 2
+  },
+  {
+   "printed": "Arioc",
+   "heard": "Ariok",
+   "times": 2
+  },
+  {
+   "printed": "He",
+   "heard": "Y",
+   "times": 2
+  },
+  {
+   "printed": "le",
+   "heard": "les",
+   "times": 2
+  },
+  {
+   "printed": "pidiere",
+   "heard": "pidiera",
+   "times": 2
+  },
+  {
+   "printed": "empero",
+   "heard": "en pero",
+   "times": 2
+  },
+  {
+   "printed": "Laodicea,",
+   "heard": "la odisea",
+   "times": 2
+  },
+  {
+   "printed": "segado",
+   "heard": "cegado",
+   "times": 2
+  },
+  {
+   "printed": "he,",
+   "heard": "eh,",
+   "times": 1
+  },
+  {
+   "printed": "Harán.",
+   "heard": "Arán.",
+   "times": 1
+  },
+  {
+   "printed": "Hai",
+   "heard": "hay",
+   "times": 1
+  },
+  {
+   "printed": "alabáronla a",
+   "heard": "alabaron la",
+   "times": 1
+  },
+  {
+   "printed": "siervos,",
+   "heard": "ciervos,",
+   "times": 1
+  },
+  {
+   "printed": "he",
+   "heard": "y",
+   "times": 1
+  },
+  {
+   "printed": "has.",
+   "heard": "haz.",
+   "times": 1
+  },
+  {
+   "printed": "Empero",
+   "heard": "Tempero",
+   "times": 1
+  },
+  {
+   "printed": "has",
+   "heard": "a",
+   "times": 1
+  },
+  {
+   "printed": "Ítem,",
+   "heard": "Y tem,",
+   "times": 1
+  },
+  {
+   "printed": "cenceñas,",
+   "heard": "enseñas,",
+   "times": 1
+  },
+  {
+   "printed": "cocerás",
+   "heard": "coserás",
+   "times": 1
+  },
+  {
+   "printed": "su",
+   "heard": "sus",
+   "times": 1
+  },
+  {
+   "printed": "hin:",
+   "heard": "in,",
+   "times": 1
+  },
+  {
+   "printed": "ha delante",
+   "heard": "adelante",
+   "times": 1
+  },
+  {
+   "printed": "ijares,",
+   "heard": "hijares,",
+   "times": 1
+  },
+  {
+   "printed": "han delante",
+   "heard": "andelante",
+   "times": 1
+  },
+  {
+   "printed": "paces",
+   "heard": "pases",
+   "times": 1
+  },
+  {
+   "printed": "estuviere",
+   "heard": "estuviera",
+   "times": 1
+  },
+  {
+   "printed": "hiciereis,",
+   "heard": "hicierais,",
+   "times": 1
+  },
+  {
+   "printed": "novillo,",
+   "heard": "ovillo,",
+   "times": 1
+  },
+  {
+   "printed": "yerros.",
+   "heard": "hierros.",
+   "times": 1
+  },
+  {
+   "printed": "ha,",
+   "heard": "a,",
+   "times": 1
+  },
+  {
+   "printed": "yerro.",
+   "heard": "hierro.",
+   "times": 1
+  },
+  {
+   "printed": "apedréele",
+   "heard": "apedréle",
+   "times": 1
+  },
+  {
+   "printed": "pezuelos",
+   "heard": "pesuelos",
+   "times": 1
+  },
+  {
+   "printed": "pezuelo",
+   "heard": "pesuelo",
+   "times": 1
+  },
+  {
+   "printed": "pezuelo,",
+   "heard": "pesuelo,",
+   "times": 1
+  },
+  {
+   "printed": "viereis,",
+   "heard": "vierais,",
+   "times": 1
+  },
+  {
+   "printed": "envilezca",
+   "heard": "envilesca",
+   "times": 1
+  },
+  {
+   "printed": "embozalarás",
+   "heard": "embosalarás",
+   "times": 1
+  },
+  {
+   "printed": "estuvieren",
+   "heard": "estuvieran",
+   "times": 1
+  },
+  {
+   "printed": "salistes",
+   "heard": "saliste",
+   "times": 1
+  },
+  {
+   "printed": "Aarón",
+   "heard": "Arón,",
+   "times": 1
+  },
+  {
+   "printed": "Caat,",
+   "heard": "Cahat,",
+   "times": 1
+  },
+  {
+   "printed": "Efraím,",
+   "heard": "Efraín",
+   "times": 1
+  },
+  {
+   "printed": "Isacar,",
+   "heard": "Isaacar",
+   "times": 1
+  },
+  {
+   "printed": "Basán,",
+   "heard": "Bazán,",
+   "times": 1
+  },
+  {
+   "printed": "trece villas.",
+   "heard": "tres sevillas.",
+   "times": 1
+  },
+  {
+   "printed": "Zabulón",
+   "heard": "Sabulón,",
+   "times": 1
+  },
+  {
+   "printed": "doce villas.",
+   "heard": "dos sevillas.",
+   "times": 1
+  },
+  {
+   "printed": "Helón",
+   "heard": "Elón",
+   "times": 1
+  },
+  {
+   "printed": "Dabir",
+   "heard": "Davir",
+   "times": 1
+  },
+  {
+   "printed": "Gabaa",
+   "heard": "Gaba",
+   "times": 1
+  },
+  {
+   "printed": "Efraím:",
+   "heard": "Efraín.",
+   "times": 1
+  },
+  {
+   "printed": "Gaser",
+   "heard": "Gacer",
+   "times": 1
+  },
+  {
+   "printed": "Cisaim",
+   "heard": "Sizam",
+   "times": 1
+  },
+  {
+   "printed": "Ayalón",
+   "heard": "Yalón",
+   "times": 1
+  },
+  {
+   "printed": "Basán,",
+   "heard": "Bazán",
+   "times": 1
+  },
+  {
+   "printed": "Isacar,",
+   "heard": "Isaacar,",
+   "times": 1
+  },
+  {
+   "printed": "Cesión",
+   "heard": "Sesión",
+   "times": 1
+  },
+  {
+   "printed": "Daberet",
+   "heard": "Dabaret",
+   "times": 1
+  },
+  {
+   "printed": "Engannim",
+   "heard": "Engánim",
+   "times": 1
+  },
+  {
+   "printed": "Messal",
+   "heard": "Mesal",
+   "times": 1
+  },
+  {
+   "printed": "Jelcat",
+   "heard": "Helcat",
+   "times": 1
+  },
+  {
+   "printed": "Rohob",
+   "heard": "Roob",
+   "times": 1
+  },
+  {
+   "printed": "Hammot-dor",
+   "heard": "Moddor",
+   "times": 1
+  },
+  {
+   "printed": "Zabulón",
+   "heard": "Sabulón",
+   "times": 1
+  },
+  {
+   "printed": "Jecnam",
+   "heard": "Heknam",
+   "times": 1
+  },
+  {
+   "printed": "Danna",
+   "heard": "Dana",
+   "times": 1
+  },
+  {
+   "printed": "Naalot",
+   "heard": "Nahalot",
+   "times": 1
+  },
+  {
+   "printed": "Jahesa",
+   "heard": "Jaesa",
+   "times": 1
+  },
+  {
+   "printed": "Cedmod",
+   "heard": "Sedmod",
+   "times": 1
+  },
+  {
+   "printed": "Galaad",
+   "heard": "Galahad",
+   "times": 1
+  },
+  {
+   "printed": "Jesebón",
+   "heard": "Jezebón",
+   "times": 1
+  },
+  {
+   "printed": "Jazer",
+   "heard": "Hazer",
+   "times": 1
+  },
+  {
+   "printed": "vendimia",
+   "heard": "bendimia",
+   "times": 1
+  },
+  {
+   "printed": "Abiezer?",
+   "heard": "Abieser.",
+   "times": 1
+  },
+  {
+   "printed": "Oreb",
+   "heard": "Horeb",
+   "times": 1
+  },
+  {
+   "printed": "Zeb",
+   "heard": "Seb",
+   "times": 1
+  },
+  {
+   "printed": "Socot:",
+   "heard": "Sokot,",
+   "times": 1
+  },
+  {
+   "printed": "Zebee,",
+   "heard": "Sebe",
+   "times": 1
+  },
+  {
+   "printed": "hayamos",
+   "heard": "hallamos",
+   "times": 1
+  },
+  {
+   "printed": "Socot.",
+   "heard": "Sokot.",
+   "times": 1
+  },
+  {
+   "printed": "Nobe,",
+   "heard": "Nove",
+   "times": 1
+  },
+  {
+   "printed": "Jegbaa,",
+   "heard": "Jecbá,",
+   "times": 1
+  },
+  {
+   "printed": "Zebee,",
+   "heard": "Sebe,",
+   "times": 1
+  },
+  {
+   "printed": "zaheristeis,",
+   "heard": "saeristeis,",
+   "times": 1
+  },
+  {
+   "printed": "Socot. Asimismo",
+   "heard": "Sokot. Y así mismo",
+   "times": 1
+  },
+  {
+   "printed": "mil",
+   "heard": "mail",
+   "times": 1
+  },
+  {
+   "printed": "siete cientos siclos",
+   "heard": "700 ciclos",
+   "times": 1
+  },
+  {
+   "printed": "Jerubaal",
+   "heard": "Jerubahal,",
+   "times": 1
+  }
+ ],
+ "note": "A pointer for a native listener, not a verdict: Whisper modernises old spellings and names.",
+ "tracks": [
+  {
+   "track": "GEN-012",
+   "words": 469,
+   "words_heard_the_same": 456,
+   "words_heard_differently": 13,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "he,",
+     "heard": "eh,",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Harán.",
+     "heard": "Arán.",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "",
+     "heard": "a",
+     "words": 0
+    },
+    {
+     "verse": 5,
+     "printed": "Sarai",
+     "heard": "Sara y",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Harán,",
+     "heard": "Arán,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Hai",
+     "heard": "hay",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Sarai",
+     "heard": "Sara y",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "viéronla",
+     "heard": "vieron a",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "alabáronla a",
+     "heard": "alabaron la",
+     "words": 2
+    },
+    {
+     "verse": 16,
+     "printed": "siervos,",
+     "heard": "ciervos,",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Sarai",
+     "heard": "Sara y",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "he",
+     "heard": "y",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "EXO-029",
+   "words": 1144,
+   "words_heard_the_same": 1104,
+   "words_heard_differently": 36,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 3,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "has.",
+     "heard": "haz.",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Empero",
+     "heard": "Tempero",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "has",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Ítem,",
+     "heard": "Y tem,",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "sebo,",
+     "heard": "cebo,",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "cenceñas,",
+     "heard": "enseñas,",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "Aarón,",
+     "heard": "Arón,",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "Aarón,",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "cocerás",
+     "heard": "coserás",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "su",
+     "heard": "sus",
+     "words": 1
+    },
+    {
+     "verse": 36,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 40,
+     "printed": "hin:",
+     "heard": "in,",
+     "words": 1
+    },
+    {
+     "verse": 40,
+     "printed": "hin",
+     "heard": "in",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "LEV-004",
+   "words": 931,
+   "words_heard_the_same": 897,
+   "words_heard_differently": 34,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "se han",
+     "heard": "sean",
+     "words": 2
+    },
+    {
+     "verse": 4,
+     "printed": "ha delante",
+     "heard": "adelante",
+     "words": 2
+    },
+    {
+     "verse": 5,
+     "printed": "ha",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "ijares,",
+     "heard": "hijares,",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "ello",
+     "heard": "ellos",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "han delante",
+     "heard": "andelante",
+     "words": 2
+    },
+    {
+     "verse": 19,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "sebo,",
+     "heard": "cebo,",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "se han",
+     "heard": "sean",
+     "words": 2
+    },
+    {
+     "verse": 24,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "yerro,",
+     "heard": "hierro,",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "se han",
+     "heard": "sean",
+     "words": 2
+    },
+    {
+     "verse": 31,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "sebo,",
+     "heard": "cebo,",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "sebo,",
+     "heard": "cebo,",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "sebo",
+     "heard": "cebo",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "ello",
+     "heard": "ellos",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "NUM-015",
+   "words": 873,
+   "words_heard_the_same": 847,
+   "words_heard_differently": 26,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 140,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "hubiereis",
+     "heard": "hubierais",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "E",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "paces",
+     "heard": "pases",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "hin",
+     "heard": "in",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "hin",
+     "heard": "in",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "estuviere",
+     "heard": "estuviera",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "hiciereis,",
+     "heard": "hicierais,",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "hubiereis",
+     "heard": "hubierais",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "novillo,",
+     "heard": "ovillo,",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "yerros.",
+     "heard": "hierros.",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "yerro,",
+     "heard": "hierro,",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "yerro,",
+     "heard": "hierro,",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "yerro",
+     "heard": "hierro",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "ha,",
+     "heard": "a,",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "yerro.",
+     "heard": "hierro.",
+     "words": 1
+    },
+    {
+     "verse": 33,
+     "printed": "Aarón,",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "apedréele",
+     "heard": "apedréle",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "Ítem,",
+     "heard": "Y Tem",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "pezuelos",
+     "heard": "pesuelos",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "pezuelo",
+     "heard": "pesuelo",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "pezuelo,",
+     "heard": "pesuelo,",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "viereis,",
+     "heard": "vierais,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "DEU-025",
+   "words": 450,
+   "words_heard_the_same": 441,
+   "words_heard_differently": 9,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 3,
+     "printed": "envilezca",
+     "heard": "envilesca",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "embozalarás",
+     "heard": "embosalarás",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "estuvieren",
+     "heard": "estuvieran",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Amalec",
+     "heard": "Amalek",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "salistes",
+     "heard": "saliste",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Amalec",
+     "heard": "Amalek",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JOS-021",
+   "words": 975,
+   "words_heard_the_same": 929,
+   "words_heard_differently": 41,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Aarón",
+     "heard": "Arón,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Caat,",
+     "heard": "Cahat,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Efraím,",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Isacar,",
+     "heard": "Isaacar",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Basán,",
+     "heard": "Bazán,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "trece villas.",
+     "heard": "tres sevillas.",
+     "words": 2
+    },
+    {
+     "verse": 7,
+     "printed": "Zabulón",
+     "heard": "Sabulón,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "doce villas.",
+     "heard": "dos sevillas.",
+     "words": 2
+    },
+    {
+     "verse": 10,
+     "printed": "Aarón",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Helón",
+     "heard": "Elón",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Dabir",
+     "heard": "Davir",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Gabaa",
+     "heard": "Gaba",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Aarón,",
+     "heard": "Arón",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Efraím:",
+     "heard": "Efraín.",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Gaser",
+     "heard": "Gacer",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "Cisaim",
+     "heard": "Sizam",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "Ayalón",
+     "heard": "Yalón",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "Get-remmon",
+     "heard": "Jetremón",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "Get-remmon",
+     "heard": "Jetremón",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "Basán,",
+     "heard": "Bazán",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "Isacar,",
+     "heard": "Isaacar,",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "Cesión",
+     "heard": "Sesión",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "Daberet",
+     "heard": "Dabaret",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "Engannim",
+     "heard": "Engánim",
+     "words": 1
+    },
+    {
+     "verse": 30,
+     "printed": "Messal",
+     "heard": "Mesal",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Jelcat",
+     "heard": "Helcat",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Rohob",
+     "heard": "Roob",
+     "words": 1
+    },
+    {
+     "verse": 32,
+     "printed": "Hammot-dor",
+     "heard": "Moddor",
+     "words": 1
+    },
+    {
+     "verse": 34,
+     "printed": "Zabulón",
+     "heard": "Sabulón",
+     "words": 1
+    },
+    {
+     "verse": 34,
+     "printed": "Jecnam",
+     "heard": "Heknam",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Danna",
+     "heard": "Dana",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Naalot",
+     "heard": "Nahalot",
+     "words": 1
+    },
+    {
+     "verse": 36,
+     "printed": "Jahesa",
+     "heard": "Jaesa",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "Cedmod",
+     "heard": "Sedmod",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "Galaad",
+     "heard": "Galahad",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Jesebón",
+     "heard": "Jezebón",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Jazer",
+     "heard": "Hazer",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JDG-008",
+   "words": 893,
+   "words_heard_the_same": 854,
+   "words_heard_differently": 39,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 155,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "vendimia",
+     "heard": "bendimia",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Abiezer?",
+     "heard": "Abieser.",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Oreb",
+     "heard": "Horeb",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Zeb",
+     "heard": "Seb",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Socot:",
+     "heard": "Sokot,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Zebee,",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Socot",
+     "heard": "Sokot",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "hayamos",
+     "heard": "hallamos",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "hubiere",
+     "heard": "hubiera",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Socot.",
+     "heard": "Sokot.",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Nobe,",
+     "heard": "Nove",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Jegbaa,",
+     "heard": "Jecbá,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Zebee",
+     "heard": "Sebé",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Zebee",
+     "heard": "Sebé",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Socot,",
+     "heard": "Sokot,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Socot",
+     "heard": "Sokot",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Socot,",
+     "heard": "Sokot,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Zebee,",
+     "heard": "Sebe,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "zaheristeis,",
+     "heard": "saeristeis,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Socot. Asimismo",
+     "heard": "Sokot. Y así mismo",
+     "words": 2
+    },
+    {
+     "verse": 18,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Zebee",
+     "heard": "Sebe",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "os",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "mil",
+     "heard": "mail",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "siete cientos siclos",
+     "heard": "700 ciclos",
+     "words": 3
+    },
+    {
+     "verse": 29,
+     "printed": "Jerubaal",
+     "heard": "Jerubahal,",
+     "words": 1
+    },
+    {
+     "verse": 32,
+     "printed": "Abiezeritas.",
+     "heard": "Abieceritas.",
+     "words": 1
+    },
+    {
+     "verse": 33,
+     "printed": "Baales:",
+     "heard": "Bajales,",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Jerubaal",
+     "heard": "Jerubal",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "RUT-003",
+   "words": 449,
+   "words_heard_the_same": 439,
+   "words_heard_differently": 5,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 110,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Booz,",
+     "heard": "Boaz,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Booz",
+     "heard": "Boaz",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Rut",
+     "heard": "Ruth",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "quisiere",
+     "heard": "quisiera",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1SA-026",
+   "words": 777,
+   "words_heard_the_same": 757,
+   "words_heard_differently": 14,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Zifeos",
+     "heard": "sifeos",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Gabaa,",
+     "heard": "Gabá,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Zif,",
+     "heard": "Sif,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Zif.",
+     "heard": "Sif.",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Jetteo,",
+     "heard": "Jeteo,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Sarvia,",
+     "heard": "Sarbia,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "vámosnos.",
+     "heard": "vámonos.",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "junte en",
+     "heard": "junten",
+     "words": 2
+    }
+   ]
+  },
+  {
+   "track": "2SA-005",
+   "words": 558,
+   "words_heard_the_same": 544,
+   "words_heard_differently": 14,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 145,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Jebuseo",
+     "heard": "jebuceo",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Jebuseo,",
+     "heard": "jebuceo",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "dentro.",
+     "heard": "adentro.",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Hiram",
+     "heard": "Iram",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Jerusalem:",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "Rafaim.",
+     "heard": "Rafa.",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "has",
+     "heard": "haz",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Baal-perazim,",
+     "heard": "Bajalperazim,",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Baal-perazim:",
+     "heard": "Bajalperazim.",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "Rafaim.",
+     "heard": "Rafa.",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "Gabaa",
+     "heard": "Gabá",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1KI-020",
+   "words": 1299,
+   "words_heard_the_same": 1279,
+   "words_heard_differently": 18,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Ben-adad",
+     "heard": "Ben -Hadad",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Ben-adad:",
+     "heard": "Ben -Hadad,",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Ben-adad: Decíd",
+     "heard": "ben hadad decida",
+     "words": 2
+    },
+    {
+     "verse": 10,
+     "printed": "Ben-adad",
+     "heard": "ben hadad",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "",
+     "heard": "diciendo",
+     "words": 0
+    },
+    {
+     "verse": 11,
+     "printed": "desciñe.",
+     "heard": "desiña.",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Ben-adad",
+     "heard": "Ben -Hadad",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Ben-adad",
+     "heard": "Ben -Hadad",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Ben-adad",
+     "heard": "Ben -Hadad",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "ha si",
+     "heard": "así",
+     "words": 2
+    },
+    {
+     "verse": 26,
+     "printed": "Ben-adad",
+     "heard": "Ben -Hadad",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "Siros,",
+     "heard": "ciros,",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "Siros henchían",
+     "heard": "ciros enchían",
+     "words": 2
+    },
+    {
+     "verse": 28,
+     "printed": "Siros",
+     "heard": "ciros",
+     "words": 1
+    },
+    {
+     "verse": 32,
+     "printed": "vive,",
+     "heard": "vaive",
+     "words": 1
+    },
+    {
+     "verse": 33,
+     "printed": "Id,",
+     "heard": "Aid",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2KI-019",
+   "words": 1033,
+   "words_heard_the_same": 999,
+   "words_heard_differently": 26,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "Eliacim",
+     "heard": "Eliásim",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Rabsaces,",
+     "heard": "Rapsaces,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "E",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "ha",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Rabsaces",
+     "heard": "rapsaces,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Laquis.",
+     "heard": "Lakis.",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "es",
+     "heard": "he",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Harán,",
+     "heard": "Arán,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Resef,",
+     "heard": "Rezef,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Talassar?",
+     "heard": "Talazar.",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Emat,",
+     "heard": "Mat,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Sefarvaim,",
+     "heard": "Sepharbaim,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Ava?",
+     "heard": "Abba?",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "habitas",
+     "heard": "habita",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Jerusalem?",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "hayas",
+     "heard": "hallas",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "yerba",
+     "heard": "hierba",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "airado",
+     "heard": "aerado",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "sementera,",
+     "heard": "cementera,",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "segaréis,",
+     "heard": "cegaréis",
+     "words": 1
+    },
+    {
+     "verse": 30,
+     "printed": "hubiere",
+     "heard": "hubiera",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "Adramelec",
+     "heard": "Adramelech",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1CH-009",
+   "words": 893,
+   "words_heard_the_same": 812,
+   "words_heard_differently": 77,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "trasportados",
+     "heard": "transportados",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Otei,",
+     "heard": "Ote",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Ammiud,",
+     "heard": "Amiud,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Zara:",
+     "heard": "Sara,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Ítem,",
+     "heard": "Y Tem",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Mosollam,",
+     "heard": "Mosoyam,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Jobanías,",
+     "heard": "Jovanías,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Jeroham,",
+     "heard": "Jeroam,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Ozi,",
+     "heard": "Osi,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Mosollam,",
+     "heard": "Mosoyam,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Safatías,",
+     "heard": "Zafatías,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Jebanías:",
+     "heard": "Jevanías",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "nuevecientos y cincuenta y seis.",
+     "heard": "956.",
+     "words": 5
+    },
+    {
+     "verse": 10,
+     "printed": "Jedaia, Joiarib,",
+     "heard": "Hedaya, Hoyarib,",
+     "words": 2
+    },
+    {
+     "verse": 11,
+     "printed": "Y Azarías,",
+     "heard": "Yasarías,",
+     "words": 2
+    },
+    {
+     "verse": 11,
+     "printed": "Helcías,",
+     "heard": "Elías,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Mosollam,",
+     "heard": "Mosoyam,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Maraiot,",
+     "heard": "Margot,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Aquitob,",
+     "heard": "Akitob,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Ítem, Adaias,",
+     "heard": "Y Tem Adayas,",
+     "words": 2
+    },
+    {
+     "verse": 12,
+     "printed": "Jeroham,",
+     "heard": "Jeroam,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Jezra,",
+     "heard": "Gesra,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Mosollam,",
+     "heard": "Mosoyam,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Mosollamit,",
+     "heard": "Mosoyamit,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Emmer:",
+     "heard": "Mer.",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Hassub,",
+     "heard": "Azub,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Ezricam,",
+     "heard": "Esfricam,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Hasebias,",
+     "heard": "Acebias,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Heres,",
+     "heard": "eres",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Zecri,",
+     "heard": "Secri,",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "",
+     "heard": "de",
+     "words": 0
+    },
+    {
+     "verse": 16,
+     "printed": "Baraquías,",
+     "heard": "Barakías,",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Sellum, Accub,",
+     "heard": "Seyum, Acub,",
+     "words": 2
+    },
+    {
+     "verse": 17,
+     "printed": "Ahimán,",
+     "heard": "Aiman",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Sellum",
+     "heard": "Seyum",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Sellum,",
+     "heard": "Seyum,",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Finees,",
+     "heard": "Finés,",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Mosollamia,",
+     "heard": "Mosoyamia,",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Sellum",
+     "heard": "Seyum",
+     "words": 1
+    },
+    {
+     "verse": 34,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Jehiel;",
+     "heard": "Jeiel,",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "Maaca;",
+     "heard": "Mahaca.",
+     "words": 1
+    },
+    {
+     "verse": 36,
+     "printed": "Cis,",
+     "heard": "Sis,",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "Gedor, Ahio,",
+     "heard": "Hedor, Ayos,",
+     "words": 2
+    },
+    {
+     "verse": 37,
+     "printed": "Macellot.",
+     "heard": "Maseyot.",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "Macellot",
+     "heard": "Maseyot",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Cis,",
+     "heard": "Sis,",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Cis",
+     "heard": "Sis",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Melquisua,",
+     "heard": "Melquizua,",
+     "words": 1
+    },
+    {
+     "verse": 39,
+     "printed": "Esbaal.",
+     "heard": "Esbahal.",
+     "words": 1
+    },
+    {
+     "verse": 40,
+     "printed": "Merib-baal:",
+     "heard": "Merib -Bahal,",
+     "words": 1
+    },
+    {
+     "verse": 40,
+     "printed": "Merib-baal",
+     "heard": "Merib -Bahal",
+     "words": 1
+    },
+    {
+     "verse": 41,
+     "printed": "Melec, Taraa,",
+     "heard": "Melek, Tará",
+     "words": 2
+    },
+    {
+     "verse": 41,
+     "printed": "Ajaz. Ajaz",
+     "heard": "Ahaz. Ahaz",
+     "words": 2
+    },
+    {
+     "verse": 42,
+     "printed": "Alamat, Azmot,",
+     "heard": "Lamat, Asmot",
+     "words": 2
+    },
+    {
+     "verse": 42,
+     "printed": "Zamrí:",
+     "heard": "Samri,",
+     "words": 1
+    },
+    {
+     "verse": 42,
+     "printed": "Zamrí",
+     "heard": "Samri",
+     "words": 1
+    },
+    {
+     "verse": 43,
+     "printed": "Banaa,",
+     "heard": "Baná,",
+     "words": 1
+    },
+    {
+     "verse": 43,
+     "printed": "Rafaia,",
+     "heard": "Rafaya,",
+     "words": 1
+    },
+    {
+     "verse": 44,
+     "printed": "Ezricam, Bocru,",
+     "heard": "Esricam, Bokru,",
+     "words": 2
+    },
+    {
+     "verse": 44,
+     "printed": "Hanán:",
+     "heard": "Anán.",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2CH-022",
+   "words": 425,
+   "words_heard_the_same": 404,
+   "words_heard_differently": 21,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 105,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Ocozías",
+     "heard": "Ocosías",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Ocozías,",
+     "heard": "Ocosías,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Ocozías",
+     "heard": "Ocosías",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Hazael",
+     "heard": "Asael,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Galaad,",
+     "heard": "Galahad,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Siros",
+     "heard": "sirios",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Hazael",
+     "heard": "Asael",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Azarías,",
+     "heard": "a Sarías,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Ocozías",
+     "heard": "Ocosías",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Jehú,",
+     "heard": "Jeú,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Jehú",
+     "heard": "Jeú",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Ocozías,",
+     "heard": "Ocosías,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Ocozías,",
+     "heard": "Ocosías",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Ocozías,",
+     "heard": "Ocosías,",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Ocozías",
+     "heard": "Ocosías",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Ocozías,",
+     "heard": "Ocosías,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Ocozías,",
+     "heard": "Ocosías,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Joiada",
+     "heard": "Joyada",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Ocozías,)",
+     "heard": "Ocosías,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "EZR-009",
+   "words": 570,
+   "words_heard_the_same": 563,
+   "words_heard_differently": 7,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Jetteos, Ferezeos, Jebuseos, Ammonitas,",
+     "heard": "geteos, fereceos, jebuceos, amonitas",
+     "words": 4
+    },
+    {
+     "verse": 9,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "avenido",
+     "heard": "venido",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "hénos",
+     "heard": "enos",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "NEH-010",
+   "words": 609,
+   "words_heard_the_same": 553,
+   "words_heard_differently": 55,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Haquela,",
+     "heard": "Aquela",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Sedecías,",
+     "heard": "Sedesías.",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Azarías,",
+     "heard": "a Sarías",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Hattus,",
+     "heard": "Atus",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Malluc, Harim,",
+     "heard": "Mayuk. Arim",
+     "words": 2
+    },
+    {
+     "verse": 7,
+     "printed": "Mesullam, Abías,",
+     "heard": "Mesuyam a Bías",
+     "words": 2
+    },
+    {
+     "verse": 8,
+     "printed": "Maazías, Bilgai,",
+     "heard": "Macías Bilga y",
+     "words": 2
+    },
+    {
+     "verse": 9,
+     "printed": "Azanias, Binnui",
+     "heard": "Asanias, binui",
+     "words": 2
+    },
+    {
+     "verse": 9,
+     "printed": "Henadad, Cadmiel;",
+     "heard": "Nadad Kadmiel.",
+     "words": 2
+    },
+    {
+     "verse": 10,
+     "printed": "Odaia, Celita, Pelaías, Hanán, Mica,",
+     "heard": "Adelianas Odaya Selita Pelayas Anan. Mika",
+     "words": 5,
+     "second_hearing": true
+    },
+    {
+     "verse": 11,
+     "printed": "Hasabias, Zacur,",
+     "heard": "Asavias.",
+     "words": 2,
+     "second_hearing": true
+    },
+    {
+     "verse": 13,
+     "printed": "Odaia,",
+     "heard": "Odaya,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Pahat-moab,",
+     "heard": "Pat, Moab,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Zattu,",
+     "heard": "Satu,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Azgad,",
+     "heard": "Asgad,",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Biguai,",
+     "heard": "Bigwai,",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Hizcijas, Azur, Odaia, Hasum,",
+     "heard": "Isijas, Asur. Odaya, Asum,",
+     "words": 4
+    },
+    {
+     "verse": 19,
+     "printed": "Harif,",
+     "heard": "Arif",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Magpias, Mesullam, Hezir, Mesezabel, Sadoc, Jadúa,",
+     "heard": "Magbias mesuyam esir, Misesabel sadok hadua,",
+     "words": 6
+    },
+    {
+     "verse": 22,
+     "printed": "Hanán,",
+     "heard": "anán",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "Hoseas, Jananías, Hasub, Halohes, Pilha, Sobec, Rehum, Hasabna,",
+     "heard": "Oseas Hananias Azub. Aloes Pila Sobek. Reum Asabna.",
+     "words": 8,
+     "second_hearing": true
+    },
+    {
+     "verse": 26,
+     "printed": "Y Ahijas, Hanán,",
+     "heard": "Yadijas",
+     "words": 3
+    },
+    {
+     "verse": 27,
+     "printed": "Malluc, Harim, Baana.",
+     "heard": "anand, Mayuk arim bahana,",
+     "words": 3
+    },
+    {
+     "verse": 32,
+     "printed": "siclo",
+     "heard": "ciclo",
+     "words": 1
+    },
+    {
+     "verse": 38,
+     "printed": "Aarón,",
+     "heard": "Arón,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "EST-003",
+   "words": 539,
+   "words_heard_the_same": 528,
+   "words_heard_differently": 11,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 110,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Asuero",
+     "heard": "Azuero",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Amadati Agageo,",
+     "heard": "Amadate Agajeo,",
+     "words": 2
+    },
+    {
+     "verse": 5,
+     "printed": "",
+     "heard": "a",
+     "words": 0
+    },
+    {
+     "verse": 6,
+     "printed": "",
+     "heard": "a",
+     "words": 0
+    },
+    {
+     "verse": 6,
+     "printed": "Asuero,",
+     "heard": "Azuero,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Nisán,",
+     "heard": "Nizán,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Asuero,",
+     "heard": "Azuero,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Asuero:",
+     "heard": "Azuero,",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Amadati Agageo,",
+     "heard": "Amadate Agajeo,",
+     "words": 2
+    },
+    {
+     "verse": 12,
+     "printed": "Asuero",
+     "heard": "Azuero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JOB-020",
+   "words": 421,
+   "words_heard_the_same": 410,
+   "words_heard_differently": 11,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Sofar Naamatita,",
+     "heard": "Zofarna a Matita",
+     "words": 2
+    },
+    {
+     "verse": 6,
+     "printed": "tocare",
+     "heard": "a tocar",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "irse ha",
+     "heard": "ir sea",
+     "words": 2
+    },
+    {
+     "verse": 14,
+     "printed": "hiel",
+     "heard": "y el",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "ha:",
+     "heard": "a,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "las",
+     "heard": "la",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "trasportados;",
+     "heard": "transportados",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "PSA-081",
+   "words": 240,
+   "words_heard_the_same": 232,
+   "words_heard_differently": 6,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 7,
+     "printed": "Meriba. Selah.",
+     "heard": "Meriva, Sela.",
+     "words": 2
+    },
+    {
+     "verse": 8,
+     "printed": "he:",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "henchirla he.",
+     "heard": "en Chirlae.",
+     "words": 2
+    },
+    {
+     "verse": 12,
+     "printed": "dejélos",
+     "heard": "de gelos",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "PRO-026",
+   "words": 424,
+   "words_heard_the_same": 418,
+   "words_heard_differently": 4,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "segada,",
+     "heard": "cegada,",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "honda,",
+     "heard": "onda,",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "echada",
+     "heard": "echadas",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "sima,",
+     "heard": "cima",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ECC-011",
+   "words": 263,
+   "words_heard_the_same": 262,
+   "words_heard_differently": 1,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 4,
+     "printed": "segará.",
+     "heard": "cegará.",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "SNG-006",
+   "words": 253,
+   "words_heard_the_same": 237,
+   "words_heard_differently": 15,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "es ido",
+     "heard": "he sido",
+     "words": 2
+    },
+    {
+     "verse": 1,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "especia,",
+     "heard": "especie,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "coger",
+     "heard": "acoger",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "Jerusalem:",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Galaad.",
+     "heard": "Galahad.",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "sin cuento.",
+     "heard": "cincuento.",
+     "words": 2
+    },
+    {
+     "verse": 9,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "viéronla",
+     "heard": "vieron a",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "o! Sulamita:",
+     "heard": "oh Zulamita,",
+     "words": 2
+    },
+    {
+     "verse": 13,
+     "printed": "Sulamita?",
+     "heard": "Zulamita",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ISA-066",
+   "words": 703,
+   "words_heard_the_same": 696,
+   "words_heard_differently": 7,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "todos",
+     "heard": "todas",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "yerba",
+     "heard": "hierba",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Javán,",
+     "heard": "Jabán",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JER-019",
+   "words": 480,
+   "words_heard_the_same": 463,
+   "words_heard_differently": 15,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "ollero,",
+     "heard": "hoyero,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Ben-hinnón",
+     "heard": "Beninón,",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "Jerusalem:",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Baal,",
+     "heard": "Bajal",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Baal:",
+     "heard": "Bajal,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Ben-hinnón,",
+     "heard": "Beninón",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "has:",
+     "heard": "haz,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Tofet",
+     "heard": "Tophet",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Tofet.",
+     "heard": "Tophet.",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Tofet,",
+     "heard": "Tophet,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Tofet,",
+     "heard": "Tophet,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "cerviz,",
+     "heard": "serviz",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "LAM-002",
+   "words": 693,
+   "words_heard_the_same": 681,
+   "words_heard_differently": 9,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 105,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 4,
+     "printed": "Entesó",
+     "heard": "Sientesó",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Jerusalem?",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Jerusalem:",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "O!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "¿Mátase",
+     "heard": "matas",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "degollaste,",
+     "heard": "degoiaste,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "EZK-022",
+   "words": 729,
+   "words_heard_the_same": 722,
+   "words_heard_differently": 5,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Precio",
+     "heard": "Precios",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "fundiros he.",
+     "heard": "fundírosse.",
+     "words": 2
+    }
+   ]
+  },
+  {
+   "track": "DAN-002",
+   "words": 1423,
+   "words_heard_the_same": 1403,
+   "words_heard_differently": 20,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "mostrareis",
+     "heard": "mostrares",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Arioc,",
+     "heard": "Ariok,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Arioc,",
+     "heard": "Ariok,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Arioc",
+     "heard": "Ariok",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "diese",
+     "heard": "ese",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Azarías",
+     "heard": "a Sarías",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "Arioc,",
+     "heard": "Ariok,",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "Arioc",
+     "heard": "Ariok",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "trasportados",
+     "heard": "transportados",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "te mostró",
+     "heard": "demostró",
+     "words": 2
+    },
+    {
+     "verse": 31,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 35,
+     "printed": "hinchió",
+     "heard": "hinchó",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 41,
+     "printed": "ollero,",
+     "heard": "hoyero,",
+     "words": 1
+    },
+    {
+     "verse": 49,
+     "printed": "Misac,",
+     "heard": "Misak",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "HOS-008",
+   "words": 252,
+   "words_heard_the_same": 246,
+   "words_heard_differently": 6,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "torbellino",
+     "heard": "torbellinos",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "mies,",
+     "heard": "miez",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Efraím",
+     "heard": "Efraín",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "dones,",
+     "heard": "",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JOL-001",
+   "words": 424,
+   "words_heard_the_same": 413,
+   "words_heard_differently": 7,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 105,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "aullád,",
+     "heard": "oíad",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "aullád,",
+     "heard": "hoyad",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "aullád,",
+     "heard": "oíad,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "hatos",
+     "heard": "atos",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "abrasó",
+     "heard": "abrazó",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "AMO-007",
+   "words": 393,
+   "words_heard_the_same": 383,
+   "words_heard_differently": 6,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 150,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "segadas",
+     "heard": "cegadas",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "yerba",
+     "heard": "hierba",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "He",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "boyero,",
+     "heard": "bollero",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "cabrahígos.",
+     "heard": "cabraígos.",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "OBA-001",
+   "words": 551,
+   "words_heard_the_same": 541,
+   "words_heard_differently": 8,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "levantémosnos",
+     "heard": "levantémonos",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "He",
+     "heard": "Y",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "suertes",
+     "heard": "suerte",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Efraím,",
+     "heard": "Efraín,",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Galaad.",
+     "heard": "Galahad.",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JON-002",
+   "words": 176,
+   "words_heard_the_same": 174,
+   "words_heard_differently": 2,
+   "median_gap_ms": 25,
+   "p90_gap_ms": 100,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "MIC-001",
+   "words": 371,
+   "words_heard_the_same": 351,
+   "words_heard_differently": 20,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Acaz,",
+     "heard": "Acás",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 3,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "Jerusalem?",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Get,",
+     "heard": "het",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Safir:",
+     "heard": "zafir,",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Saanán",
+     "heard": "Sahanán",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "Bet-haesel:",
+     "heard": "Betaisel,",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Jerusalem. Unce",
+     "heard": "Jerusalén. Unse",
+     "words": 2
+    },
+    {
+     "verse": 13,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Laquis,",
+     "heard": "Lakis,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Mareset",
+     "heard": "Marecet",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Get:",
+     "heard": "Jet,",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Aczib",
+     "heard": "Aksib",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Odollam.",
+     "heard": "Odoyam.",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "trasportados",
+     "heard": "transportados",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "NAM-001",
+   "words": 338,
+   "words_heard_the_same": 330,
+   "words_heard_differently": 8,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Carga",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 1,
+     "printed": "Nahum de Elcesía.",
+     "heard": "Naum del Cesía.",
+     "words": 3
+    },
+    {
+     "verse": 4,
+     "printed": "Basán",
+     "heard": "Bazán",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "abrasa",
+     "heard": "abraza",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "He",
+     "heard": "Y",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "HAB-002",
+   "words": 503,
+   "words_heard_the_same": 489,
+   "words_heard_differently": 10,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 110,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "al vino,",
+     "heard": "albino,",
+     "words": 2
+    },
+    {
+     "verse": 6,
+     "printed": "¡Ay",
+     "heard": "hay",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "gentes",
+     "heard": "gente",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Háste",
+     "heard": "Hazte",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "confíe",
+     "heard": "confía",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ZEP-003",
+   "words": 493,
+   "words_heard_the_same": 478,
+   "words_heard_differently": 15,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 110,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Hice",
+     "heard": "Y se",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "hice desiertas",
+     "heard": "y se desiertan",
+     "words": 2
+    },
+    {
+     "verse": 8,
+     "printed": "zelo",
+     "heard": "celo",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "le",
+     "heard": "les",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "rebelaste",
+     "heard": "revelaste",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "ensoberbecerás",
+     "heard": "ensobervecerás",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "o!",
+     "heard": "oh",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Jerusalem:",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "ha",
+     "heard": "a",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "HAG-002",
+   "words": 617,
+   "words_heard_the_same": 609,
+   "words_heard_differently": 8,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Aggeo,",
+     "heard": "Ajeo,",
+     "words": 1
+    },
+    {
+     "verse": 2,
+     "printed": "Zorobabel,",
+     "heard": "Sorobabel,",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "henchiré",
+     "heard": "enchiré",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "tocare",
+     "heard": "tocar",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Aggeo,",
+     "heard": "a que yo",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "o!",
+     "heard": "oh,",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "he",
+     "heard": "",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ZEC-007",
+   "words": 328,
+   "words_heard_the_same": 323,
+   "words_heard_differently": 3,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "Rogommelec,",
+     "heard": "rogó Melec",
+     "words": 1
+    },
+    {
+     "verse": 7,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "rebelador,",
+     "heard": "revelador,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "MAL-003",
+   "words": 517,
+   "words_heard_the_same": 512,
+   "words_heard_differently": 5,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 3,
+     "printed": "asentarse ha",
+     "heard": "a sentarse a",
+     "words": 2
+    },
+    {
+     "verse": 4,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "convertiros heis,",
+     "heard": "convertiroséis,",
+     "words": 2
+    }
+   ]
+  },
+  {
+   "track": "MAT-015",
+   "words": 691,
+   "words_heard_the_same": 681,
+   "words_heard_differently": 9,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 145,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 5,
+     "printed": "dijere",
+     "heard": "digere",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "a sí a",
+     "heard": "hacia",
+     "words": 3
+    },
+    {
+     "verse": 10,
+     "printed": "Oíd,",
+     "heard": "O haid",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "guias",
+     "heard": "ya",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "guiare",
+     "heard": "guiara",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "¡O",
+     "heard": "Oh",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "MRK-002",
+   "words": 624,
+   "words_heard_the_same": 619,
+   "words_heard_differently": 3,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Y",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "Ni",
+     "heard": "Y",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "Abiatar",
+     "heard": "aviatar",
+     "words": 1
+    },
+    {
+     "verse": 28,
+     "printed": "",
+     "heard": "es",
+     "words": 0
+    }
+   ]
+  },
+  {
+   "track": "LUK-011",
+   "words": 1176,
+   "words_heard_the_same": 1156,
+   "words_heard_differently": 13,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 8,
+     "printed": "importunidad",
+     "heard": "oportunidad",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "pidiere",
+     "heard": "pidiera",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "pidiere",
+     "heard": "pidiera",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "halla barrida",
+     "heard": "haya barridas",
+     "words": 2
+    },
+    {
+     "verse": 41,
+     "printed": "os",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 42,
+     "printed": "¡ay",
+     "heard": "hay",
+     "words": 1
+    },
+    {
+     "verse": 42,
+     "printed": "",
+     "heard": "Mas hay de",
+     "words": 0,
+     "second_hearing": true
+    },
+    {
+     "verse": 43,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1,
+     "second_hearing": true
+    },
+    {
+     "verse": 44,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1,
+     "second_hearing": true
+    },
+    {
+     "verse": 46,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 47,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 52,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 54,
+     "printed": "Asechándole,",
+     "heard": "Acechándole",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JHN-012",
+   "words": 1049,
+   "words_heard_the_same": 1043,
+   "words_heard_differently": 6,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Jesús",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 10,
+     "printed": "Empero",
+     "heard": "En Pero",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Betsaida",
+     "heard": "Bethsaida",
+     "words": 1
+    },
+    {
+     "verse": 37,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ACT-013",
+   "words": 1133,
+   "words_heard_the_same": 1125,
+   "words_heard_differently": 7,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Cireneo,",
+     "heard": "Sireneo",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Elimás",
+     "heard": "el y más",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Pamfilia:",
+     "heard": "Panfilia.",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Jerusalem.",
+     "heard": "Jerusalén.",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "Jessé,",
+     "heard": "Jesús,",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    },
+    {
+     "verse": 31,
+     "printed": "Jerusalem,",
+     "heard": "Jerusalén,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "ROM-003",
+   "words": 565,
+   "words_heard_the_same": 554,
+   "words_heard_differently": 6,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 12,
+     "printed": "a una se",
+     "heard": "aún así",
+     "words": 3
+    },
+    {
+     "verse": 12,
+     "printed": "aun",
+     "heard": "a",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1CO-006",
+   "words": 464,
+   "words_heard_the_same": 456,
+   "words_heard_differently": 4,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 4,
+     "printed": "hubiereis",
+     "heard": "hubierais",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "eráis",
+     "heard": "heráis",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2CO-012",
+   "words": 535,
+   "words_heard_the_same": 529,
+   "words_heard_differently": 4,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 11,
+     "printed": "en",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "sea",
+     "heard": "se ha",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "escusamos",
+     "heard": "excusamos",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "engreimientos,",
+     "heard": "engremientos,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "GAL-004",
+   "words": 584,
+   "words_heard_the_same": 575,
+   "words_heard_differently": 9,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 4,
+     "printed": "su",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "zelo",
+     "heard": "celo",
+     "words": 1
+    },
+    {
+     "verse": 17,
+     "printed": "zelo",
+     "heard": "celo",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "zelosos,",
+     "heard": "celosos,",
+     "words": 1
+    },
+    {
+     "verse": 25,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 26,
+     "printed": "Jerusalem",
+     "heard": "Jerusalén",
+     "words": 1
+    },
+    {
+     "verse": 29,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "EPH-006",
+   "words": 470,
+   "words_heard_the_same": 464,
+   "words_heard_differently": 4,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 11,
+     "printed": "asechanzas",
+     "heard": "acechanzas",
+     "words": 1
+    },
+    {
+     "verse": 23,
+     "printed": "Jesu Cristo. Gracia",
+     "heard": "Jesucristo. Gracias",
+     "words": 3
+    },
+    {
+     "verse": 24,
+     "printed": "",
+     "heard": "Gracias.",
+     "words": 0
+    }
+   ]
+  },
+  {
+   "track": "PHP-003",
+   "words": 485,
+   "words_heard_the_same": 477,
+   "words_heard_differently": 4,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Resta,",
+     "heard": "Presta,",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "zelo,",
+     "heard": "celo,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "empero",
+     "heard": "en pero",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "COL-004",
+   "words": 362,
+   "words_heard_the_same": 353,
+   "words_heard_differently": 7,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 110,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "hacimiento",
+     "heard": "nacimiento",
+     "words": 1
+    },
+    {
+     "verse": 8,
+     "printed": "Al",
+     "heard": "Tal",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "",
+     "heard": "a",
+     "words": 0
+    },
+    {
+     "verse": 13,
+     "printed": "zelo",
+     "heard": "celo",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "Laodicea,",
+     "heard": "la odisea",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Laodicea,",
+     "heard": "la odisea",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "Nímfas,",
+     "heard": "Ninfas",
+     "words": 1
+    },
+    {
+     "verse": 16,
+     "printed": "Laodicea",
+     "heard": "la odisea",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1TH-003",
+   "words": 302,
+   "words_heard_the_same": 295,
+   "words_heard_differently": 3,
+   "median_gap_ms": 40,
+   "p90_gap_ms": 145,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "envié",
+     "heard": "envía",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 9,
+     "printed": "hacimiento",
+     "heard": "asimiento",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2TH-002",
+   "words": 375,
+   "words_heard_the_same": 368,
+   "words_heard_differently": 1,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 175,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 9,
+     "printed": "A",
+     "heard": "",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1TI-006",
+   "words": 500,
+   "words_heard_the_same": 490,
+   "words_heard_differently": 4,
+   "median_gap_ms": 32,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 2,
+     "printed": "Y",
+     "heard": "Si",
+     "words": 1
+    },
+    {
+     "verse": 6,
+     "printed": "empero",
+     "heard": "en pero",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "Oh",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 21,
+     "printed": "Laodicea,",
+     "heard": "la Odisea,",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2TI-002",
+   "words": 484,
+   "words_heard_the_same": 477,
+   "words_heard_differently": 1,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 20,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "TIT-003",
+   "words": 316,
+   "words_heard_the_same": 306,
+   "words_heard_differently": 3,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Amonéstales",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "A Zénas",
+     "heard": "Acenas",
+     "words": 2
+    }
+   ]
+  },
+  {
+   "track": "PHM-001",
+   "words": 420,
+   "words_heard_the_same": 404,
+   "words_heard_differently": 3,
+   "median_gap_ms": 40,
+   "p90_gap_ms": 140,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 3,
+     "printed": "hayáis",
+     "heard": "halláis",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "asaz",
+     "heard": "estás",
+     "words": 1
+    },
+    {
+     "verse": 19,
+     "printed": "mi",
+     "heard": "",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "HEB-001",
+   "words": 315,
+   "words_heard_the_same": 313,
+   "words_heard_differently": 2,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 5,
+     "printed": "a él",
+     "heard": "al",
+     "words": 2
+    }
+   ]
+  },
+  {
+   "track": "JAS-005",
+   "words": 455,
+   "words_heard_the_same": 444,
+   "words_heard_differently": 9,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 115,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Ea ya",
+     "heard": "allá",
+     "words": 2
+    },
+    {
+     "verse": 1,
+     "printed": "aullando",
+     "heard": "huyando",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "segado",
+     "heard": "cegado",
+     "words": 1
+    },
+    {
+     "verse": 4,
+     "printed": "segado",
+     "heard": "cegado",
+     "words": 1
+    },
+    {
+     "verse": 12,
+     "printed": "Empero,",
+     "heard": "Pero,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "estuviere en",
+     "heard": "estuvieran",
+     "words": 2
+    },
+    {
+     "verse": 15,
+     "printed": "le",
+     "heard": "les",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1PE-004",
+   "words": 443,
+   "words_heard_the_same": 440,
+   "words_heard_differently": 0,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 120,
+   "drifting": false,
+   "heard_differently": []
+  },
+  {
+   "track": "2PE-002",
+   "words": 575,
+   "words_heard_the_same": 570,
+   "words_heard_differently": 3,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Empero",
+     "heard": "En Pedro",
+     "words": 1
+    },
+    {
+     "verse": 18,
+     "printed": "ceban",
+     "heard": "se van",
+     "words": 1
+    },
+    {
+     "verse": 22,
+     "printed": "Empero",
+     "heard": "En pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "1JN-002",
+   "words": 685,
+   "words_heard_the_same": 680,
+   "words_heard_differently": 3,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 140,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 11,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "a",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 27,
+     "printed": "Empero",
+     "heard": "Pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "2JN-001",
+   "words": 292,
+   "words_heard_the_same": 287,
+   "words_heard_differently": 1,
+   "median_gap_ms": 40,
+   "p90_gap_ms": 150,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 9,
+     "printed": "rebela,",
+     "heard": "revela",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "3JN-001",
+   "words": 305,
+   "words_heard_the_same": 303,
+   "words_heard_differently": 2,
+   "median_gap_ms": 35,
+   "p90_gap_ms": 125,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Gayo,",
+     "heard": "gallo,",
+     "words": 1
+    },
+    {
+     "verse": 13,
+     "printed": "empero",
+     "heard": "pero",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "JUD-001",
+   "words": 628,
+   "words_heard_the_same": 612,
+   "words_heard_differently": 6,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 130,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 1,
+     "printed": "Júdas,",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 11,
+     "printed": "¡Ay",
+     "heard": "Hay",
+     "words": 1
+    },
+    {
+     "verse": 14,
+     "printed": "Enoc,",
+     "heard": "Enoch,",
+     "words": 1
+    },
+    {
+     "verse": 15,
+     "printed": "A",
+     "heard": "",
+     "words": 1
+    },
+    {
+     "verse": 20,
+     "printed": "oh",
+     "heard": "o",
+     "words": 1
+    },
+    {
+     "verse": 24,
+     "printed": "A",
+     "heard": "",
+     "words": 1
+    }
+   ]
+  },
+  {
+   "track": "REV-013",
+   "words": 518,
+   "words_heard_the_same": 514,
+   "words_heard_differently": 4,
+   "median_gap_ms": 30,
+   "p90_gap_ms": 135,
+   "drifting": false,
+   "heard_differently": [
+    {
+     "verse": 18,
+     "printed": "Seiscientos sesenta y seis.",
+     "heard": "666.",
+     "words": 4
+    }
+   ]
+  }
+ ]
+}

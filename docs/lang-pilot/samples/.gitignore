@@ -1,0 +1,3 @@
+# Audio and the page that embeds it are rebuilt by tools/lang_pilot/speak.py and page.py.
+*.m4a
+listen.html

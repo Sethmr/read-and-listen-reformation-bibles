@@ -1,0 +1,875 @@
+[
+ {
+  "file": "french/ff_siwis-john3-1669-spelling.m4a",
+  "language": "fr-1669",
+  "voice": "ff_siwis",
+  "passage": "john3",
+  "words": 154,
+  "every_word_timed_from_model": false,
+  "verse_first_word_start_minus_sound_start_ms": [
+   35,
+   30,
+   50,
+   55,
+   30,
+   80
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   180,
+   185,
+   185,
+   160,
+   215,
+   205
+  ],
+  "whisper_words_matched": 133,
+  "whisper_heard_differently": [
+   {
+    "verse": 16,
+    "printed": "periſſe",
+    "heard": "peurisse"
+   },
+   {
+    "verse": 18,
+    "printed": "creu",
+    "heard": "creux"
+   },
+   {
+    "verse": 19,
+    "printed": "&",
+    "heard": "et"
+   },
+   {
+    "verse": 19,
+    "printed": "tenebres",
+    "heard": "tènbres"
+   },
+   {
+    "verse": 19,
+    "printed": "meſchantes.",
+    "heard": "méchantes."
+   },
+   {
+    "verse": 20,
+    "printed": "s’addonne",
+    "heard": "s 'adonne"
+   },
+   {
+    "verse": 20,
+    "printed": "meſchantes, hait",
+    "heard": "méchantes, est"
+   },
+   {
+    "verse": 20,
+    "printed": "&",
+    "heard": "et"
+   },
+   {
+    "verse": 20,
+    "printed": "ſoyent redargüées.",
+    "heard": "soient éreux d 'arguer."
+   },
+   {
+    "verse": 21,
+    "printed": "s’addonne",
+    "heard": "s 'adonne"
+   },
+   {
+    "verse": 21,
+    "printed": "ſoyent manifeſtées, dautant qu’elles",
+    "heard": "soient émanifestées, d 'autant qu 'elles"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 45,
+   "median_abs": 45,
+   "p90_abs": 130,
+   "over_250ms": 3
+  },
+  "whisper_text": "Car Dieu a tellement aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne peurisse point, mais qu'il ait la vie éternelle. Car Dieu n'a point envoyé son Fils au monde pour condamner le monde, mais afin que le monde soit sauvé par lui. Qui croit en lui ne sera point condamné, mais qui ne croit point est déjà condamné, car il n'a point creux au nom du Fils unique de Dieu. Or voici la condamnation, c'est que la lumière est venue au monde, et les hommes ont mieux aimé les tènbres que la lumière, parce que leurs œuvres sont méchantes. Car quiconque s'adonne à choses méchantes, est la lumière, et ne vient point à la lumière, de peur que ses œuvres ne soient éreux d'arguer. Mais celui qui s'adonne à la vérité, vient à la lumière, afin que ses œuvres soient émanifestées, d'autant qu'elles sont faites selon Dieu."
+ },
+ {
+  "file": "french/ff_siwis-john3.m4a",
+  "language": "fr",
+  "voice": "ff_siwis",
+  "passage": "john3",
+  "words": 161,
+  "every_word_timed_from_model": false,
+  "verse_first_word_start_minus_sound_start_ms": [
+   35,
+   30,
+   115,
+   55,
+   30,
+   85
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   180,
+   210,
+   210,
+   175,
+   215,
+   200
+  ],
+  "whisper_words_matched": 147,
+  "whisper_heard_differently": [
+   {
+    "verse": 18,
+    "printed": "crut",
+    "heard": "cru"
+   },
+   {
+    "verse": 19,
+    "printed": "oeuvres",
+    "heard": "œuvres"
+   },
+   {
+    "verse": 20,
+    "printed": "hait",
+    "heard": "est"
+   },
+   {
+    "verse": 20,
+    "printed": "oeuvres",
+    "heard": "œuvres"
+   },
+   {
+    "verse": 21,
+    "printed": "oeuvres",
+    "heard": "œuvres"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 50,
+   "median_abs": 50,
+   "p90_abs": 160,
+   "over_250ms": 9
+  },
+  "whisper_text": "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle. Car Dieu n'a point envoyé son Fils au monde pour condamner le monde, mais afin que le monde soit sauvé par lui. Celui qui croit en lui ne sera point condamné, mais celui qui ne croit point est déjà condamné, parce qu'il n'a point cru au nom du Fils unique de Dieu. Or c'est ici le sujet de la condamnation que la lumière est venue au monde et que les hommes ont mieux aimé les ténèbres que la lumière parce que leurs œuvres étaient mauvaises. Car quiconque s'adonne à des choses mauvaises est la lumière et ne vient point à la lumière de peur que ses œuvres ne soient censurées. Mais celui qui s'adonne à la vérité vient à la lumière afin que ses œuvres soient manifestées parce qu'elles sont faites selon Dieu."
+ },
+ {
+  "file": "french/ff_siwis-psalm23.m4a",
+  "language": "fr",
+  "voice": "ff_siwis",
+  "passage": "psalm23",
+  "words": 129,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   35,
+   75,
+   75,
+   120,
+   45,
+   30
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   135,
+   175,
+   195,
+   185,
+   170,
+   205
+  ],
+  "whisper_words_matched": 115,
+  "whisper_heard_differently": [
+   {
+    "verse": 1,
+    "printed": "je n’aurai",
+    "heard": "j 'honorai"
+   },
+   {
+    "verse": 4,
+    "printed": "marcherais",
+    "heard": "marcherai"
+   },
+   {
+    "verse": 4,
+    "printed": "craindrais",
+    "heard": "craindrai"
+   },
+   {
+    "verse": 5,
+    "printed": "serrent ;",
+    "heard": "sers,"
+   },
+   {
+    "verse": 5,
+    "printed": "oint",
+    "heard": "soin"
+   },
+   {
+    "verse": 5,
+    "printed": "est",
+    "heard": "et"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 35,
+   "median_abs": 35,
+   "p90_abs": 130,
+   "over_250ms": 6
+  },
+  "whisper_text": "« Psaume de David, l'Éternel est mon berger, j'honorai point de disette. Il me fait reposer dans des parcs herbeux et me mène le long des eaux paisibles. Il restaure mon âme et me conduit pour l'amour de son nom par des sentiers unis. Même quand je marcherai par la vallée de l'ombre de la mort, je ne craindrai aucun mal, car tu es avec moi, ton bâton et ta houlette sont ceux qui me consolent. Tu dresses la table devant moi, à la vue de ceux qui me sers, tu as soin ma tête d'huile odoriférante et ma coupe et comble. Quoi qu'il en soit, les biens et la gratuité m'accompagneront tous les jours de ma vie, et mon habitation sera dans la maison de l'Éternel pour longtemps."
+ },
+ {
+  "file": "italian/if_sara-john3.m4a",
+  "language": "it",
+  "voice": "if_sara",
+  "passage": "john3",
+  "words": 143,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   15,
+   15,
+   35,
+   30,
+   15,
+   35
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   440,
+   430,
+   415,
+   425,
+   405,
+   415
+  ],
+  "whisper_words_matched": 123,
+  "whisper_heard_differently": [
+   {
+    "verse": 16,
+    "printed": "Perciocchè Iddio",
+    "heard": "Per ciò che Idio"
+   },
+   {
+    "verse": 16,
+    "printed": "ch'egli",
+    "heard": "che egli"
+   },
+   {
+    "verse": 16,
+    "printed": "Figliuolo, acciocchè",
+    "heard": "figiuolo a ciò che"
+   },
+   {
+    "verse": 17,
+    "printed": "Iddio",
+    "heard": "Idio"
+   },
+   {
+    "verse": 17,
+    "printed": "Figliuolo",
+    "heard": "figiuolo"
+   },
+   {
+    "verse": 17,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 17,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 18,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   },
+   {
+    "verse": 18,
+    "printed": "dell'unigenito Figliuol",
+    "heard": "dell 'unigenito figiuol"
+   },
+   {
+    "verse": 19,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   },
+   {
+    "verse": 19,
+    "printed": "malvage.",
+    "heard": "malvagie."
+   },
+   {
+    "verse": 20,
+    "printed": "malvage",
+    "heard": "malvagie"
+   },
+   {
+    "verse": 20,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 20,
+    "printed": "sieno",
+    "heard": "siano"
+   },
+   {
+    "verse": 21,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 21,
+    "printed": "sieno",
+    "heard": "siano"
+   },
+   {
+    "verse": 21,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 25,
+   "median_abs": 30,
+   "p90_abs": 65,
+   "over_250ms": 2
+  },
+  "whisper_text": "Per ciò che Idio ha tanto amato il mondo, che egli ha dato il suo unigenito figiuolo a ciò che chiunque crede in lui non perisca, ma abbia vita eterna. Poiché Idio non ha mandato il suo figiuolo nel mondo, a ciò che condanni il mondo, anzi, a ciò che il mondo sia salvato per mezzo di lui. Chi crede in lui non sarà condannato, ma chi non crede già è condannato, per ciò che non ha creduto nel nome dell'unigenito figiuol di Dio. Or questa è la condannazione, che la luce è venuta nel mondo e gli uomini hanno amate le tenebre più che la luce per ciò che le loro opere erano malvagie. Poiché chiunque fa cose malvagie odia la luce, e non viene alla luce a ciò che le sue opere non siano palesate. Ma colui che fa opere di verità viene alla luce, a ciò che le opere sue siano manifestate per ciò che son fatte in Dio."
+ },
+ {
+  "file": "italian/if_sara-psalm23.m4a",
+  "language": "it",
+  "voice": "if_sara",
+  "passage": "psalm23",
+  "words": 110,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   55,
+   50,
+   45,
+   70,
+   20,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   355,
+   365,
+   405,
+   445,
+   415,
+   425
+  ],
+  "whisper_words_matched": 104,
+  "whisper_heard_differently": [
+   {
+    "verse": 4,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   },
+   {
+    "verse": 5,
+    "printed": "de'",
+    "heard": "dei"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 20,
+   "median_abs": 25,
+   "p90_abs": 65,
+   "over_250ms": 4
+  },
+  "whisper_text": "Il Signore è il mio pastore, nulla mi mancherà. Egli mi fa giacere in paschi erbosi, mi guida lungo le acque chete. Egli mi ristora l'anima, Egli mi conduce per sentieri di giustizia per amor del suo nome. Avvegna che io camminassi nella valle dell'ombra della morte, io non temerei male alcuno per ciò che tu sei meco, la tua bacchetta e la tua verga mi consolano. Tu apparecchi davanti a me la mensa, al cospetto dei miei nemici, tu ungi il mio capo con olio, la mia coppa tra bocca. Per certo beni e benignità mi accompagneranno tutti i giorni della mia vita, ed io abiterò nella casa del Signore per lunghi giorni."
+ },
+ {
+  "file": "italian/im_nicola-john3.m4a",
+  "language": "it",
+  "voice": "im_nicola",
+  "passage": "john3",
+  "words": 143,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   15,
+   10,
+   25,
+   20,
+   15,
+   45
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   440,
+   440,
+   440,
+   430,
+   415,
+   435
+  ],
+  "whisper_words_matched": 128,
+  "whisper_heard_differently": [
+   {
+    "verse": 16,
+    "printed": "Perciocchè",
+    "heard": "Per ciò che"
+   },
+   {
+    "verse": 16,
+    "printed": "ch'egli",
+    "heard": "che egli"
+   },
+   {
+    "verse": 16,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 17,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 17,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 17,
+    "printed": "sia",
+    "heard": "si è"
+   },
+   {
+    "verse": 18,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   },
+   {
+    "verse": 18,
+    "printed": "dell'unigenito Figliuol",
+    "heard": "dell 'unigenito figliuolo"
+   },
+   {
+    "verse": 19,
+    "printed": "perciocchè",
+    "heard": "perciò che"
+   },
+   {
+    "verse": 19,
+    "printed": "malvage.",
+    "heard": "malvagie"
+   },
+   {
+    "verse": 20,
+    "printed": "malvage",
+    "heard": "malvagie"
+   },
+   {
+    "verse": 20,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 21,
+    "printed": "acciocchè",
+    "heard": "a ciò che"
+   },
+   {
+    "verse": 21,
+    "printed": "perciocchè",
+    "heard": "perciò che"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 32,
+   "median_abs": 35,
+   "p90_abs": 80,
+   "over_250ms": 7
+  },
+  "whisper_text": "Per ciò che Iddio ha tanto amato il mondo, che egli ha dato il suo unigenito figliuolo a ciò che chiunque crede in lui non perisca ma abbia vita eterna. Poiché Iddio non ha mandato il suo figliuolo nel mondo, a ciò che condanni il mondo anzi, a ciò che il mondo si è salvato per mezzo di lui. Chi crede in lui non sarà condannato, ma chi non crede già è condannato, per ciò che non ha creduto nel nome dell'unigenito figliuolo di Dio. or questa è la condannazione che la luce è venuta nel mondo e gli uomini hanno amate le tenebre più che la luce perciò che le loro opere erano malvagie poiché chiunque fa cose malvagie odia la luce e non viene alla luce a ciò che le sue opere non sieno palesate ma colui che fa opere di verità viene alla luce a ciò che le opere sue sieno manifestate perciò che son fatte in dio"
+ },
+ {
+  "file": "italian/im_nicola-psalm23.m4a",
+  "language": "it",
+  "voice": "im_nicola",
+  "passage": "psalm23",
+  "words": 110,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   45,
+   35,
+   15,
+   60,
+   10,
+   15
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   370,
+   405,
+   415,
+   440,
+   415,
+   440
+  ],
+  "whisper_words_matched": 105,
+  "whisper_heard_differently": [
+   {
+    "verse": 4,
+    "printed": "Avvegnachè",
+    "heard": "avvenia che"
+   },
+   {
+    "verse": 4,
+    "printed": "perciocchè",
+    "heard": "per ciò che"
+   },
+   {
+    "verse": 5,
+    "printed": "de'",
+    "heard": "dei"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 110,
+   "over_250ms": 7
+  },
+  "whisper_text": "Il Signore è il mio pastore, nulla mi mancherà. Egli mi fa giacere in paschi erbosi, mi guida lungo le acque chete. Egli mi ristora l'anima, egli mi conduce per sentieri di giustizia, per amor del suo nome. avvenia che io camminassi nella valle dell'ombra della morte io non temerei male alcuno per ciò che tu sei meco la tua bacchetta e la tua verga mi consolano tu apparecchi davanti a me la mensa al cospetto dei miei nemici tu ungi il mio capo con olio la mia coppa trabocca per certo beni e benignità mi accompagneranno tutti i giorni della mia vita ed io abiterò nella casa del signore per lunghi giorni."
+ },
+ {
+  "file": "spanish/ef_dora-john3-latin-american.m4a",
+  "language": "es-419",
+  "voice": "ef_dora",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   5,
+   10,
+   20,
+   20,
+   5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   70,
+   110,
+   80,
+   90,
+   95,
+   85
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 135,
+   "over_250ms": 3
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda más tenga vida eterna. Porque no envió Dios a su Hijo al mundo para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, mas el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo aborrece la luz, y no viene a la luz porque sus obras no sean redarguidas. Más el que obra verdad, viene a la luz para que sus obras sean hechas manifiestas, porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/ef_dora-john3.m4a",
+  "language": "es",
+  "voice": "ef_dora",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   5,
+   10,
+   20,
+   20,
+   10,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   70,
+   110,
+   80,
+   90,
+   95,
+   85
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 145,
+   "over_250ms": 4
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda más tenga vida eterna. Porque no envió Dios a su Hijo al mundo para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, mas el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo aborrece la luz, y no viene a la luz porque sus obras no sean redarguidas. Más el que obra verdad, viene a la luz para que sus obras sean hechas manifiestas, porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/ef_dora-psalm23.m4a",
+  "language": "es",
+  "voice": "ef_dora",
+  "passage": "psalm23",
+  "words": 101,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   25,
+   20,
+   20,
+   20,
+   -5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   85,
+   70,
+   60,
+   85,
+   85,
+   85
+  ],
+  "whisper_words_matched": 98,
+  "whisper_heard_differently": [
+   {
+    "verse": 2,
+    "printed": "yerba",
+    "heard": "hierba"
+   },
+   {
+    "verse": 3,
+    "printed": "ha",
+    "heard": "a"
+   },
+   {
+    "verse": 4,
+    "printed": "cayado",
+    "heard": "callado"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 25,
+   "median_abs": 30,
+   "p90_abs": 120,
+   "over_250ms": 3
+  },
+  "whisper_text": "Jehová es mi pastor, no me faltará. En lugares de hierba me hará yacer, junto a aguas de reposo me pastoreará. Hará volver mi alma, guiarme a por sendas de justicia por su nombre. Aunque ande en valle de sombra de muerte, no temeré algún mal, porque tú estarás conmigo. Tu vara y tu callado ellos me confortarán. Adornarás mesa delante de mí en presencia de mis angustiadores, ungiste mi cabeza con aceite, mi copa está revertiendo. Ciertamente el bien y la misericordia me seguirán todos los días de mi vida, y en la casa de Jehová reposaré por luengos días."
+ },
+ {
+  "file": "spanish/em_alex-john3-latin-american.m4a",
+  "language": "es-419",
+  "voice": "em_alex",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   15,
+   15,
+   20,
+   20,
+   10,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   85,
+   130,
+   80,
+   90,
+   90,
+   90
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 120,
+   "over_250ms": 2
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda más tenga vida eterna. Porque no envió Dios a su Hijo al mundo, para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, más el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo aborrece la luz, y no viene a la luz, porque sus obras no sean redarguidas. Mas el que obra verdad, viene a la luz para que sus obras sean hechas manifiestas, porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/em_alex-john3.m4a",
+  "language": "es",
+  "voice": "em_alex",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   10,
+   15,
+   20,
+   20,
+   10,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   85,
+   130,
+   80,
+   90,
+   90,
+   85
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 35,
+   "median_abs": 35,
+   "p90_abs": 120,
+   "over_250ms": 2
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda más tenga vida eterna. Porque no envió Dios a su Hijo al mundo, para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, mas el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo, aborrece la luz, y no viene a la luz porque sus obras no sean redarguidas. Mas el que obra verdad, viene a la luz para que sus obras sean hechas manifiestas, porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/em_alex-psalm23.m4a",
+  "language": "es",
+  "voice": "em_alex",
+  "passage": "psalm23",
+  "words": 101,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   20,
+   20,
+   20,
+   20,
+   -5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   60,
+   90,
+   65,
+   105,
+   85,
+   85
+  ],
+  "whisper_words_matched": 98,
+  "whisper_heard_differently": [
+   {
+    "verse": 2,
+    "printed": "yerba",
+    "heard": "hierba"
+   },
+   {
+    "verse": 3,
+    "printed": "ha",
+    "heard": "a"
+   },
+   {
+    "verse": 4,
+    "printed": "cayado",
+    "heard": "callado"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 20,
+   "median_abs": 30,
+   "p90_abs": 90,
+   "over_250ms": 2
+  },
+  "whisper_text": "Jehová es mi pastor, no me faltará. En lugares de hierba me hará yacer, junto a aguas de reposo me pastoreará. Hará volver mi alma, guiarme a por sendas de justicia por su nombre. Aunque ande en valle de sombra de muerte, no temeré algún mal porque tú estarás conmigo, tu vara y tu callado ellos me confortarán. Adornarás mesa delante de mí en presencia de mis angustiadores, ungiste mi cabeza con aceite, mi copa está revertiendo. Ciertamente el bien y la misericordia me seguirán todos los días de mi vida, y en la casa de Jehová reposaré por luengos días."
+ },
+ {
+  "file": "spanish/em_santa-john3-latin-american.m4a",
+  "language": "es-419",
+  "voice": "em_santa",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   -5,
+   20,
+   20,
+   20,
+   -5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   85,
+   135,
+   80,
+   90,
+   95,
+   90
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 115,
+   "over_250ms": 2
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda más tenga vida eterna. Porque no envió Dios a su Hijo al mundo, para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, más el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo aborrece la luz, y no viene a la luz, porque sus obras no sean redarguidas. Mas el que obra verdad, viene a la luz para que sus obras sean hechas manifiestas, porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/em_santa-john3.m4a",
+  "language": "es",
+  "voice": "em_santa",
+  "passage": "john3",
+  "words": 149,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   -5,
+   20,
+   20,
+   20,
+   -5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   85,
+   135,
+   80,
+   90,
+   90,
+   85
+  ],
+  "whisper_words_matched": 149,
+  "whisper_heard_differently": [],
+  "start_minus_whisper_start_ms": {
+   "median": 30,
+   "median_abs": 35,
+   "p90_abs": 120,
+   "over_250ms": 2
+  },
+  "whisper_text": "Porque de tal manera amó Dios al mundo, que haya dado a su Hijo unigénito, para que todo aquel que en él creyere no se pierda, más tenga vida eterna. Porque no envió Dios a su Hijo al mundo, para que condene al mundo, sino para que el mundo sea salvo por él. El que en él cree no es condenado, más el que no cree ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios. Y esta es la condenación, que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas. Porque todo aquel que hace lo malo aborrece la luz, y no viene a la luz porque sus obras no sean redarguidas. Mas el que obra verdad viene a la luz para que sus obras sean hechas manifiestas porque son hechas en Dios."
+ },
+ {
+  "file": "spanish/em_santa-psalm23.m4a",
+  "language": "es",
+  "voice": "em_santa",
+  "passage": "psalm23",
+  "words": 101,
+  "every_word_timed_from_model": true,
+  "verse_first_word_start_minus_sound_start_ms": [
+   20,
+   20,
+   20,
+   20,
+   -5,
+   20
+  ],
+  "verse_last_word_end_minus_sound_end_ms": [
+   65,
+   105,
+   100,
+   85,
+   95,
+   85
+  ],
+  "whisper_words_matched": 98,
+  "whisper_heard_differently": [
+   {
+    "verse": 2,
+    "printed": "yerba",
+    "heard": "hierba"
+   },
+   {
+    "verse": 3,
+    "printed": "ha",
+    "heard": "a"
+   },
+   {
+    "verse": 4,
+    "printed": "cayado",
+    "heard": "callado"
+   }
+  ],
+  "start_minus_whisper_start_ms": {
+   "median": 20,
+   "median_abs": 28,
+   "p90_abs": 105,
+   "over_250ms": 3
+  },
+  "whisper_text": "Jehová es mi pastor, no me faltará. En lugares de hierba me hará yacer, junto a aguas de reposo me pastoreará. Hará volver mi alma, guiarme a por sendas de justicia por su nombre. Aunque ande en valle de sombra de muerte, no temeré algún mal, porque tú estarás conmigo, tu vara y tu callado ellos me confortarán. Adornarás mesa delante de mí en presencia de mis angustiadores, ungiste mi cabeza con aceite mi copa está revertiendo. Ciertamente el bien y la misericordia me seguirán todos los días de mi vida, y en la casa de Jehová reposaré por luengos días."
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "_note": "One entry per store screenshot, in store order. args are DEBUG launch arguments (Geneva/App/DebugLaunch.swift). wait is seconds between launch and capture. only limits a shot to device classes (phone, pad, duo-outer, duo-inner, mac). kicker (1.1, placeholder words not yet approved) is the small word above the caption; callout (1.1) is 'mark' (the verse holding the spoken word) or, per class, 'COLUMN,FIRST,N' text lines to enlarge (compose_11.swift). trim (1.1), per class: the raw row the screen starts at, for a shot whose point sits low on a tall screen.",
+  "shots": [
+    {"id": "01-read", "caption": "The 1599 Geneva Bible,\nset like a book", "wait": 4, "args": ["-genevaJump", "ps 23", "-genevaTheme", "night"], "kicker": "Read", "callout": {"phone": "left,1,2", "pad": "left,1,2", "duo-outer": "left,1,2", "duo-inner": "left,1,2", "mac": "left,2,1"}},
+    {"id": "02-listen", "caption": "Listen as every word\nis marked", "wait": 9, "args": ["-genevaJump", "jn 1:1", "-genevaListen", "jn 1:3", "-genevaListenPaused", "1", "-genevaTheme", "night"], "kicker": "Listen", "callout": "mark"},
+    {"id": "03-search", "caption": "Find any verse\nby reference or by words", "wait": 6, "args": ["-genevaJump", "jn 13:34", "-genevaSheet", "search", "-genevaSearch", "love one another", "-genevaTheme", "night"], "kicker": "Search"},
+    {"id": "04-study", "caption": "Highlight, bookmark\nand write your own notes", "wait": 4, "args": ["-genevaJump", "rom 8:28", "-genevaSelect", "rom 8:28", "-genevaTheme", "night", "-genevaSeed", "rom 8:27|green;rom 8:28|yellow;rom 8:31|blue;rom 8:38|rose"], "kicker": "Study"},
+    {"id": "05-library", "caption": "Every book and chapter,\na tap away", "wait": 4, "args": ["-genevaJump", "ps 23", "-genevaSheet", "library", "-genevaTheme", "night"], "kicker": "Books"},
+    {"id": "06-paper", "caption": "Night, Black or Paper.\nSix typefaces.", "wait": 4, "args": ["-genevaJump", "mat 5:1", "-genevaSheet", "settings", "-genevaTheme", "paper"], "kicker": "Your page"},
+    {"id": "07-spread", "caption": "Opens like a book\non a wide screen", "wait": 4, "only": ["pad", "duo-inner", "mac"], "args": ["-genevaJump", "jn 1:1", "-genevaTheme", "night", "-genevaOpenLayout", "twoPages"], "kicker": "Two pages"},
+    {"id": "08-plans", "caption": "Five reading plans,\nat your own pace", "wait": 10, "args": ["-genevaJump", "ps 23", "-genevaTheme", "night", "-genevaSheet", "plans", "-genevaStartPlan", "mcheyne|1", "-genevaTickPlanDays", "12", "-genevaOpenPlan", "mcheyne"], "kicker": "Reading plans"},
+    {"id": "09-words", "caption": "Old words and\nwhat they meant", "wait": 5, "args": ["-genevaJump", "jn 3:8", "-genevaSelect", "jn 3:8", "-genevaTheme", "night"], "kicker": "Old words", "trim": {"duo-outer": 230, "duo-inner": 231}}
+  ]
+}

@@ -1,0 +1,40 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	47	5	d	add	He doeth allude vnto the trumpets, that were blowen at solemne feasts: but he doeth further signifie the triumph of Christ and his glorious ascension into the heauens.	claude-p1 add	400
+PSA	47	7	e	add	He requireth that vnderstanding be ioyned with singing, least the Name of God be prophaned with vaine crying.	claude-p1 add	400
+PSA	47	9	f	add	He prayseth Gods highnes, for that he ioyneth the great princes of the world (whom he calleth shields) to the fellowship of his Church.	claude-p1 add, unsure: that, ioyneth, the	400
+PSA	48	1	a	add	Some put this difference betweene a song and Psalme, saying that it is called a song, when there is no instrument, but the voyce: and the Psalme, the contrary. The song of the Psalm is when the instruments begin, and the voyce followeth. The Psalme of the song the contrary.	claude-p1 add	400
+PSA	48	1	b	add	Albeit God shew his wonders through all the world, yet he will be chiefly praysed in his Church.	claude-p1 add	400
+PSA	48	2	c	add	Because the word of saluation came thence to all them that should beleeue.	claude-p1 add	400
+PSA	48	3	d	add	Except God were the defence thereof, neither situation nor munition could preuaile.	claude-p1 add	400
+PSA	48	4	e	add	They conspired and went against Gods people.	claude-p1 add	400
+PSA	48	5	f	add	The enemies were afraid at the sight of the Citie.	claude-p1 add	400
+PSA	48	7	g	add	That is, of Cilicia, or of the sea called Mediterraneum.	claude-p1 add	400
+PSA	48	8	h	add	To wit, of our fathers: so haue we prooued: or God hath performed his promise.	claude-p1 add	400
+PSA	48	10	i	add	In all places where thy Name shall be heard of, men shall prayse thee, when they heare of thy marueilous works.	claude-p1 add	400
+PSA	48	11	k	text	Let Ierusalem and the cities of Iudea reioyce, for thy iust iudgements against thine enemies.	claude-p1	400
+PSA	48	12	l	text	For in this outward defence and strength Gods blessings did also appeare: but the chiefe is to be referred to Gods fauour and secret defence, who neuer leaueth his.	claude-p1	400
+PSA	49	1	a	text	He will intreate how God gouerneth the world by his prouidence, which cannot be perceiued by the iudgement of the flesh.	claude-p1	400
+PSA	49	5	b	text	Though wickednes reigne, and enemies rage, seeing God will execute his iudgements against the wicked in time conuenient.	claude-p1	400
+PSA	49	6	c	text	To trust in riches is meere madnesse, seeing they can neither restore life, nor prolong it.	claude-p1	400
+PSA	49	8	d	text	That is, so rare or not to be found, as prophecy was precious in the dayes of Eli, 1. Sam. 3. 1.	claude-p1	400
+PSA	49	8	e	text	Meaning, it is impossible to liue for euer: also that life and death are onely in Gods hands.	claude-p1	400
+PSA	49	10	f	text	In that that death maketh no difference betweene the persons.	claude-p1	400
+PSA	49	10	g	text	That is, not to their children but to strangers. Yet the wicked profit not by these examples, but still dreame an immortalitie in earth.	claude-p1 unsure: but	400
+PSA	49	12	h	text	As touching the death of the body	claude-p1	400
+PSA	49	13	i	text	They speake and doe the same thing that their fathers did.	claude-p1	400
+PSA	49	14	k	text	As sheepe are gathered into the folde, so shall they be brought to the graue.	claude-p1	400
+PSA	49	14	l	text	Because they haue no part of life euerlasting.	claude-p1	400
+PSA	49	14	m	text	Christes comming is as the morning, when the elect shall reigne with Christ their head ouer the wicked.	claude-p1	400
+PSA	49	18	m	k	n	claude-p1	400
+PSA	49	18	n	text	The flatterers prayse them that liue in delights and pleasures.	claude-p1	400
+PSA	49	19	o	k	p	claude-p1	400
+PSA	49	19	p	text	Both they and their fathers shall liue here but a while, and at length die for euer.	claude-p1 unsure: while,	400
+PSA	49	19	n	k	o	claude-p1	400
+PSA	49	19	o	text	And not passe the terme appointed for life.	claude-p1	400
+PSA	49	20	p	k	q	claude-p1	400
+PSA	49	20	q	text	He condemneth mans ingratitude, who hauing receiued excellent gifts of God, abused them like a beast to his owne condemnation.	claude-p1	400
+PSA	50	1	a	add	Who was either the authour, or a chiefe singer, to whom it was committed.	claude-p1 add	400
+PSA	50	1	b	text	To plead against his dissembling people before heauen and earth.	claude-p1	400
+# PSA 48 a and PSA 50 a stand in the psalm titles; put at verse 1. Staging has no notes for PSA 47 or PSA 48 1-10.
+# PSA 49 19: o renamed p first, then n renamed o, so each text row finds the right note.
+# not on page: PSA 50 2 c, PSA 50 3 d

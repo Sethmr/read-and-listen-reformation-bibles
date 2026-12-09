@@ -1,0 +1,32 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+PSA	44	22	r	text	The faithfull make this their comfort, that the wicked punish them not for their sinnes, but for Gods cause, Mat. 5. 10. 1. Pet. 4. 14.	claude-p1	399
+PSA	44	25	s	text	There is no hope of recouery, except thou put to thine hand and raise vs vp.	claude-p1	399
+PSA	44	26	t	text	Which is the onely sufficient ransome to deliuer both body and soule from all kinde of slauery and misery.	claude-p1	399
+PSA	45	1	a	add	This was a certaine tune or an instrument.	claude-p1 add	399
+PSA	45	1	b	add	Of that perfite loue that ought to be betweene the husband and the wife.	claude-p1 add	399
+PSA	45	2	c	text	Salomons beauty and eloquence to winne fauour with his people, and his power to ouercome his enemies, is here described.	claude-p1	399
+PSA	45	4	d	text	He alludeth to them that ride in chariots in their triumphs, shewing that the quiet state of a kingdom standeth in trueth, meekenesse and iustice, not in worldly pompe and vanitie.	claude-p1	399
+PSA	45	6	e	text	Vnder this figure of this kingdome of iustice is set forth the euerlasting kingdome of Christ.	claude-p1	399
+PSA	45	7	f	text	Hath established thy kingdome as the figure of Christ, which is the peace and ioy of the Church.	claude-p1	399
+PSA	45	8	g	text	In the which palace the people made thee ioyfull to see them giue thankes and reioyce for thee.	claude-p1	399
+PSA	45	9	h	text	Though he had many Kings daughters among his wiues, yet he loued Pharaohs daughter best.	claude-p1	399
+PSA	45	10	i	text	Vnder the figure of Pharaohs daughter, he sheweth that the Church must cast off all carnall affections to obey Christ onely.	claude-p1	399
+PSA	45	12	k	text	He signifieth that diuers of them that be rich shalbe benefactors to the Church, albeit they giue not perfect obedience to the Gospel.	claude-p1	399
+PSA	45	13	l	text	There is nothing fained, nor hypocriticall, but shee is glorious both within and without: and howbeit the Church hath not at all times this outward glory, the fault is to be imputed onely to their owne ingratitude.	claude-p1	399
+PSA	45	16	m	text	They shall haue greater graces then their fathers.	claude-p1	399
+PSA	45	16	n	text	Hee signifieth the great compasse of Christs kingdome, which shall be sufficient to enrich all his members.	claude-p1	399
+PSA	45	17	o	text	This onely must be referred to Christ and not to Salomon.	claude-p1 unsure: Christ	399
+PSA	46	1	a	add	Which was either a musicall instrument or a solemne tune vnto the which this Psalme was song.	claude-p1 add	399
+PSA	46	1	b	text	In all maner of troubles God sheweth his speedie mercie and power in defending his.	claude-p1	399
+PSA	46	2	c	text	That is, we will not be ouercome with feare.	claude-p1	399
+PSA	46	3	d	text	Though the afflictions rage neuer so much, yet the riuers of Gods mercies bring sufficient comfort to his.	claude-p1 unsure: comfort	399
+PSA	46	4	e	text	The riuer of Shiloah, which passed through Ierusalem, meaning though the defence seeme neuer so small, yet if God haue appointed it, it is sufficient.	claude-p1	399
+PSA	46	5	f	text	Alwayes when neede requireth.	claude-p1	399
+PSA	46	7	g	text	They are assured that God can and wil defend his Church from all dangers and enemies.	claude-p1	399
+PSA	46	8	h	add	To wit, how oft he hath destroyed his enemies, and deliuered his people.	claude-p1 add	399
+PSA	46	10	i	text	Hee warneth them that persecute the Church, to cease their crueltie: for else they shall feele that God is too strong for them against whom they fight.	claude-p1	399
+PSA	47	1	a	add	Here is figured Christ, vnto whom all his should giue willing obedience, and who would shew himselfe terrible to the wicked.	claude-p1 add	399
+PSA	47	3	b	add	He hath made the Iewes, who were the keepers of the Lawe and Prophets, schoolemasters to the Gentiles, that they should with gladnesse obey them.	claude-p1 add	399
+PSA	47	4	c	add	God hath chosen vs aboue all other nations, to enioy a most glorious inheritance.	claude-p1 add, unsure: inheritance	399
+# PSA 45 a, b and PSA 46 a stand in the psalm titles; put at verse 1. Staging has no notes for PSA 47.
+# not on page: PSA 44 21 q, PSA 48 11 k, PSA 48 12 l, PSA 49 1 a, PSA 49 5 b, PSA 49 6 c, PSA 49 8 d, PSA 49 8 e, PSA 49 10 f, PSA 49 10 g, PSA 49 12 h, PSA 49 13 i, PSA 49 14 k, PSA 49 14 l, PSA 49 14 m, PSA 49 18 m, PSA 49 19 n, PSA 49 19 o, PSA 49 20 p, PSA 50 1 b, PSA 50 2 c, PSA 50 3 d

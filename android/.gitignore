@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+# Hard links to Geneva/Resources/Audio, made by tools/link_audio.sh; the audio is not in git.
+narration_ot/src/main/assets/audio/
+narration_nt/src/main/assets/audio/
+*.jks
+*.keystore

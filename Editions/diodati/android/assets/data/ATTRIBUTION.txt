@@ -1,0 +1,17 @@
+Bibbia Diodati
+
+IL TESTO
+Fonte: eBible.org, «Diodati Bibbia 1885» (codice ita1885): la Sacra Bibbia in italiano, tradotta da Giovanni Diodati nel 1641 e riveduta nel 1821, come la descrive eBible.org, che indica come fornitrici del testo le Società Bibliche Unite.
+
+Licenza: Pubblico dominio, come dichiara eBible.org.
+
+Il testo è mostrato come lo dà la fonte, con queste sole modifiche: le parole che la fonte stampa tutte in maiuscolo all'inizio di molti versetti sono scritte in lettere normali, mentre restano in maiuscolo quelle che stampa così dentro il versetto (iscrizioni, nomi); sono tolti gli spazi prima della punteggiatura; sono corretti 1231 errori di battitura (per lo più spazi di troppo dentro una parola o dopo un apostrofo), ciascuno confrontato con un'altra copia dello stesso testo (CrossWire Bible Society, modulo SWORD «ItaDio»). Le note, i rimandi e i titoli delle sezioni della fonte non sono riportati.
+
+LA VOCE
+Narrazione: generata per questa app con la sintesi vocale Kokoro (modello Kokoro-82M di hexgrad, Apache-2.0), voce im_nicola, a partire dal testo stesso di questa app. Voce sintetica; non è la lettura di una persona. Alcune grafie antiche sono riscritte solo per la voce; le parole mostrate e quelle pronunciate sono le stesse. Codificata in HE-AAC per questa app.
+
+I CARATTERI
+EB Garamond, Crimson Pro, Lora e Libre Baskerville sono inclusi secondo la SIL Open Font License 1.1; le loro note di copyright e la licenza si trovano più sotto, in Licenze. Gli altri due caratteri sono quelli di questo dispositivo.
+
+IL SOFTWARE
+Questa app è realizzata con AndroidX, Jetpack Compose e Media3 (The Android Open Source Project, Apache License 2.0) e con kotlinx.serialization e kotlinx.coroutines (JetBrains, Apache License 2.0). I simboli dei comandi provengono da Material Symbols (Google, Apache License 2.0).

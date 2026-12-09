@@ -1,0 +1,32 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+JOB	40	22	m	text	Because he feareth least thou shouldest take him.	claude-p1	379
+JOB	40	23	n	text	To do thy businesse, and be at thy commandement?	claude-p1	379
+JOB	40	27	o	text	If thou once consider the danger, thou wilt not meddle with him	claude-p1	379
+JOB	40	28	p	text	To wit, that trusteth to take him.	claude-p1	379
+JOB	41	1	a	text	If none dare stand against a whale, which is but a creature, who is able to compare with God the Creator?	claude-p1	379
+JOB	41	2	b	text	Who hath taught me to accomplish my worke?	claude-p1	379
+JOB	41	3	c	text	The parts and members of the whale?	claude-p1	379
+JOB	41	4	d	text	That is, who dare pull off his skin?	claude-p1 unsure: off	379
+JOB	41	4	e	text	Who dare put a bridle in his mouth?	claude-p1	379
+JOB	41	5	f	text	Who dare looke in his mouth?	claude-p1	379
+JOB	41	9	g	text	That is, casteth out flames of fire.	claude-p1	379
+JOB	41	13	h	text	Nothing is painfull or hard vnto him.	claude-p1	379
+JOB	41	21	i	text	His skinne is so hard that he lyeth with a great ease on the stones as in the myre.	claude-p1	379
+JOB	41	22	k	text	Either he maketh the sea to seeme as it boyled by his wallowing, or els he spouteth water in such abundance as it would seeme that the sea boiled.	claude-p1	379
+JOB	41	23	l	text	That is, a white froth and shining streame before him.	claude-p1	379
+JOB	41	25	m	text	He despiseth all other beastes and monsters, and is the proudest of all others.	claude-p1 unsure: beastes	379
+JOB	42	2	a	text	No thought so secret, but thou doest see it, nor any thing that thou thinkest, but thou canst bring it to passe.	claude-p1	379
+JOB	42	3	b	text	Is there any but I? for this God laid to his charge, Chap. 38, 2.	claude-p1	379
+JOB	42	3	c	text	I confesse herein mine ignorance, and that I spake I wist not what.	claude-p1	379
+JOB	42	4	d	text	He sheweth that he will be Gods scholer to learne of him	claude-p1	379
+JOB	42	5	e	text	I knew thee onely before by heare say; but now thou hast caused me to feele what thou art to me, that I may resigne my selfe ouer vnto thee.	claude-p1	379
+JOB	42	7	f	text	You tooke in hand an euill cause, in that you condemned him by his outward afflictions, and not comforted him with my mercies.	claude-p1	379
+JOB	42	7	g	text	Who had a good cause, but handled it euill.	claude-p1	379
+JOB	42	8	h	text	When you haue reconciled your selues to him for the faults that you haue committed against him, he shall pray for you, and I will heare him.	claude-p1 unsure: committed	379
+JOB	42	10	i	text	He deliuered him out of the affliction wherein he was.	claude-p1	379
+JOB	42	11	k	text	That is, all his kinred, reade Chap. 19, 13.	claude-p1 unsure: kinred, 19	379
+JOB	42	12	l	text	God made him twise so rich in cattell as he was afore, and gaue him as many children as he had taken from him.	claude-p1 cut: had, from him from 1561	379
+JOB	42	14	m	text	That is, of long life, or beautiful as the day.	claude-p1 cut: all but That, life from 1561 (margin stained)	379
+JOB	42	14	o	text	That is, the horne of beautie.	claude-p1 cut: all from 1561 (margin stained, 1561 spelling kept)	379
+# unreadable: JOB 42 14 n (margin stained; 1561 has gaps) (read in 1594, w1594-416)
+# not on page: JOB 40 20 l, PSA argument, PSA 1 1 a, PSA 1 2 b, PSA 1 3 c

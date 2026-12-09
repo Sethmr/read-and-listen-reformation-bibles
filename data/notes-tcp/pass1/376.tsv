@@ -1,0 +1,40 @@
+book	chapter	verse	k	field	value	checked_by	scan_page
+JOB	35	4	b	text	Such as are in the like error.	claude-p1	376
+JOB	35	5	c	text	If thou canst not controule the clouds, wilt thou presume to instruct God?	claude-p1	376
+JOB	35	6	d	text	Neither doeth thy sinne hurt God nor thy iustice profit him: for he will be glorified without thee.	claude-p1	376
+JOB	35	9	e	text	The wicked may hurt man and cause him to cry, who if he sought to God which sendeth comfort should be deliuered.	claude-p1	376
+JOB	35	12	f	text	Because they pray not in faith, as feeling Gods mercies.	claude-p1	376
+JOB	35	14	g	text	God is iust, howsoeuer thou iudgest of him.	claude-p1	376
+JOB	35	16	h	text	For if he did punish thee as thou deseruest, thou shouldest not be able to open thy mouth.	claude-p1	376
+JOB	36	3	a	text	He sheweth that when we speake of God, we must lift vp our spirits more hie, then our naturall sense is able to reach.	claude-p1	376
+JOB	36	4	b	text	Thou shalt perceiue that I am a faithfull instructor, and that I speake to thee in the name of God.	claude-p1	376
+JOB	36	5	c	text	Strong and constant, and of vnderstanding: for these are the giftes of God, and he loueth them in man: but forasmuch as God punished now Iob, it is a signe that these are not in him.	claude-p1	376
+JOB	36	6	d	text	Therefore he will not preserue the wicked: but to the humble and afflicted heart hee will shew grace.	claude-p1	376
+JOB	36	7	e	text	He preferreth the godly to honour.	claude-p1	376
+JOB	36	9	f	text	He will mooue their hearts to feele their sins that they may come to him by repentance as he did Manasseh.	claude-p1	376
+JOB	36	12	g	text	That is, in their folly or obstination, and so shalbe cause of their owne destruction.	claude-p1	376
+JOB	36	13	h	text	Which are maliciously bent against God, and flatter themselues in their vices.	claude-p1	376
+JOB	36	13	i	text	When they are in affliction, they seeke not to God for succour, as Asa 2. Chro. 16,12. reue. 16,11.	claude-p1	376
+JOB	36	14	k	text	They die of some vile death, and that before they come to age.	claude-p1 unsure: before (blotted)	376
+JOB	36	16	l	text	If thou hadest bene obedient to God he wolde haue broght thee to libertie and welth.	claude-p1 cut: all after If from 1561 (1561 spelling kept; the last line of the page is cut off in the scan)	376
+JOB	36	17	m	text	Thou art altogether after the maner of the wicked: for thou dost murmure against the iustice of God.	claude-p1	376
+JOB	36	18	n	text	God doeth punish thee, least thou shouldest forget God in thy wealth and so perish.	claude-p1	376
+JOB	36	20	o	text	Be not thou curious in seeking the cause of Gods iudgements, when he destroyeth any.	claude-p1	376
+JOB	36	21	p	text	And so murmure against God through impatiencie.	claude-p1	376
+JOB	36	25	q	text	The workes of God are so manifest, that a man may see them afarre off, and know God by the same.	claude-p1	376
+JOB	36	26	r	text	Our infirmitie hindereth vs so, that wee cannot attaine to the perfite knowledge of God.	claude-p1	376
+JOB	36	27	s	text	That is, the raine commeth of those drops of water, which he keepeth in the clouds.	claude-p1	376
+JOB	36	29	t	text	Meaning, of the clouds, which he calleth the Tabernacle of God.	claude-p1	376
+JOB	36	30	u	text	Vpon the cloud.	claude-p1	376
+JOB	36	30	x	text	That men can not come to the knowledge of the springs thereof.	claude-p1	376
+JOB	36	31	y	add	He sheweth that the raine hath double vse: the one that it declareth Gods iudgements, when it doeth ouerflow any places, and the other that it maketh the land fruitfull.	claude-p1 add	376
+JOB	36	32	z	text	That is, one cloud to dash against another.	claude-p1	376
+JOB	36	33	a	text	The cold vapour sheweth him: that is, the cloud of the hot exhalation, which being taken in the cold cloude mounteth vp toward the place where the fire is, and so anger is ingendred: that is, noyse, and thunderclaps.	claude-p1	376
+JOB	37	1	a	text	At the marueiling of the thunder and lightnings: whereby he declareth that the faithfull are liuely touched with the maiestie of God, when they behold his works.	claude-p1	376
+JOB	37	2	b	text	That is, the thunder, whereby he speaketh to men to waken their dulnesse, and to bring them to the consideration of his workes.	claude-p1	376
+JOB	37	4	c	text	Meaning, the raines and thunders.	claude-p1	376
+JOB	37	6	d	text	So that neither small raine nor greet, snow nor any things els commeth without Gods appointment.	claude-p1 unsure: greet	376
+JOB	37	7	e	text	By raine and thunders God causeth men to keepe themselues within their houses.	claude-p1	376
+JOB	37	9	f	text	In Ebrew it is called the scattering winde, because it driueth away the cloudes and purgeth the ayre.	claude-p1	376
+JOB	36	2	a	drop		claude-p1 drop: staging duplicate of 36:3 a; the verse carries no letter, a stands at verse 3 (so also 1594)	376
+# not on page: JOB 34 33 b, JOB 34 33 c, JOB 34 36 d, JOB 34 37 e, JOB 35 2 a, JOB 36 2 a (packet duplicate of 36:3 a; the page prints a once, at verse 3), JOB 37 10 g, JOB 37 11 i
