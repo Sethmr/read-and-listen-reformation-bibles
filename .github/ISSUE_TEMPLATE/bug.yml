@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in an app does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - Geneva Bible
+        - Reina-Valera
+        - Diodati
+        - Bible Martin
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Device
+      options:
+        - iPhone
+        - iPad
+        - Mac
+        - Android phone
+        - Android tablet
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App version and system version
+      description: For example "1.0.1 on iOS 26.2" or "1.0.1 on Android 15".
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The steps that lead to the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screenshots or a recording (optional)

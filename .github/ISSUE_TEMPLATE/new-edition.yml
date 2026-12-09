@@ -1,0 +1,45 @@
+name: New edition
+description: Propose another Reformation-era Bible as its own app.
+title: "[Edition] "
+labels: ["new-edition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each Bible becomes its own free, offline app with full narration. An edition needs a
+        public-domain text, a clean digital source, and at least one reviewer who reads the
+        language. The recipe is in `docs/SIBLINGS.md`.
+  - type: input
+    id: bible
+    attributes:
+      label: Bible and year
+      description: For example "Luther Bible, 1545".
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Digital source
+      description: Where the full text can be downloaded (link), and the format (USFM, OSIS, SWORD module, plain text).
+    validations:
+      required: true
+  - type: textarea
+    id: licence
+    attributes:
+      label: Licence evidence
+      description: The page or file that says the digital text is public domain or freely licensed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: How you can help
+      options:
+        - label: I read this language and can review the text and the narration
+        - label: I can help with code or data

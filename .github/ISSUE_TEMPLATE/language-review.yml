@@ -1,0 +1,66 @@
+name: Language review
+description: Something reads or sounds wrong in your language (narration, interface, Bible text or app name).
+title: "[Review] "
+labels: ["language-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. No code is needed: tell us what is wrong and what it should be.
+        One issue per problem is easiest to fix, but a list of small ones is fine too.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which Bible?
+      options:
+        - Geneva 1599 (English)
+        - Reina-Valera 1865 (Spanish)
+        - Diodati (Italian)
+        - Martin 1744 (French)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Narration (a word read wrongly, wrong stress, unnatural reading)
+        - Interface (a button, menu, setting or message)
+        - Bible text (typo, missing or doubled verse, numbering, accents)
+        - App name or store text
+        - Old-word meaning (English)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: Book, chapter and verse (for example "Juan 3:16"), or the screen and button.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What it says or how it sounds now
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should be
+      description: For narration, write the word as it should sound, or describe the stress.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Your source (optional)
+      description: A printed edition, a scan or a dictionary that shows the right form.
+  - type: dropdown
+    id: native
+    attributes:
+      label: Is this your first language?
+      options:
+        - "Yes"
+        - "No, but I read it well"
