@@ -8,6 +8,7 @@
 #   tools/bundle_release.sh                          the English app: package with Gradle, then sign and check
 #   tools/bundle_release.sh --sign-only              sign and check the bundle Gradle already packaged
 #   tools/bundle_release.sh [--sign-only] <edition>  the same for a sibling edition (its flavor name, e.g. reinavalera)
+#   tools/bundle_release.sh all                      all four, one after another (the asset packs hold one edition at a time)
 # Heavy builds go through the maintainer's build queue where it exists; elsewhere Gradle runs directly.
 : ${HEAVY_RUN:=$([[ -x $HOME/Projects/manu/tools/heavy/heavy-run ]] && print $HOME/Projects/manu/tools/heavy/heavy-run)}
 set -euo pipefail
@@ -15,6 +16,10 @@ cd "$(dirname "$0")/.."
 sign_only=
 if [[ ${1:-} == --sign-only ]]; then sign_only=1; shift; fi
 edition=${1:-geneva}
+if [[ $edition == all ]]; then
+  for e in geneva reinavalera diodati martin; do "$0" ${sign_only:+--sign-only} $e || exit 1; done
+  exit 0
+fi
 Edition=${(C)edition[1]}${edition[2,-1]}
 [[ -f keystore.properties ]] || { print -u2 "No keystore.properties here. See keystore.properties.example."; exit 1; }
 service=$(sed -n 's/^keychainService=//p' keystore.properties)
@@ -37,4 +42,5 @@ GENEVA_UPLOAD_STORE_PASSWORD="$(/usr/bin/security find-generic-password -s "$ser
   "$JAVA_HOME/bin/jarsigner" -J-Xmx1g -keystore "$store" -storepass:env GENEVA_UPLOAD_STORE_PASSWORD \
   -keypass:env GENEVA_UPLOAD_STORE_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
   -signedjar $out $packaged "${alias_:-upload}" | tail -3
-PATH="$JAVA_HOME/bin:$PATH" python3 tools/check_bundle.py $out --signed
+PATH="$JAVA_HOME/bin:$PATH" python3 tools/check_bundle.py $out --edition $edition --signed
+print "$out: $(( $(stat -f %z $out) / 1000000 )) MB"

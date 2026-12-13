@@ -106,3 +106,50 @@ has already ended.
   originals can go in Media Manager's larger slot if wanted. The Duo slot takes both Duo sizes
   mixed (10 at most: the 6 outer, then 4 inner). One upload call through the Chrome tool is
   limited to 10 MB, so upload in groups.
+
+## 1.2: every platform, all four apps
+
+Seth, 2026-12-10: "collect screenshots for all the platforms and optimize their app store connect
+pages". The sets are in `docs/store/screenshots/1.2/<edition>/<store>/<slot>/`, listed with their
+store slot in `docs/store/screenshots/1.2/INDEX.md`. The 1.1 files above are left as they are.
+
+| File | What it does |
+|---|---|
+| `shots-1.2.json` | The iPhone, iPad, Duo and Mac shots, store order, per edition (`{JN}` is John's abbreviation; `editions`, `only`, `app: noaudio`, `content_size`, `manual`) |
+| `shots-android-1.2.json` | The Play phone and tablet shots (MainActivity's debug extras; `shade` opens the notification shade; `font_scale`) |
+| `captions-1.2.json` | Kicker and caption per scene and language (en, fr, es, it), and the feature graphic's words. The store lane writes them. |
+| `capture_12.sh` | iPhone/iPad/Duo captures of one edition on one simulator, in the edition's language |
+| `capture_platforms_12.sh` | Apple TV, Vision Pro and Watch captures (raw, at the simulator's own store size) |
+| `capture_android_12.sh` | Android phone, tablet and TV captures on the emulators (headless) |
+| `compose_12.swift` | `compose_11.swift` plus a plain rag-paper ground (`--ground paper`, for the three editions that are not the 1599 English page), Android frames (`android`, `tablet`) and a side-by-side layout for wide shots |
+| `build_set_12.py` | Composes one edition's class into its store slots (an iPhone class writes both the 6.9-inch and the required medium slot) |
+| `play_graphics_12.py` | The Play icon (512), feature graphic (1024 x 500) and TV banner (1280 x 720) |
+| `index_12.py` | Writes `INDEX.md` |
+| `check_sizes.py` | Every file at an accepted size, a real JPEG/PNG, no alpha where refused, the count each slot takes, one Watch size, and INDEX.md in step with the files. `--selftest` breaks a good tree 18 ways and proves each is caught. |
+
+Sizes, read 2026-12-10 from App Store Connect Help ("Screenshot specifications") and Play Console
+Help ("Add preview assets to showcase your app"): the required iPhone slot is now "iPhone with
+Dynamic Island (medium display)", 1206 x 2622 or 1179 x 2556; 6.9-inch (1320 x 2868) is the
+optional large slot. iPad 13-inch 2064 x 2752. iPhone Duo 1398 x 2034 outer, 2853 x 2007 inner.
+Mac 16:10 (2880 x 1800). Apple TV 3840 x 2160 (or 1920 x 1080). Vision Pro 3840 x 2160. Watch
+422 x 514 (Ultra 4 and 3), one size across all localisations. Play: phone 2 to 8, 9:16 at 1080 or
+more; tablets at least 4, sides 1080 to 7680, 16:9; Android TV at least one, 1920 x 1080; TV banner
+1280 x 720; feature graphic 1024 x 500; icon 512 x 512 32-bit PNG, at most 1024 KB. No alpha in any
+screenshot.
+
+The builds (Debug, no Geneva marginal notes, a handful of narration chapters copied in from the
+main checkout with `cp -c`; never commit them, they are gitignored). Do not pass
+`EXCLUDED_SOURCE_FILE_NAMES='notes-*.json'` alone: it replaces every target's own exclusions (the
+watch app then compiles CarPlay code); pass `'$(inherited) notes-*.json'`.
+
+Three things learned in review. The Android shade names the emulator's carrier in its Mobile data
+tile (and in the tablet's header); demo mode does not reach either, and SystemUI rewrites its own
+tile list. So the shade is not shown: `notice_12.py` cuts the app's notification card out of it
+(bounds from a UI dump) and lays it over the app's reading screen. The system language (the
+card's "now") is set as a user would, through Settings by ui.py taps (setprop and the emulator's
+`-change-locale` need root; `input text` cannot type accents, so searches are ASCII prefixes);
+the emulator boots `-read-only`, so none of it stays in the shared AVD. The read-along's word mark
+moves, and a single frame can catch it between two words: `SHOT_TRIES=8` in
+`capture_platforms_12.sh` takes eight frames a second apart into `_tries/`, to pick one by eye.
+A callout set per class can be overridden for one edition with `callout_by_edition` (the Diodati
+psalm's subtitle takes the first line, and its verse 1 needs two).

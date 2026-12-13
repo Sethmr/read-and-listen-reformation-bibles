@@ -61,7 +61,9 @@ def pick(ident, book_id, n_chapters, per_book):
 def printed_words(bundle, book_id, track):
     """[(word, start_ms, verse)] for one track, from the Bible file and the timing file."""
     chapters = json.load(open(os.path.join(bundle, f"bible-{book_id}.json"), encoding="utf-8"))["chapters"]
-    text = {(ch["n"], v["n"]): v["o"].split() for ch in chapters for v in ch["verses"]}
+    # Words are split on plain spaces only, as the app and assemble do: French puts a narrow
+    # no-break space (U+202F) before ; : ! ? », which str.split() would wrongly treat as a word break.
+    text = {(ch["n"], v["n"]): v["o"].split(" ") for ch in chapters for v in ch["verses"]}
     out = []
     for chapter, verse, _start, times in track["verses"]:
         words = text[(chapter, verse)]

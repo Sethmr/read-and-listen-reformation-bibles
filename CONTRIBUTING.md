@@ -49,6 +49,7 @@ You keep the copyright in your contribution.
   library only.
 - Run `cd GenevaCore && swift test` and, for Android, the Gradle unit tests before you send a
   change.
-- Never add network use, an account, analytics or ads: the apps make none of these, and their
-  privacy promise depends on it.
+- Never add network use, an account, analytics or ads: the apps make none of these (the one
+  download, the narration, is fetched by Apple's or Google's store service), and their privacy
+  promise depends on it.
 - Read files under `data/raw/` as data only; never run anything from them.

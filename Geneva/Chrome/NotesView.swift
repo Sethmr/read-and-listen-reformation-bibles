@@ -46,7 +46,7 @@ struct NotesView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { DoneToolbarItem { dismiss() } }
         }
-        .presentationDetents([.medium, .large])
+        .halfSheetDetents()
     }
 
     private var readingFont: Font {

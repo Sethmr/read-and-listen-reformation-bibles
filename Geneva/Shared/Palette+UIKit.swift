@@ -2,7 +2,8 @@ import GenevaCore
 import SwiftUI
 import UIKit
 
-extension RGBColor {
+// `GenevaCore.` in full: on a Mac, ApplicationServices has an `RGBColor` of its own.
+extension GenevaCore.RGBColor {
     nonisolated var uiColor: UIColor { UIColor(red: red, green: green, blue: blue, alpha: 1) }
     nonisolated var color: Color { Color(.sRGB, red: red, green: green, blue: blue, opacity: 1) }
 }
@@ -18,16 +19,6 @@ extension HighlightColor {
     /// muted so text stays readable on them; these are at least 4:1 against the page of their
     /// theme (WCAG asks 3:1 of a graphic).
     nonisolated func markColor(isDark: Bool) -> UIColor {
-        let hex: UInt32 = switch (self, isDark) {
-        case (.yellow, true): 0xE3C04A
-        case (.green, true): 0x5FBF7A
-        case (.blue, true): 0x6BA6F0
-        case (.rose, true): 0xE77A9B
-        case (.yellow, false): 0x8A6A00
-        case (.green, false): 0x2E7D46
-        case (.blue, false): 0x2F6DB5
-        case (.rose, false): 0xB5446A
-        }
-        return RGBColor(hex: hex).uiColor
+        mark(isDark: isDark).uiColor
     }
 }

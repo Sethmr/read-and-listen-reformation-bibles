@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "GenevaCore",
-    platforms: [.iOS(.v17), .macOS(.v15)],
+    platforms: [.iOS(.v17), .macOS(.v15), .tvOS("26.0"), .visionOS("26.0"), .watchOS("26.0")],
     products: [
         .library(name: "GenevaCore", targets: ["GenevaCore"])
     ],

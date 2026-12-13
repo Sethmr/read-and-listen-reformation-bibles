@@ -5,8 +5,8 @@ import Foundation
 //   failure: the plan waits where the reader left it.
 // - A chapter finished by reading or by listening counts the same; the app reports both.
 // - A plan can be paused, restarted or dropped at any time.
-// Saved on the device in `plan-progress.json`, apart from every existing file. How it would
-// later join the reader's iCloud copy is in docs/READING_PLANS.md ("Keeping it").
+// Saved on the device in `plan-progress.json`, apart from every existing file. How it
+// travels through the reader's iCloud is in docs/READING_PLANS.md ("In the reader's iCloud").
 
 /// One piece of a plan the reader has finished (or, in `PlanEnrollment.cleared`, took back).
 public struct PlanMark: Codable, Hashable, Sendable {
@@ -225,6 +225,20 @@ public struct PlanProgress: Codable, Equatable, Sendable {
         }
     }
 
+    /// Ticks one part of a reading that the narration of the day played to its end
+    /// (`ListeningQueue`). `key` is the part as the queue named it: a plan rebuilt since, with
+    /// another part there, ticks nothing. Like every automatic tick, nothing while paused.
+    /// Returns true when it ticked.
+    @discardableResult
+    public mutating func partHeard(plan: ReadingPlan, day: Int, reading: Int, part: Int, key: String, at date: Date) -> Bool {
+        guard let status = status(of: plan), !status.enrollment.isPaused,
+              plan.day(day)?.readings[safe: reading]?.parts[safe: part]?.key == key,
+              let slot = status.slots(day: day, reading: reading)?[safe: part],
+              !status.enrollment.done.contains(slot) else { return false }
+        update(plan.id) { $0.mark([slot], at: date) }
+        return true
+    }
+
     /// Ticks or unticks a whole day.
     public mutating func setDay(_ done: Bool, plan: ReadingPlan, day: Int, at date: Date) {
         guard let readings = plan.day(day)?.readings.indices else { return }
@@ -250,7 +264,7 @@ public struct PlanProgress: Codable, Equatable, Sendable {
         return changed
     }
 
-    // MARK: Merging two copies (for the later iCloud and Android backup step)
+    // MARK: Merging two copies (iCloud on iOS; Android's backup restores the file whole)
 
     /// Folds another copy of the progress into this one so nothing either holds is lost. For
     /// each plan the later run wins; two copies of one run keep every tick, a tick and its
@@ -280,6 +294,14 @@ public struct PlanProgress: Codable, Equatable, Sendable {
         enrollments = merged.sorted { $0.started != $1.started ? $0.started < $1.started : $0.plan < $1.plan }
         drops = latestDrop.map { PlanDrop(plan: $0.key, date: $0.value) }.sorted { $0.plan < $1.plan }
         return self != before
+    }
+
+    /// Keeps only the `limit` newest takings back of each run (for a copy that must fit iCloud).
+    mutating func trimCleared(to limit: Int) {
+        for i in enrollments.indices where enrollments[i].cleared.count > limit {
+            let kept = Array(enrollments[i].cleared.sorted { $0.date > $1.date }.prefix(limit))
+            enrollments[i].setMarks(enrollments[i].marks, cleared: kept)
+        }
     }
 
     /// Two copies of the same run.

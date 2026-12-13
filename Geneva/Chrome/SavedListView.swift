@@ -12,6 +12,7 @@ struct SavedListView: View {
     @State private var kind: Kind = .bookmarks
     @State private var noteOrder: NoteOrder = .newestFirst
     @State private var noteQuery = ""
+    @FocusState private var searching: Bool
     @State private var pendingNoteDelete: VerseRef?
 
     enum Kind: String, CaseIterable, Identifiable {
@@ -167,8 +168,9 @@ struct SavedListView: View {
                 } else {
                     reference
                 }
+                // Whole at the accessibility sizes, where three lines hold only a few words.
                 Text(text)
-                    .lineLimit(3)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
             }
             .frame(maxWidth: .infinity, minHeight: chromeHitSize, alignment: .leading)
             .contentShape(.rect)
@@ -231,10 +233,19 @@ struct SavedListView: View {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
-            TextField("Search my notes", text: $noteQuery)
+            // Wraps rather than cutting the placeholder short at the large text sizes; Search
+            // on the keyboard ends the search instead of starting a new line.
+            TextField("Search my notes", text: $noteQuery, axis: .vertical)
+                .lineLimit(1...4)
+                .focused($searching)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .onChange(of: noteQuery) {
+                    guard noteQuery.contains("\n") else { return }
+                    noteQuery = noteQuery.replacingOccurrences(of: "\n", with: "")
+                    searching = false
+                }
             if !noteQuery.isEmpty {
                 Button {
                     noteQuery = ""
@@ -249,8 +260,9 @@ struct SavedListView: View {
             }
         }
         .padding(.leading, 10)
+        .padding(.vertical, 4)
         .frame(minHeight: chromeHitSize)
-        .background(.fill.tertiary, in: .capsule)
+        .background(.fill.tertiary, in: .rect(cornerRadius: chromeHitSize / 2))
     }
 
     private func noteRow(_ note: PersonalNote) -> some View {
@@ -263,7 +275,7 @@ struct SavedListView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text(note.text)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 6 : 2)
             }
             .frame(maxWidth: .infinity, minHeight: chromeHitSize, alignment: .leading)
             .contentShape(.rect)
@@ -300,9 +312,9 @@ private struct MenuPickerRow<Value: Hashable>: View {
         } label: {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
+                    // In the text colour: grey on the grey field measured 3:1 in the dark themes.
                     Text(title)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .font(.footnote.weight(.semibold))
                     Text(name(selection))
                         .multilineTextAlignment(.leading)
                 }

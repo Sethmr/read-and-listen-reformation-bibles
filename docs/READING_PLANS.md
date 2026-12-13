@@ -5,7 +5,9 @@ that no addition may lower the quality of an existing feature. This file is the 
 plans and their data, the progress rules, how progress is saved and how it would later join the
 reader's backup, and the screens and reminder. Built on the branch `geneva-1.1-plans-glossary`
 (2026-12-09): the data, the logic, the screens on iOS and Android, and the reminder on iOS; what
-differs from the first design is marked "As built".
+differs from the first design is marked "As built". Version 1.2 (branch `plans-12`) adds listening
+to a whole day and the plans in the reader's iCloud: see "In the reader's iCloud" and "Listening
+to a day".
 
 ## The plans
 
@@ -130,27 +132,79 @@ chapter the reader finished.
   writes them, milliseconds since 1970 on Android), as the existing files already differ.
 - Size: a whole M'Cheyne year ticked is about 1,600 marks, about 90 KB.
 
-## Joining the reader's backup later (not in this phase)
+## In the reader's iCloud (iOS, version 1.2)
 
-Nothing here is wired to iCloud or to Android's backup yet. The format was made so that it can be
-without changing it:
+Built on the branch `plans-12` (2026-12-09), on Seth's "make it". Plan progress travels through the
+same iCloud key-value store as the library, so a new or second iPhone or iPad gets its place back.
 
-- **Android**: `files/save/` is already in `backup_rules.xml` and `data_extraction_rules.xml`, so
-  `plan-progress.json` goes with Auto Backup and device transfer the moment the app writes it
-  there. Nothing to change.
-- **iOS**: add a second key, `plans`, to the iCloud key-value store `LibraryCloudSync` already
-  uses, holding `PlanProgress` as it is saved. The `library` key and its format stay as they are.
-  On a change from iCloud: `progress.merge(remote)`, save, and write back if the merge changed
-  anything, as the library does.
-- **The merge is written and tested now** (`PlanProgress.merge`, both platforms): for each plan
+- **Its own key.** `PlanCloudSync` (GenevaCore) keeps `PlanProgress` as saved, JSON compressed
+  with zlib, under `plans-v1`, beside the library's `library-v1`. `ICloudLibrary` (the app) reads
+  both at launch, when the app comes to the front and when iCloud says the store changed, and
+  writes after a change, gathered for 2 seconds (`AppModel.onPlanProgressChange`), or at once
+  when the app leaves the front. Neither key's format changed.
+- **Merged, never taken whole** (`PlanProgress.merge`, written and tested with 1.1): for each plan
   the later run wins (a restart beats the run before it); two copies of one run keep every tick;
   a tick and its taking back are settled by date (`cleared` keeps the takings back, at most 2,000);
   the pause and first day come from the copy changed last; a drop removes any run that began
   before it, and a plan started again after the drop comes back. The result is the same whichever
-  copy is merged into which.
-- **Budget**: the key-value store holds 1 MB for the whole app. A full M'Cheyne year is about
-  90 KB beside the library. If a reader ever came near the limit, the old runs' marks are the
-  thing to trim.
+  copy is merged into which. A merge from iCloud is saved to `plan-progress.json` and reschedules
+  the reminders (`onPlansChange`), but is not written back unless this device held something
+  iCloud lacked.
+- **Never over what it cannot read.** A device that has never followed a plan writes nothing (a
+  fresh install must read before it writes). A copy in iCloud that this version cannot read (a
+  newer schema, or damage) is left alone, even by a device with plans.
+- **Budget.** The store holds 1 MB (1,048,576 bytes) for the whole app. The library may use up to
+  900,000 bytes (`LibraryCloudSync.byteLimit`) and the plans up to 100,000
+  (`PlanCloudSync.byteLimit`). The worst a reader can do, all five plans followed with every
+  reading ticked and the year plan's takings back full, is 163,543 bytes of JSON and 22,137
+  compressed (`PlanCloudSyncTests.everyPlanFullyTickedFitsItsShareOfTheStore`). Past the limit the
+  copy for iCloud keeps only the 100 newest takings back of each plan; past that too, it stays on
+  the device (`PlanCloudSync.Status.tooLarge`), whole there and in the device's backup.
+- **Android** needs nothing: `files/save/` is already in `backup_rules.xml` and
+  `data_extraction_rules.xml`, so `plan-progress.json` goes with Auto Backup and device transfer.
+- **Published text.** The privacy policy (`docs/store/PRIVACY.md`) said plan progress is stored on
+  the device and named only bookmarks, highlights and notes as kept in iCloud; the About screen
+  and the load-error screen said the same. Those two in-app sentences now name reading plans (in
+  all four languages); the policy's new wording waits on Seth's approval and the legal gate
+  (`docs/store/RELEASE-1.2-plans.md`).
+
+## Listening to a day (version 1.2)
+
+"Listen to these readings" under the reader's day plays the narration of every reading of that day
+one after another: M'Cheyne's four, or a day of the year plan's chapters. Built on `plans-12`.
+
+- **The queue** (`ListeningQueue`, GenevaCore) is the day's parts in order, one entry per part (a
+  chapter, or verses of one chapter), each with its first and last verse in this edition and a
+  title for the lock screen ("Psalm 119:1–24"). `AppModel.listen(to:day:title:)` builds it and
+  `ListeningModel.start(queue:from:)` plays it. A part whose book has no recording is passed over.
+- **Where it starts.** At the first part not yet done (the first part when all are done), or,
+  when listening to this same day last stopped inside a part still to finish, at that word. The
+  queue is saved with the listening place in `reading-state.json`, so the lock screen's play after
+  a relaunch carries on through the same day. A file from 1.1 has no queue and reads as before; a
+  queue that does not read costs only the queue.
+- **Ticking.** A part is heard when the narration plays on past its last verse: for a part that
+  ends mid-chapter, when the next verse's lead-in begins (so the reader does not hear a verse that
+  is not the day's); for a part that ends with its track, when the track ends. It is ticked
+  precisely in that plan and day (`PlanProgress.partHeard`, nothing while the plan is paused), and
+  counted in the other plans followed by their usual rule (`chapterFinished`). A skip, a seek, or
+  the lock screen's next is not hearing. While a queue plays, the ordinary "chapter heard" and
+  voice-following page turns tick nothing in plans (they still count for the rating prompt), so
+  nothing is ticked twice.
+- **Moving.** After a part, the narration goes to the start of the next part (with its spoken
+  heading when it starts a chapter). Lock Screen, Control Centre, headphone and CarPlay Now
+  Playing next and previous move between the day's parts (next is greyed after the last; previous
+  restarts the part, or goes to the one before when within 3 seconds of its start). The player
+  bar's verse skips stay inside the day. Now Playing names the part and, as its album, the day
+  ("M'Cheyne's calendar, December 9"), with the part's place in the day.
+- **Leaving it.** "Listen from here", a chapter chosen in CarPlay, or a seek out of the day's
+  parts turns the session into ordinary listening. Closing the bar keeps the place and the day for
+  the next play. The end-of-chapter sleep timer stops between parts.
+- **The end of the day** pauses at the verse after the last part, with the bar still open; play
+  goes on from there as ordinary listening.
+- **The button** shows only where listening works and the voice reads a book of the day (no
+  timing file is read to decide). While that day is playing it reads "Pause" or "Resume". If the
+  audio cannot start (with 1.2's downloadable narration, a book not yet downloaded), the reason
+  shows under it.
 
 ## Screens (wiring phase)
 
@@ -216,7 +270,8 @@ reminder unless the plan was read that day, is paused, finished or dropped, or t
 front, and sets the next. The alarms are set again when the plans change, when the app starts,
 after a restart (`RECEIVE_BOOT_COMPLETED`), after an update, and on a clock or time-zone change.
 The time is in the app's own preferences (`plan_reminders`), not in `plan-progress.json`. Channel
-"Reading plan". The legal gate of 2026-12-09 passed it in principle; it is to be re-read now it is
+"Reading plan". Since 1.2 a plan's reminder and the study reminder (docs/STUDY_REMINDER.md) share one rule:
+the app shows at most one reminder a day, whichever comes first. The legal gate of 2026-12-09 passed it in principle; it is to be re-read now it is
 built, and it ships in a later Android update, not with iOS 1.1.
 
 - Off by default and per plan. The plan's menu has "Daily reminder" with a time (default 7:00).
@@ -241,6 +296,8 @@ built, and it ships in a later Android update, not with iOS 1.1.
 | Calendar check | `tools/mcheyne_check.py`, `data/raw/mcheyne/`, `data/plans/mcheyne-1842.tsv` |
 | Generator and plan files | `tools/build_plans.py`, `Geneva/Resources/reading-plans.json`, `Editions/<id>/Bundle/reading-plans.json` |
 | Model hooks | `AppModel` (both platforms): `startPlan`, `setPlanReading`, the chapter-finished moments; tests `AppModelPlanTests` |
+| Listening to a day (iOS) | `GenevaCore/Sources/GenevaCore/ListeningQueue.swift`, `ListeningModel` (queue section), `AppModel.listen(to:day:title:)`; the row in `ReadingPlansView.swift`; tests `ListeningQueueTests` |
+| Plans in iCloud (iOS) | `GenevaCore/Sources/GenevaCore/PlanCloudSync.swift`, `Geneva/App/ICloudLibrary.swift`; tests `PlanCloudSyncTests` |
 | Screens, iOS | `Geneva/Chrome/ReadingPlansView.swift`, `Geneva/App/PlanReminders.swift`, the row in `LibraryView.swift` |
 | Screens, Android | `android/.../ui/Plans.kt`, the row in `LibrarySheet` |
 | Core, iOS | `GenevaCore/Sources/GenevaCore/ReadingPlans.swift`, `PlanProgress.swift`; tests `ReadingPlanTests.swift` |

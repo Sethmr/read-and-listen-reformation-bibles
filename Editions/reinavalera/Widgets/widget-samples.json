@@ -1,0 +1,79 @@
+{
+  "firstLaunch": {
+    "edition": "Reina-Valera 1865",
+    "place": {
+      "chapterTitle": "Génesis 1",
+      "excerpt": "En el principio creó Dios los cielos y la tierra.",
+      "ref": {
+        "book": "GEN",
+        "chapter": 1,
+        "verse": 1
+      },
+      "title": "Génesis 1:1"
+    },
+    "schemaVersion": 1,
+    "theme": "night"
+  },
+  "sample": {
+    "edition": "Reina-Valera 1865",
+    "place": {
+      "chapterTitle": "Salmo 23",
+      "excerpt": "Jehová es mi pastor; no me faltará.",
+      "ref": {
+        "book": "PSA",
+        "chapter": 23,
+        "verse": 1
+      },
+      "title": "Salmo 23:1"
+    },
+    "plan": {
+      "dayTitle": "",
+      "finishedReadings": 1373,
+      "id": "mcheyne",
+      "isFinished": false,
+      "isPaused": false,
+      "name": "El calendario de M’Cheyne",
+      "readings": [
+        {
+          "done": true,
+          "start": {
+            "book": "1CH",
+            "chapter": 4,
+            "verse": 1
+          },
+          "title": "1 Crónicas 4"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "REV",
+            "chapter": 9,
+            "verse": 1
+          },
+          "title": "Apocalipsis 9"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "HAG",
+            "chapter": 1,
+            "verse": 1
+          },
+          "title": "Hageo 1"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "JHN",
+            "chapter": 19,
+            "verse": 1
+          },
+          "title": "Juan 19"
+        }
+      ],
+      "totalReadings": 1460
+    },
+    "schemaVersion": 1,
+    "theme": "night"
+  }
+}

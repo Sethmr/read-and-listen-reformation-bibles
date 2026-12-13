@@ -1,12 +1,13 @@
 edition martin: Bible Martin 1744
 source FreBDM1744 sha256 96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628
+supplement 1744/modern.tsv sha256 860464fb62845c6ba31bd681fecf6a377f61d07d7905012758190a986c6ef5b3: 79 chapters, 1921 verses
 
-books 66, chapters 1189, verses 31166, words 780817
-verses changed by cleaning: 18441
+books 66, chapters 1189, verses 31166, words 784078
+verses changed by cleaning: 18373
 hand corrections applied: 93
 psalm titles kept as chapter titles: 0
 taken out by the reader: section heading 1247, text in a chapter-heading slot 54
-text files 5170726 bytes
+text files 5188486 bytes
 
 verse slots the source leaves empty (left out; the numbers skip): 4
   PSA 69:37

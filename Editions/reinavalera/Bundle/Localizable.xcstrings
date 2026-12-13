@@ -1,12 +1,52 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ has %lld chapters.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tiene %lld capítulos."
+          }
+        }
+      }
+    },
+    "%@ has one chapter.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tiene un solo capítulo."
+          }
+        }
+      }
+    },
     "%@ highlight": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Resaltado %@"
+          }
+        }
+      }
+    },
+    "%@ is %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ocupa %@."
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ de %@"
           }
         }
       }
@@ -71,6 +111,36 @@
         }
       }
     },
+    "%@, read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, leída"
+          }
+        }
+      }
+    },
+    "%@, verse %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, versículo %lld"
+          }
+        }
+      }
+    },
+    "%@, verse %lld, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, versículo %lld, %@"
+          }
+        }
+      }
+    },
     "%lld days": {
       "localizations": {
         "es": {
@@ -131,12 +201,32 @@
         }
       }
     },
+    "%lld percent of the plan read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld por ciento del plan leído"
+          }
+        }
+      }
+    },
     "%lld percent through the book": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Al %lld por ciento del libro"
+          }
+        }
+      }
+    },
+    "%lld percent, %@ of %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld por ciento, %@ de %@"
           }
         }
       }
@@ -201,12 +291,42 @@
         }
       }
     },
+    "A notice on this device at this time, naming today's reading in your plan, or where you are reading. On the days it comes, it takes the place of a plan's daily reminder. None comes on a day you have already finished a plan reading.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un aviso en este dispositivo a esta hora, con la lectura de hoy de su plan, o por dónde va leyendo. Los días en que llega, sustituye al recordatorio diario de los planes. No llega ningún aviso el día en que ya haya terminado una lectura de un plan."
+          }
+        }
+      }
+    },
     "A notice on this device at this time, naming your next readings. None comes on a day you have already read in this plan.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Un aviso en este dispositivo a esta hora, con sus próximas lecturas. No llega ningún aviso el día en que ya haya leído en este plan."
+          }
+        }
+      }
+    },
+    "A verse each day, from the list the verse notifications draw on.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un versículo cada día, de la lista que usan las notificaciones de versículos."
+          }
+        }
+      }
+    },
+    "A verse on this device: from a list of well-known verses, none repeated until all have come, or from anywhere in the Bible. Tap it to open the verse.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un versículo en este dispositivo: de una lista de versículos conocidos, sin repetir ninguno hasta que hayan llegado todos, o de cualquier parte de la Biblia. Tóquelo para abrir el versículo."
           }
         }
       }
@@ -231,6 +351,56 @@
         }
       }
     },
+    "Add my note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agregar mi nota"
+          }
+        }
+      }
+    },
+    "AirPlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "AirPlay"
+          }
+        }
+      }
+    },
+    "All the books": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los libros"
+          }
+        }
+      }
+    },
+    "Announce each new chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anunciar cada capítulo nuevo"
+          }
+        }
+      }
+    },
+    "Anywhere in the Bible": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De toda la Biblia"
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "es": {
@@ -247,6 +417,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Retroceder un versículo"
+          }
+        }
+      }
+    },
+    "Back to the Reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Volver a la lectura"
           }
         }
       }
@@ -291,6 +471,26 @@
         }
       }
     },
+    "Book": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Libro"
+          }
+        }
+      }
+    },
+    "Bookmark removed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcador quitado"
+          }
+        }
+      }
+    },
     "Bookmarked": {
       "localizations": {
         "es": {
@@ -331,6 +531,26 @@
         }
       }
     },
+    "Books on this device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Libros en este dispositivo"
+          }
+        }
+      }
+    },
+    "Books…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Libros…"
+          }
+        }
+      }
+    },
     "Build %@": {
       "localizations": {
         "es": {
@@ -357,6 +577,46 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No se puede escuchar"
+          }
+        }
+      }
+    },
+    "Carries on reading aloud where you stopped listening.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sigue leyendo en voz alta donde dejó de escuchar."
+          }
+        }
+      }
+    },
+    "Carry on from %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siga leyendo desde %@."
+          }
+        }
+      }
+    },
+    "Cast the screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar pantalla"
+          }
+        }
+      }
+    },
+    "Chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo"
           }
         }
       }
@@ -391,6 +651,26 @@
         }
       }
     },
+    "Chapters": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulos"
+          }
+        }
+      }
+    },
+    "Chapters of %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulos de %@"
+          }
+        }
+      }
+    },
     "Check the spelling or try other words.": {
       "localizations": {
         "es": {
@@ -401,12 +681,52 @@
         }
       }
     },
+    "Choose a book": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elija un libro"
+          }
+        }
+      }
+    },
+    "Choose a passage": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elija un pasaje"
+          }
+        }
+      }
+    },
+    "Chosen days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Días elegidos"
+          }
+        }
+      }
+    },
     "Clear search": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Borrar búsqueda"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerrar"
           }
         }
       }
@@ -451,6 +771,46 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        }
+      }
+    },
+    "Continue Listening": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seguir escuchando"
+          }
+        }
+      }
+    },
+    "Continue listening": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seguir escuchando"
+          }
+        }
+      }
+    },
+    "Continue listening, %@, verse %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seguir escuchando, %@, versículo %lld"
+          }
+        }
+      }
+    },
     "Controls hidden": {
       "localizations": {
         "es": {
@@ -467,6 +827,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Controles visibles"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Copiado"
           }
         }
       }
@@ -507,6 +877,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Día %lld"
+          }
+        }
+      }
+    },
+    "Days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Días"
           }
         }
       }
@@ -571,6 +951,56 @@
         }
       }
     },
+    "Download %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargar %@"
+          }
+        }
+      }
+    },
+    "Download as needed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargar según haga falta"
+          }
+        }
+      }
+    },
+    "Download narration (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargar narración (%@)"
+          }
+        }
+      }
+    },
+    "Download the narration in the app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargue la narración en la aplicación."
+          }
+        }
+      }
+    },
+    "Download the rest (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargar el resto (%@)"
+          }
+        }
+      }
+    },
     "Edit your note": {
       "localizations": {
         "es": {
@@ -591,6 +1021,26 @@
         }
       }
     },
+    "Every %lld hours": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cada %lld horas"
+          }
+        }
+      }
+    },
+    "Every %lld minutes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cada %lld minutos"
+          }
+        }
+      }
+    },
     "Every day": {
       "localizations": {
         "es": {
@@ -601,12 +1051,42 @@
         }
       }
     },
+    "Every day, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los días, %@"
+          }
+        }
+      }
+    },
+    "Every hour": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cada hora"
+          }
+        }
+      }
+    },
     "Every reading ticked in this plan is cleared.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Se borran todas las lecturas marcadas en este plan."
+          }
+        }
+      }
+    },
+    "Faster": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más rápido"
           }
         }
       }
@@ -661,6 +1141,16 @@
         }
       }
     },
+    "Forward": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avanzar"
+          }
+        }
+      }
+    },
     "Forward one verse": {
       "localizations": {
         "es": {
@@ -671,12 +1161,52 @@
         }
       }
     },
+    "From": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desde"
+          }
+        }
+      }
+    },
     "From Genesis to Revelation, a few chapters a day.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "De Génesis a Apocalipsis, unos capítulos al día."
+          }
+        }
+      }
+    },
+    "From a chosen list": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De una lista seleccionada"
+          }
+        }
+      }
+    },
+    "Getting the narration of %@…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descargando la narración de %@…"
+          }
+        }
+      }
+    },
+    "Go": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ir"
           }
         }
       }
@@ -701,12 +1231,32 @@
         }
       }
     },
+    "Google Play is waiting for your yes before it downloads the narration.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Google Play espera su confirmación antes de descargar la narración."
+          }
+        }
+      }
+    },
     "Green": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Verde"
+          }
+        }
+      }
+    },
+    "Hear the whole Bible read aloud": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuche toda la Biblia leída en voz alta"
           }
         }
       }
@@ -721,6 +1271,26 @@
         }
       }
     },
+    "Highlight %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resaltar en %@"
+          }
+        }
+      }
+    },
+    "Highlight removed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resaltado quitado"
+          }
+        }
+      }
+    },
     "Highlights": {
       "localizations": {
         "es": {
@@ -731,22 +1301,42 @@
         }
       }
     },
-    "If you use iCloud, your bookmarks, highlights and notes are kept in your own iCloud, so a new device gets them back. Manu Games cannot read them.": {
+    "Home": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Si usa iCloud, sus marcadores, resaltados y notas se guardan en su propio iCloud, así que un dispositivo nuevo los recupera. Manu Games no puede leerlos."
+            "value": "Inicio"
           }
         }
       }
     },
-    "If you use iCloud, your bookmarks, highlights and notes are kept there and come back when the app is installed again.": {
+    "How often": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Si usa iCloud, sus marcadores, resaltados y notas se guardan allí y vuelven cuando se instala de nuevo la aplicación."
+            "value": "Frecuencia"
+          }
+        }
+      }
+    },
+    "If you use iCloud, your bookmarks, highlights, notes and reading plans are kept in your own iCloud, so a new device gets them back. Manu Games cannot read them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si usa iCloud, sus marcadores, resaltados, notas y planes de lectura se guardan en su propio iCloud, así que un dispositivo nuevo los recupera. Manu Games no puede leerlos."
+          }
+        }
+      }
+    },
+    "If you use iCloud, your bookmarks, highlights, notes and reading plans are kept there and come back when the app is installed again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si usa iCloud, sus marcadores, resaltados, notas y planes de lectura se guardan allí y vuelven cuando se instala de nuevo la aplicación."
           }
         }
       }
@@ -757,6 +1347,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "En el principio creó Dios los cielos y la tierra."
+          }
+        }
+      }
+    },
+    "Interval": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Intervalo"
           }
         }
       }
@@ -781,12 +1381,42 @@
         }
       }
     },
+    "Large": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grande"
+          }
+        }
+      }
+    },
+    "Larger": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más grande"
+          }
+        }
+      }
+    },
     "Larger text": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Texto más grande"
+          }
+        }
+      }
+    },
+    "Largest": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Muy grande"
           }
         }
       }
@@ -841,6 +1471,46 @@
         }
       }
     },
+    "Listen on iPhone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar en el iPhone"
+          }
+        }
+      }
+    },
+    "Listen on this device?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Escuchar en este dispositivo?"
+          }
+        }
+      }
+    },
+    "Listen to these readings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar estas lecturas"
+          }
+        }
+      }
+    },
+    "Listen, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar, %@"
+          }
+        }
+      }
+    },
     "Listening could not start here.": {
       "localizations": {
         "es": {
@@ -857,6 +1527,26 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "La narración no está disponible."
+          }
+        }
+      }
+    },
+    "Listening with TalkBack": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar con TalkBack"
+          }
+        }
+      }
+    },
+    "Listening with VoiceOver": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escuchar con VoiceOver"
           }
         }
       }
@@ -907,6 +1597,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Mateo, Marcos, Lucas y Juan en un mes."
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mediano"
           }
         }
       }
@@ -971,6 +1671,26 @@
         }
       }
     },
+    "Narration": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Narración"
+          }
+        }
+      }
+    },
+    "Narration download": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Descarga de la narración"
+          }
+        }
+      }
+    },
     "New Testament": {
       "localizations": {
         "es": {
@@ -991,12 +1711,52 @@
         }
       }
     },
+    "Next": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siguiente"
+          }
+        }
+      }
+    },
+    "Next Chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo siguiente"
+          }
+        }
+      }
+    },
+    "Next Verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo siguiente"
+          }
+        }
+      }
+    },
     "Next chapter": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Capítulo siguiente"
+          }
+        }
+      }
+    },
+    "Next verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo siguiente"
           }
         }
       }
@@ -1061,12 +1821,62 @@
         }
       }
     },
+    "Normal Speed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad normal"
+          }
+        }
+      }
+    },
     "Not bookmarked": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Sin marcador"
+          }
+        }
+      }
+    },
+    "Not downloaded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No descargada"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Not read yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no leída"
+          }
+        }
+      }
+    },
+    "Now Playing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora suena"
           }
         }
       }
@@ -1091,12 +1901,72 @@
         }
       }
     },
+    "Offers to download the narration.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ofrece descargar la narración."
+          }
+        }
+      }
+    },
     "Old Testament": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Antiguo Testamento"
+          }
+        }
+      }
+    },
+    "On Android TV or Google TV, the app can also be installed on the TV itself, with its own read-along.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En Android TV o Google TV, la aplicación también se puede instalar en el propio televisor, donde se escucha la narración siguiendo el texto."
+          }
+        }
+      }
+    },
+    "On this device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En este dispositivo"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir"
+          }
+        }
+      }
+    },
+    "Open ${book} ${chapter}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir ${book} ${chapter}"
+          }
+        }
+      }
+    },
+    "Open %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir %@"
           }
         }
       }
@@ -1121,6 +1991,26 @@
         }
       }
     },
+    "Open Today's Reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir la lectura de hoy"
+          }
+        }
+      }
+    },
+    "Open a Passage": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir un pasaje"
+          }
+        }
+      }
+    },
     "Open readings": {
       "localizations": {
         "es": {
@@ -1131,12 +2021,42 @@
         }
       }
     },
+    "Open the app on your iPhone once, and your place shows here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abra la aplicación una vez en su iPhone y aquí aparecerá por dónde va leyendo."
+          }
+        }
+      }
+    },
     "Opens Books, to choose a book and chapter": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Abre Libros, para elegir un libro y un capítulo"
+          }
+        }
+      }
+    },
+    "Opens a book of the Bible at a chapter.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre un libro de la Biblia en el capítulo que elija."
+          }
+        }
+      }
+    },
+    "Opens the next reading of the plan you are following.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la próxima lectura del plan que está siguiendo."
           }
         }
       }
@@ -1157,6 +2077,26 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Orden"
+          }
+        }
+      }
+    },
+    "Pace": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ritmo"
+          }
+        }
+      }
+    },
+    "Pace: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ritmo: %@"
           }
         }
       }
@@ -1211,6 +2151,16 @@
         }
       }
     },
+    "Pick a book and a chapter to hear it read.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elija un libro y un capítulo para escuchar su lectura."
+          }
+        }
+      }
+    },
     "Plan finished": {
       "localizations": {
         "es": {
@@ -1241,12 +2191,52 @@
         }
       }
     },
+    "Play on another device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproducir en otro dispositivo"
+          }
+        }
+      }
+    },
+    "Player": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproductor"
+          }
+        }
+      }
+    },
     "Playing": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Reproduciendo"
+          }
+        }
+      }
+    },
+    "Plays on your iPhone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inicia la reproducción en su iPhone"
+          }
+        }
+      }
+    },
+    "Plays the narration on a speaker or a TV.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproduce la narración en un altavoz o un televisor."
           }
         }
       }
@@ -1281,6 +2271,36 @@
         }
       }
     },
+    "Previous": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anterior"
+          }
+        }
+      }
+    },
+    "Previous Chapter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Capítulo anterior"
+          }
+        }
+      }
+    },
+    "Previous Verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo anterior"
+          }
+        }
+      }
+    },
     "Previous chapter": {
       "localizations": {
         "es": {
@@ -1291,12 +2311,52 @@
         }
       }
     },
+    "Previous verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo anterior"
+          }
+        }
+      }
+    },
     "Psalms and Proverbs in a month": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Salmos y Proverbios en un mes"
+          }
+        }
+      }
+    },
+    "Read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leída"
+          }
+        }
+      }
+    },
+    "Read aloud, word by word": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leída en voz alta, palabra por palabra"
+          }
+        }
+      }
+    },
+    "Read today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leída hoy"
           }
         }
       }
@@ -1317,6 +2377,36 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Leyendo %@"
+          }
+        }
+      }
+    },
+    "Reading Plans…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Planes de lectura…"
+          }
+        }
+      }
+    },
+    "Reading Settings…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones de lectura…"
+          }
+        }
+      }
+    },
+    "Reading needs no download.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La lectura no necesita ninguna descarga."
           }
         }
       }
@@ -1351,12 +2441,32 @@
         }
       }
     },
+    "Reading works without it. A Wi-Fi connection is best for a download this size. You can also download it later in Reading settings, or by pressing Listen.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La lectura funciona sin ella. Para una descarga de este tamaño conviene una conexión Wi-Fi. También puede descargarla más tarde en Opciones de lectura o tocando Escuchar."
+          }
+        }
+      }
+    },
     "Relaxed": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Amplio"
+          }
+        }
+      }
+    },
+    "Remind me to read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recordarme que lea"
           }
         }
       }
@@ -1397,6 +2507,36 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Quitar resaltado"
+          }
+        }
+      }
+    },
+    "Remove narration": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar narración"
+          }
+        }
+      }
+    },
+    "Remove the narration from this device?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Quitar la narración de este dispositivo?"
+          }
+        }
+      }
+    },
+    "Repeat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repetir"
           }
         }
       }
@@ -1451,6 +2591,16 @@
         }
       }
     },
+    "Saved…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardados…"
+          }
+        }
+      }
+    },
     "Search": {
       "localizations": {
         "es": {
@@ -1501,12 +2651,42 @@
         }
       }
     },
+    "Search…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar…"
+          }
+        }
+      }
+    },
     "Selected": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Seleccionado"
+          }
+        }
+      }
+    },
+    "Send me a verse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviarme un versículo"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones"
           }
         }
       }
@@ -1551,6 +2731,36 @@
         }
       }
     },
+    "Show on a TV": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar en un televisor"
+          }
+        }
+      }
+    },
+    "Show the controls": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar los controles"
+          }
+        }
+      }
+    },
+    "Showing on %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrando en %@"
+          }
+        }
+      }
+    },
     "Size %lld": {
       "localizations": {
         "es": {
@@ -1577,6 +2787,16 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Temporizador: %@"
+          }
+        }
+      }
+    },
+    "Slower": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más lento"
           }
         }
       }
@@ -1681,6 +2901,26 @@
         }
       }
     },
+    "Stop Listening": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dejar de escuchar"
+          }
+        }
+      }
+    },
+    "Stop downloading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Detener la descarga"
+          }
+        }
+      }
+    },
     "Stop following": {
       "localizations": {
         "es": {
@@ -1701,6 +2941,36 @@
         }
       }
     },
+    "Study reminder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recordatorio de estudio"
+          }
+        }
+      }
+    },
+    "Swipe up or down to move by verse.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deslice hacia arriba o hacia abajo para avanzar o retroceder un versículo."
+          }
+        }
+      }
+    },
+    "TalkBack says the name of each new chapter as the voice reaches it. Nothing else is said over the voice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TalkBack dice el nombre de cada capítulo nuevo cuando la voz llega a él. No se dice nada más por encima de la voz."
+          }
+        }
+      }
+    },
     "Tap the middle of the page to hide or show the controls.": {
       "localizations": {
         "es": {
@@ -1711,12 +2981,42 @@
         }
       }
     },
+    "Text size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tamaño del texto"
+          }
+        }
+      }
+    },
+    "Text size: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tamaño del texto: %@"
+          }
+        }
+      }
+    },
     "The Bible text could not be opened.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "No se pudo abrir el texto de la Biblia."
+          }
+        }
+      }
+    },
+    "The Bible text could not be opened. Close the app and open it again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo abrir el texto de la Biblia. Cierre la aplicación y vuelva a abrirla."
           }
         }
       }
@@ -1761,6 +3061,26 @@
         }
       }
     },
+    "The download stopped because there is no internet connection. It will carry on when you try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La descarga se detuvo porque no hay conexión a internet. Continuará cuando lo intente de nuevo."
+          }
+        }
+      }
+    },
+    "The download stopped. Try again in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La descarga se detuvo. Inténtelo de nuevo en un momento."
+          }
+        }
+      }
+    },
     "The first days": {
       "localizations": {
         "es": {
@@ -1791,12 +3111,122 @@
         }
       }
     },
+    "The narration could not be downloaded just now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo descargar la narración en este momento."
+          }
+        }
+      }
+    },
+    "The narration downloads once and stays on this device. Reading never needs it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración se descarga una sola vez y se queda en este dispositivo. La lectura nunca la necesita."
+          }
+        }
+      }
+    },
+    "The narration downloads through Google Play, which this copy of the app cannot use. Install the app from Google Play to download it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración se descarga a través de Google Play, que esta copia de la aplicación no puede usar. Instale la aplicación desde Google Play para descargarla."
+          }
+        }
+      }
+    },
+    "The narration is a separate download of %@. It downloads in the background and stays on this device, so afterwards it plays with no internet connection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración es una descarga aparte de %@. Se descarga en segundo plano y se queda en este dispositivo, así que después se reproduce sin conexión a internet."
+          }
+        }
+      }
+    },
     "The narration is a synthetic voice, not a person reading.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "La narración es una voz sintética, no una persona leyendo."
+          }
+        }
+      }
+    },
+    "The narration is downloading. The book you were reading comes first, and each book can be played as soon as it arrives.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración se está descargando. Primero se descarga el libro que estaba leyendo, y cada libro podrá escucharse en cuanto llegue."
+          }
+        }
+      }
+    },
+    "The narration is downloading. The testament you were reading comes first, and it can be played as soon as it arrives.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración se está descargando. Primero se descarga el Testamento que estaba leyendo, y podrá escucharlo en cuanto llegue."
+          }
+        }
+      }
+    },
+    "The narration is on this device. Press Listen on any page.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración está en este dispositivo. Toque Escuchar en cualquier página."
+          }
+        }
+      }
+    },
+    "The narration needs an internet connection to download.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración necesita conexión a internet para descargarse."
+          }
+        }
+      }
+    },
+    "The narration of each book is downloaded from the App Store when you choose it. Books you have not listened to lately are removed again, so the narration never takes more than about %@ here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración de cada libro se descarga del App Store cuando usted lo elige. Los libros que no ha escuchado últimamente se vuelven a quitar, así que la narración nunca ocupa más de unos %@ en este dispositivo."
+          }
+        }
+      }
+    },
+    "The narration of this book has not been downloaded yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración de este libro aún no se ha descargado."
+          }
+        }
+      }
+    },
+    "The narration, more than %lld hours of audio, is a separate download of %@. It downloads in the background and stays on this device, so afterwards it plays with no internet connection.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La narración, más de %lld horas de audio, es una descarga aparte de %@. Se descarga en segundo plano y se queda en este dispositivo, así que después se reproduce sin conexión a internet."
           }
         }
       }
@@ -1831,6 +3261,16 @@
         }
       }
     },
+    "Theme": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tema"
+          }
+        }
+      }
+    },
     "There is no recording for this chapter.": {
       "localizations": {
         "es": {
@@ -1847,6 +3287,26 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No hay horario que cumplir. El plan cuenta las lecturas que usted termina, leyendo o escuchando, cuando las haga."
+          }
+        }
+      }
+    },
+    "There is not enough free space. Free up %@ and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay suficiente espacio libre. Libere %@ e inténtelo de nuevo."
+          }
+        }
+      }
+    },
+    "There is not enough space on this device for the narration of this book.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay suficiente espacio en este dispositivo para la narración de este libro."
           }
         }
       }
@@ -1871,6 +3331,16 @@
         }
       }
     },
+    "This frees %@. You can download it again at any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esto libera %@. Puede descargarla de nuevo cuando quiera."
+          }
+        }
+      }
+    },
     "This plan is not in this version of the app.": {
       "localizations": {
         "es": {
@@ -1881,12 +3351,112 @@
         }
       }
     },
+    "This update made the app smaller by moving the narration into a separate download of %@. Download it again to keep listening.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta actualización redujo el tamaño de la aplicación al pasar la narración a una descarga aparte de %@. Descárguela de nuevo para seguir escuchando."
+          }
+        }
+      }
+    },
+    "Through the day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A lo largo del día"
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Hora"
+          }
+        }
+      }
+    },
+    "Time to read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hora de leer"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hoy"
+          }
+        }
+      }
+    },
+    "Today's Reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lectura de hoy"
+          }
+        }
+      }
+    },
+    "Today's reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lectura de hoy"
+          }
+        }
+      }
+    },
+    "Today’s reading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lectura de hoy"
+          }
+        }
+      }
+    },
+    "Today’s readings of the plan you follow, as your iPhone last sent them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Las lecturas de hoy del plan que sigue, según lo último que envió su iPhone."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Turns the page to the verse being read. Swipe up or down to move by verse.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pasa a la página del versículo que se está leyendo. Deslice hacia arriba o hacia abajo para avanzar o retroceder un versículo."
           }
         }
       }
@@ -1921,6 +3491,26 @@
         }
       }
     },
+    "Until": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hasta"
+          }
+        }
+      }
+    },
+    "Use mobile data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usar datos móviles"
+          }
+        }
+      }
+    },
     "Verse": {
       "localizations": {
         "es": {
@@ -1951,12 +3541,32 @@
         }
       }
     },
+    "Verse notifications": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Notificaciones de versículos"
+          }
+        }
+      }
+    },
     "Verse numbers": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "needs_review",
             "value": "Números de versículo"
+          }
+        }
+      }
+    },
+    "Verse of the day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versículo del día"
           }
         }
       }
@@ -2011,6 +3621,56 @@
         }
       }
     },
+    "VoiceOver says the name of each new chapter as the voice reaches it. Nothing else is said over the voice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "VoiceOver dice el nombre de cada capítulo nuevo cuando la voz llega a él. No se dice nada más por encima de la voz."
+          }
+        }
+      }
+    },
+    "Waiting for Wi-Fi. The download carries on by itself once this device is on Wi-Fi.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esperando conexión Wi-Fi. La descarga continuará sola cuando este dispositivo se conecte a una red Wi-Fi."
+          }
+        }
+      }
+    },
+    "Which book?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Qué libro?"
+          }
+        }
+      }
+    },
+    "Which chapter?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Qué capítulo?"
+          }
+        }
+      }
+    },
+    "With a cable (USB-C or HDMI), the TV shows the chapter in large type with the spoken word marked, and the phone stays the remote. Without one, mirror the phone's screen: open Quick Settings and tap Screen Cast (on some phones Smart View or Screen mirroring), then choose the TV. To send only the sound to a speaker or headphones, use Play on another device.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Con un cable (USB-C o HDMI), el televisor muestra el capítulo en letra grande, con la palabra pronunciada marcada, y el teléfono hace de control remoto. Sin cable, duplique la pantalla del teléfono: abra Ajustes rápidos y toque Enviar pantalla (en algunos teléfonos, Smart View o Duplicar pantalla) y luego elija el televisor. Para enviar solo el sonido a un altavoz o a unos auriculares, use Reproducir en otro dispositivo."
+          }
+        }
+      }
+    },
     "Words, or a reference like jn 3:16": {
       "localizations": {
         "es": {
@@ -2037,6 +3697,26 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Amarillo"
+          }
+        }
+      }
+    },
+    "Your iPhone could not be reached. Open the app there and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo conectar con su iPhone. Abra la aplicación en el iPhone e inténtelo de nuevo."
+          }
+        }
+      }
+    },
+    "Your next reading plan reading, or where you are reading, with a button to listen.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La próxima lectura de su plan de lectura, o por dónde va leyendo, con un botón para escuchar."
           }
         }
       }
@@ -2077,6 +3757,36 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "resaltado en %@"
+          }
+        }
+      }
+    },
+    "paused": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "en pausa"
+          }
+        }
+      }
+    },
+    "playing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "reproduciendo"
+          }
+        }
+      }
+    },
+    "the other screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "la otra pantalla"
           }
         }
       }

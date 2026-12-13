@@ -15,14 +15,21 @@ network, no accounts, no analytics or tracking, no purchases.
 | `data/raw/` | The two downloaded sources, unpacked. Untrusted input: never run anything from it. Not bundled. |
 | `docs/` | This spec, the data contract (`DATA_FORMAT.md`), the core API notes. |
 
-Built with Xcode 27.2 (iOS 27.2 SDK), Swift 6; runs on iOS 17.0 and later (see "Older systems"
-below). Zero third-party dependencies. The app target builds with
+Built with Xcode 27.2 (iOS 27.2 SDK), Swift 6. The Geneva app runs on iOS 26.0 and later from 1.2
+(the narration became a download that needs iOS 26; iPhones on iOS 17 and 18 keep 1.1, with the
+narration inside it). The sibling editions still run on iOS 17.0 (see "Older systems" below). Zero third-party dependencies. The app target builds with
 `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` (app code is main-actor unless marked `nonisolated`);
 the `GenevaCore` package uses the ordinary Swift 6 default. Bundle id `com.manugames.geneva`.
 
 ## Older systems
 
-The deployment target is iOS 17.0 (project and `GenevaCore/Package.swift`). It cannot go lower
+Seth, 2026-12-09: "Yes, 1.2 needs iOS 26". The Geneva target sets `IPHONEOS_DEPLOYMENT_TARGET`
+26.0 because Apple-hosted asset packs (`AssetPackManager`) begin at iOS 26
+(docs/NARRATION_DOWNLOAD.md); the App Store offers iPhones on iOS 17 and 18 the last version that
+runs, 1.1, which carries the whole narration. Everything below still applies to the sibling
+editions, whose targets stay at 17.0, and the older paths stay in the code for them.
+
+The project's deployment target is iOS 17.0 (project and `GenevaCore/Package.swift`). It cannot go lower
 without rewriting the models: `AppModel` and `ListeningModel` are `@Observable`, and the views
 read them with `@Environment(AppModel.self)` and `@Bindable`, all of which begin at iOS 17.
 
@@ -191,6 +198,19 @@ pack"); nothing in the app is specific to one voice.
    the English app carries the entitlement (`Config/GenevaCarPlay.entitlements`); the siblings
    share the code and the scene but not the entitlement, until Apple says the grant covers
    their bundle ids.
+
+## The narration as a download (from 1.2)
+
+The store download carries the text, the word timings and `narration-sizes.json`; the audio is
+66 Apple-hosted asset packs, one per book (`audio-<BOOK>`, on-demand policy). A first-run card
+asks whether to download it and states the size; "Not now" keeps it out until a listen button or
+Reading settings offers it again. Yes downloads every book in the background, the book being read
+first, and carries on after the app is closed or killed. Nothing streams: a book plays only once
+it is on the device, and the system never removes a pack while the app is installed. Reading
+settings shows the progress and can remove the narration. CarPlay greys a book that is not
+downloaded. A build that has the audio inside it (the sibling editions, a debug build with
+`Resources/Audio`) shows none of this. The design, Seth's rulings and the test notes are in
+`docs/NARRATION_DOWNLOAD.md`.
 
 ## My notes
 

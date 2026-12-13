@@ -45,6 +45,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -60,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.manugames.geneva.R
+import com.manugames.geneva.audio.OutputSwitcher
 import com.manugames.geneva.core.AppModel
 import com.manugames.geneva.core.ListeningModel
 import com.manugames.geneva.core.SleepTimer
@@ -166,8 +180,7 @@ private fun TopBar(model: AppModel, handle: ReaderHandle, open: (Route) -> Unit)
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false))
+                    FitText(title, MaterialTheme.typography.titleMedium, palette.text, Modifier.weight(1f, fill = false))
                     Icon(Icons.ExpandMore, contentDescription = null, tint = palette.secondary, modifier = Modifier.padding(start = 4.dp).size(20.dp))
                 }
             }
@@ -218,13 +231,23 @@ private fun ListenButton(model: AppModel, handle: ReaderHandle) {
     val listening = model.listening
     var problem by remember { mutableStateOf<String?>(null) }
     val playing = listening.isActive && listening.isPlaying
-    val canUse = listening.isActive || listening.canListen(model.position)
+    // A book whose narration is not downloaded yet keeps the button lit: pressing it offers the
+    // download (docs/NARRATION_DOWNLOAD.md).
+    val offersDownload = !listening.isActive && model.needsNarrationDownload(model.position)
+    val canUse = listening.isActive || offersDownload || listening.canListen(model.position)
     IconControl(
         if (playing) Icons.Pause else Icons.Play,
         if (listening.isActive) (if (playing) str(R.string.pause) else str(R.string.play)) else str(R.string.listen),
-        enabled = canUse, state = if (canUse) null else str(R.string.no_recording_for_chapter),
+        enabled = canUse,
+        state = when {
+            offersDownload -> str(R.string.offers_narration_download)
+            canUse -> null
+            else -> str(R.string.no_recording_for_chapter)
+        },
     ) {
-        if (listening.isActive) {
+        if (offersDownload) {
+            model.narration.offer()
+        } else if (listening.isActive) {
             listening.togglePlay()
         } else if (!startListening(model, handle)) {
             problem = listening.problem?.label ?: str(R.string.listening_could_not_start)
@@ -298,6 +321,7 @@ private fun sleepText(listening: ListeningModel, nowMs: Long): String = when (va
 @Composable
 fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifier = Modifier) {
     val palette = LocalPalette.current
+    val context = LocalContext.current
     val listening = model.listening
     // The minutes left on a timed sleep timer, kept fresh while the bar shows.
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -318,7 +342,7 @@ fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifie
             .height(PlayerBarHeight),
         contentAlignment = Alignment.Center,
     ) {
-        val full = maxWidth >= HitSize * 7 + 110.dp
+        val full = maxWidth >= HitSize * 8 + 110.dp
         val narrow = maxWidth < HitSize * 6 + 76.dp
         val verse = listening.currentVerse
         val armed = listening.sleepTimer != SleepTimer.Off
@@ -331,7 +355,7 @@ fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifie
                     state = if (listening.isPlaying) str(R.string.playing) else listening.problem?.label ?: str(R.string.paused),
                 ) { listening.togglePlay() }
                 IconControl(Icons.Next, str(R.string.forward_one_verse)) { listening.skipVerse(1) }
-                Box(Modifier.weight(1f).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(1f).padding(horizontal = 4.dp).then(playerSemantics(model, openMyNote, now)), contentAlignment = Alignment.Center) {
                     val problem = listening.problem
                     when {
                         listening.isActive && !listening.following -> Row(
@@ -355,11 +379,9 @@ fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifie
                             problem.label, color = palette.secondary, style = MaterialTheme.typography.bodySmall,
                             maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
                         )
-                        else -> Text(
-                            verse?.let { model.format(it, short = !full) } ?: "",
-                            color = palette.secondary, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.semantics { verse?.let { contentDescription = str(R.string.reading_ref, model.format(it)) } },
+                        else -> FitText(
+                            verse?.let { model.format(it, short = !full) } ?: "", MaterialTheme.typography.bodyMedium, palette.secondary,
+                            dropWhenCut = true, modifier = Modifier.semantics { verse?.let { contentDescription = str(R.string.reading_ref, model.format(it)) } },
                         )
                     }
                 }
@@ -370,6 +392,7 @@ fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifie
                     MenuButton(label = str(R.string.sleep_timer), state = sleepText(listening, now), face = {
                         Icon(Icons.Moon, contentDescription = null, tint = if (armed) palette.accent else palette.text, modifier = Modifier.size(24.dp))
                     }) { close -> SleepChoices(listening, now, close) }
+                    IconControl(Icons.Speaker, str(R.string.play_on_device)) { OutputSwitcher.show(context) }
                 }
                 if (!narrow) NoteButton(model, verse, openMyNote)
                 if (!full) {
@@ -393,9 +416,79 @@ fun PlayerBar(model: AppModel, openMyNote: (VerseRef) -> Unit, modifier: Modifie
                         HorizontalDivider(color = palette.rule)
                         MenuHeading(str(R.string.sleep_timer))
                         SleepChoices(listening, now, close)
+                        HorizontalDivider(color = palette.rule)
+                        DropdownMenuItem(
+                            text = { Text(str(R.string.play_on_device)) }, leadingIcon = { Icon(Icons.Speaker, contentDescription = null) },
+                            onClick = { close(); OutputSwitcher.show(context) },
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * TalkBack reads the middle of the player bar as one adjustable control, as VoiceOver does on iOS
+ * (docs/ACCESSIBILITY-ANDROID.md): "Player", its value where the voice is ("Genesis 1, verse 3,
+ * playing", or what went wrong); swiping up or down (or the volume keys) moves a verse forward or
+ * back; its actions play or pause, change chapter, speed or sleep timer, open my note and close
+ * the player. While the page is not following the voice, a double tap turns back to the reading.
+ * The bar's own buttons stay for touch, Switch Access and Voice Access.
+ */
+@Composable
+private fun playerSemantics(model: AppModel, openMyNote: (VerseRef) -> Unit, now: Long): Modifier {
+    val listening = model.listening
+    val view = LocalView.current
+    val verse = listening.currentVerse
+    val count = verse?.let { model.chapter(it.chapterRef)?.verses?.size } ?: 0
+    val value = listening.problem?.label ?: verse?.let {
+        str(R.string.player_value, model.format(it.chapterRef), it.verse, str(if (listening.isPlaying) R.string.playing_lower else R.string.paused_lower))
+    } ?: ""
+    return Modifier.clearAndSetSemantics {
+        contentDescription = str(R.string.player)
+        stateDescription = value
+        if (verse != null && count > 1) {
+            progressBarRangeInfo = ProgressBarRangeInfo(verse.verse.toFloat(), 1f..count.toFloat(), steps = (count - 2).coerceAtLeast(0))
+            setProgress { target ->
+                val delta = target.roundToInt().coerceIn(1, count) - verse.verse
+                if (delta != 0) listening.skipVerse(delta)
+                true
+            }
+        }
+        if (listening.isActive && !listening.following) {
+            onClick(label = str(R.string.back_to_reading)) { listening.returnToReading(); true }
+        }
+        customActions = buildList {
+            add(CustomAccessibilityAction(str(if (listening.isPlaying) R.string.pause else R.string.play)) { listening.togglePlay(); true })
+            add(CustomAccessibilityAction(str(R.string.previous_chapter)) { listening.previousChapter(); true })
+            add(CustomAccessibilityAction(str(R.string.next_chapter)) { listening.nextChapter(); true })
+            val rates = ListeningModel.rates
+            val at = rates.indexOf(listening.rate)
+            rates.getOrNull(at + 1)?.let { faster ->
+                add(CustomAccessibilityAction(str(R.string.faster)) {
+                    listening.chooseRate(faster); announce(view, ListeningModel.rateText(faster)); true
+                })
+            }
+            rates.getOrNull(at - 1)?.let { slower ->
+                add(CustomAccessibilityAction(str(R.string.slower)) {
+                    listening.chooseRate(slower); announce(view, ListeningModel.rateText(slower)); true
+                })
+            }
+            add(CustomAccessibilityAction(str(R.string.sleep_timer)) {
+                // Each press moves on: off, end of chapter, then each length, then off; says the new setting.
+                val minutes = ListeningModel.sleepTimerMinutes
+                when (val timer = listening.sleepTimer) {
+                    SleepTimer.Off -> listening.chooseSleepTimer(SleepTimer.EndOfChapter)
+                    SleepTimer.EndOfChapter -> listening.chooseSleepTimer(minutes.first())
+                    is SleepTimer.Until -> minutes.getOrNull(minutes.indexOf(listening.activeSleepMinutes) + 1)
+                        ?.let { listening.chooseSleepTimer(it) } ?: listening.chooseSleepTimer(SleepTimer.Off)
+                }
+                announce(view, sleepText(listening, System.currentTimeMillis()))
+                true
+            })
+            verse?.let { add(CustomAccessibilityAction(str(R.string.my_note)) { openMyNote(it); true }) }
+            add(CustomAccessibilityAction(str(R.string.close_player)) { listening.stop(); true })
         }
     }
 }
@@ -474,5 +567,28 @@ private fun SleepChoices(listening: ListeningModel, now: Long, close: () -> Unit
     val active = listening.activeSleepMinutes
     for (minutes in ListeningModel.sleepTimerMinutes) {
         CheckedItem(str(R.string.minutes, minutes), checked = active == minutes) { listening.chooseSleepTimer(minutes); close() }
+    }
+}
+
+/**
+ * One line in a bar that has no room for a second: with large text it is made smaller to fit
+ * whole (down to about two thirds), and only past that cut with an ellipsis
+ * (docs/ACCESSIBILITY-ANDROID.md).
+ */
+@Composable
+internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier, dropWhenCut: Boolean = false) {
+    val largest = if (style.fontSize.isSp) style.fontSize else 16.sp
+    @Composable
+    fun Line(m: Modifier) = BasicText(
+        text, m, style = style.copy(color = color), maxLines = 1, overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(minFontSize = largest * 0.66f, maxFontSize = largest, stepSize = 0.5.sp),
+    )
+    if (!dropWhenCut) return Line(modifier)
+    // Where something else already says it (the player's reference: the page and TalkBack do),
+    // nothing is better than "J…".
+    BoxWithConstraints(modifier) {
+        val measurer = rememberTextMeasurer()
+        val width = remember(text, style, largest) { measurer.measure(text, style.copy(fontSize = largest * 0.66f), maxLines = 1).size.width }
+        if (width <= constraints.maxWidth) Line(Modifier)
     }
 }

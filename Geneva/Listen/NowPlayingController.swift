@@ -5,11 +5,18 @@ import UIKit
 /// The lock screen, Control Centre, headphone and CarPlay side of listening.
 final class NowPlayingController {
     private let model: AppModel
+    /// Apple TV: the title names the verse being read ("Psalm 23:4"), skip back and forward move
+    /// a verse (the iPhone keeps next and previous chapter on its lock screen instead), and play
+    /// with no session goes through `start`, which fetches the book's narration first.
+    private let verseByVerse: Bool
+    private let start: (@MainActor (VerseRef) -> Void)?
     private var commandTargets: [(MPRemoteCommand, Any)] = []
     private lazy var artwork: MPMediaItemArtwork? = Self.makeArtwork()
 
-    init(model: AppModel) {
+    init(model: AppModel, verseByVerse: Bool = false, start: (@MainActor (VerseRef) -> Void)? = nil) {
         self.model = model
+        self.verseByVerse = verseByVerse
+        self.start = start
     }
 
     // MARK: Now Playing
@@ -23,10 +30,11 @@ final class NowPlayingController {
             return
         }
         var dict: [String: Any] = [
-            MPMediaItemPropertyTitle: info.title,
+            MPMediaItemPropertyTitle: verseByVerse ? model.format(verse) : info.title,
             // The Bible's own name ("Geneva Bible, 1599"; a sibling app's is its edition's).
             MPMediaItemPropertyArtist: model.store.edition,
-            MPMediaItemPropertyAlbumTitle: model.store.book(verse.book)?.name ?? info.album,
+            // While a plan's day plays, the day ("M'Cheyne's calendar, December 9"); else the book.
+            MPMediaItemPropertyAlbumTitle: info.queueTitle ?? model.store.book(verse.book)?.name ?? info.album,
             MPMediaItemPropertyPlaybackDuration: Double(info.durationMs) / 1000,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: Double(output.currentMs) / 1000,
             MPNowPlayingInfoPropertyPlaybackRate: info.isPlaying ? info.rate : 0,
@@ -34,6 +42,11 @@ final class NowPlayingController {
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
         ]
         if let artwork { dict[MPMediaItemPropertyArtwork] = artwork }
+        // A plan's day: which of its parts this is ("2 of 4" where the system shows it).
+        if let index = info.queueIndex, let count = info.queueCount {
+            dict[MPNowPlayingInfoPropertyPlaybackQueueIndex] = index
+            dict[MPNowPlayingInfoPropertyPlaybackQueueCount] = count
+        }
         center.nowPlayingInfo = dict
         setCommandsEnabled(sessionOpen: true)
     }
@@ -43,11 +56,27 @@ final class NowPlayingController {
     func installCommands() {
         removeCommands()
         let center = MPRemoteCommandCenter.shared()
-        add(center.playCommand) { $0.listening.playOrStart(from: $0.position) }
+        let start = self.start
+        let play: @MainActor (AppModel) -> Void = { model in
+            if let start, !model.listening.isActive {
+                // Carry on where listening stopped if its narration is here, else start afresh.
+                if !model.listening.resume() { start(model.position) }
+            } else {
+                model.listening.playOrStart(from: model.position)
+            }
+        }
+        add(center.playCommand) { play($0) }
         add(center.pauseCommand) { $0.listening.pause() }
         add(center.togglePlayPauseCommand) { model in
-            if model.listening.isPlaying { model.listening.pause() } else { model.listening.playOrStart(from: model.position) }
+            if model.listening.isPlaying { model.listening.pause() } else { play(model) }
         }
+        if verseByVerse {
+            center.skipForwardCommand.preferredIntervals = [1]
+            center.skipBackwardCommand.preferredIntervals = [1]
+            add(center.skipForwardCommand) { $0.listening.skipVerse(1) }
+            add(center.skipBackwardCommand) { $0.listening.skipVerse(-1) }
+        }
+        // In a plan's day these move between its parts (`ListeningModel.nextChapter`).
         add(center.nextTrackCommand) { $0.listening.nextChapter() }
         add(center.previousTrackCommand) { $0.listening.previousChapter() }
         // No skip commands: with them enabled the lock screen shows a seconds-interval skip
@@ -83,14 +112,15 @@ final class NowPlayingController {
     /// Play stays available after the bar is closed so headphones can pick up where it was.
     private func setCommandsEnabled(sessionOpen: Bool) {
         let center = MPRemoteCommandCenter.shared()
-        center.skipForwardCommand.isEnabled = false
-        center.skipBackwardCommand.isEnabled = false
+        center.skipForwardCommand.isEnabled = verseByVerse && sessionOpen
+        center.skipBackwardCommand.isEnabled = verseByVerse && sessionOpen
         center.playCommand.isEnabled = model.listening.isAvailable
         center.togglePlayPauseCommand.isEnabled = model.listening.isAvailable
-        for command in [center.pauseCommand, center.nextTrackCommand, center.previousTrackCommand,
-                        center.changePlaybackPositionCommand] {
+        for command in [center.pauseCommand, center.previousTrackCommand, center.changePlaybackPositionCommand] {
             command.isEnabled = sessionOpen
         }
+        // Greyed after the last part of a plan's day, and in Revelation 22.
+        center.nextTrackCommand.isEnabled = sessionOpen && model.listening.canGoToNext
     }
 
     /// Remote command handlers arrive on the main thread in practice; this does not rely on it.

@@ -43,11 +43,25 @@ public struct ListeningPosition: Codable, Equatable, Sendable {
     /// Time in the verse's track, ms.
     public var ms: Int
     public var rate: Double?
+    /// The plan's day being listened to, so play after a relaunch carries on through it.
+    public var queue: ListeningQueue?
 
-    public init(verse: VerseRef, ms: Int, rate: Double? = nil) {
+    public init(verse: VerseRef, ms: Int, rate: Double? = nil, queue: ListeningQueue? = nil) {
         self.verse = verse
         self.ms = ms
         self.rate = rate
+        self.queue = queue
+    }
+
+    enum CodingKeys: String, CodingKey { case verse, ms, rate, queue }
+
+    /// A queue that does not read (another version's) costs the queue, not the place.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        verse = try c.decode(VerseRef.self, forKey: .verse)
+        ms = try c.decode(Int.self, forKey: .ms)
+        rate = try? c.decodeIfPresent(Double.self, forKey: .rate)
+        queue = (try? c.decodeIfPresent(ListeningQueue.self, forKey: .queue)) ?? nil
     }
 }
 
@@ -58,6 +72,8 @@ public enum ListeningProblem: Equatable, Sendable {
     case noVoice(book: String)
     /// The track's audio file is missing.
     case missingAudio(file: String)
+    /// The book's narration is a download that is not on the device yet.
+    case notDownloaded(book: String)
     /// The player would not start (a call or another app is holding the sound).
     case couldNotPlay
 
@@ -67,6 +83,7 @@ public enum ListeningProblem: Equatable, Sendable {
         case .unavailable: phrase("Listening is not available.")
         case .noVoice: phrase("This book has no recording.")
         case .missingAudio: phrase("The recording for this passage is missing.")
+        case .notDownloaded: phrase("The narration of this book has not been downloaded yet.")
         case .couldNotPlay: phrase("Could not start playing. Try again when other audio has stopped.")
         }
     }
@@ -74,10 +91,15 @@ public enum ListeningProblem: Equatable, Sendable {
 
 /// Lock screen and Control Centre details.
 public struct NowPlayingInfo: Equatable, Sendable {
-    /// "Genesis 1"
+    /// "Genesis 1"; while a plan's day plays, the part being heard ("Psalm 119:1–24").
     public let title: String
     /// "Geneva Bible, 1599"
     public let album: String
+    /// While a plan's day plays: its name ("M'Cheyne's calendar, December 9"), which part is
+    /// being heard (0-based) and how many there are.
+    public var queueTitle: String? = nil
+    public var queueIndex: Int? = nil
+    public var queueCount: Int? = nil
     public let elapsedMs: Int
     public let durationMs: Int
     public let rate: Double
@@ -128,6 +150,10 @@ public final class ListeningModel {
     public private(set) var nowPlayingRevision = 0
     public private(set) var player: (any AudioPlaying)?
     private var chosenSleepMinutes: Int?
+    /// A plan's day being listened to, or nil for ordinary listening. While it is set the
+    /// narration plays its entries one after another, next and previous move between them, and
+    /// it ends, paused, after the last (see `ListeningQueue`).
+    public private(set) var queue: ListeningQueue?
 
     /// Listening can be offered at all: a player is attached and a voice is bundled.
     public var isAvailable: Bool { player != nil && timing.isAvailable }
@@ -139,10 +165,18 @@ public final class ListeningModel {
     /// the second when a session is closed.
     @ObservationIgnored var onChapterHeard: ((ChapterRef) -> Void)?
     @ObservationIgnored var onSessionEnded: (() -> Void)?
+    /// Called with the queue standing on an entry the narration has just played to its end
+    /// (not after a skip or a seek past it). `queue` is still set when it is called.
+    @ObservationIgnored var onQueueEntryHeard: ((ListeningQueue) -> Void)?
     /// Whether the audio file of a track (name without extension) is there to play. The app
     /// sets it beside `attach`, from the same place its player opens files; until then every
     /// file counts as present.
     @ObservationIgnored public var audioFileAvailable: @MainActor (String) -> Bool = { _ in true }
+    /// Whether a book's narration is on the device. The app sets it when the narration is a
+    /// download (`Narration`); a track of a book that is not there fails with `.notDownloaded`.
+    @ObservationIgnored public var bookOnDevice: @MainActor (String) -> Bool = { _ in true }
+    /// Called when listening reached a book that is not downloaded (AppModel offers the download).
+    @ObservationIgnored var onNotDownloaded: ((String) -> Void)?
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private var track: VoiceTrack?
     @ObservationIgnored private var loadedFile: String?
@@ -175,7 +209,8 @@ public final class ListeningModel {
     /// and the audio file of its track is there. Reads the book's timing file the first time
     /// it is asked about a book.
     public func canListen(at ref: VerseRef) -> Bool {
-        guard isAvailable, timing.hasTiming(ref.book), let location = timing.locate(store.resolve(ref)) else {
+        guard isAvailable, timing.hasTiming(ref.book), bookOnDevice(ref.book),
+              let location = timing.locate(store.resolve(ref)) else {
             return false
         }
         return audioFileAvailable(location.file)
@@ -185,17 +220,23 @@ public final class ListeningModel {
     /// rate (a speed chosen with no session open must survive a relaunch too).
     public var savedPosition: ListeningPosition? {
         guard isActive, let verse = currentVerse else {
-            return resumePoint.map { ListeningPosition(verse: $0.verse, ms: $0.ms, rate: rate) }
+            return resumePoint.map { ListeningPosition(verse: $0.verse, ms: $0.ms, rate: rate, queue: $0.queue) }
         }
         let ms = (loadedFile == track?.file ? player?.currentMs : nil) ?? timing.locate(verse).map { seekPoint($0) } ?? 0
-        return ListeningPosition(verse: verse, ms: ms, rate: rate)
+        return ListeningPosition(verse: verse, ms: ms, rate: rate, queue: queue)
     }
 
     public var nowPlaying: NowPlayingInfo? {
         guard isActive, let verse = currentVerse, let track else { return nil }
-        return NowPlayingInfo(title: store.format(verse.chapterRef), album: store.edition,
-                              elapsedMs: player?.currentMs ?? 0, durationMs: track.durationMs,
-                              rate: rate, isPlaying: isPlaying)
+        var info = NowPlayingInfo(title: queue?.current.title ?? store.format(verse.chapterRef), album: store.edition,
+                                  elapsedMs: player?.currentMs ?? 0, durationMs: track.durationMs,
+                                  rate: rate, isPlaying: isPlaying)
+        if let queue {
+            info.queueTitle = queue.title
+            info.queueIndex = queue.index
+            info.queueCount = queue.entries.count
+        }
+        return info
     }
 
     // MARK: Intents
@@ -204,7 +245,10 @@ public final class ListeningModel {
     /// there if a session is already open. Returns false (and sets `problem`) when the verse
     /// cannot be played.
     @discardableResult
-    public func start(at ref: VerseRef) -> Bool { open(at: store.resolve(ref), ms: nil) }
+    public func start(at ref: VerseRef) -> Bool {
+        leaveQueue()
+        return open(at: store.resolve(ref), ms: nil)
+    }
 
     /// As `start(at:)`, but from a word of the verse (0-based, the text split on single
     /// spaces): the play button uses it when the page begins in the middle of a verse, so the
@@ -213,7 +257,54 @@ public final class ListeningModel {
     @discardableResult
     public func start(at ref: VerseRef, word: Int?) -> Bool {
         let verse = store.resolve(ref)
+        leaveQueue()
         return open(at: verse, ms: word.flatMap { $0 > 0 ? timing.wordStartMs(verse, word: $0) : nil })
+    }
+
+    /// Plays a plan's day (`queue`), from the start of `queue.current` or, when `from` is a
+    /// saved place inside that entry, from there. Moves the audio if a session is open. Returns
+    /// false (and sets `problem`) when it cannot play; the queue is then not kept.
+    @discardableResult
+    public func start(queue: ListeningQueue, from saved: ListeningPosition? = nil) -> Bool {
+        var queue = queue
+        var verse = entryStart(queue.current) ?? queue.current.first
+        var ms: Int?
+        if let saved, let i = queue.entryIndex(of: saved.verse), canListen(at: saved.verse) {
+            queue.index = i
+            verse = saved.verse
+            ms = saved.ms
+        }
+        // Prefer a playable part. Offer a download only if none of the remaining parts can play.
+        var missingBook: String?
+        let playable = queue.entries.indices.dropFirst(queue.index).first { index in
+            guard let start = entryStart(queue.entries[index]) else { return false }
+            if canListen(at: start) { return true }
+            if missingBook == nil && !bookOnDevice(start.book) { missingBook = start.book }
+            return false
+        }
+        guard let playable else {
+            if !isAvailable {
+                problem = .unavailable
+            } else if let missingBook {
+                problem = .notDownloaded(book: missingBook)
+                onNotDownloaded?(missingBook)
+            } else {
+                problem = .noVoice(book: queue.current.first.book)
+            }
+            return false
+        }
+        if playable != queue.index {
+            queue.index = playable
+            verse = entryStart(queue.current) ?? queue.current.first
+            ms = nil
+        }
+        let before = self.queue
+        self.queue = queue
+        guard open(at: verse, ms: ms) || isActive else {
+            self.queue = before
+            return false
+        }
+        return isPlaying
     }
 
     /// Play from where it is paused, or, with no session open, from `resumePoint`. Returns
@@ -223,7 +314,10 @@ public final class ListeningModel {
     public func resume() -> Bool {
         guard isActive else {
             guard let point = resumePoint else { return false }
-            return open(at: point.verse, ms: point.ms)
+            queue = point.queue.flatMap { saved in saved.entryIndex(of: point.verse).map(saved.at) }
+            let started = open(at: point.verse, ms: point.ms)
+            if !isActive { queue = nil }
+            return started
         }
         guard let player, let track, let verse = currentVerse else { return false }
         // A timer that ran out while paused would otherwise pause again on the first tick.
@@ -268,6 +362,10 @@ public final class ListeningModel {
     /// restarts it; forward at the last verse does nothing.
     public func skipVerse(_ delta: Int) {
         guard isActive, let current = currentVerse, delta != 0 else { return }
+        if let queue {
+            skipVerseInQueue(queue, from: current, by: delta)
+            return
+        }
         var target = current
         for _ in 0..<abs(delta) {
             guard let next = delta > 0 ? timing.verse(after: target) : timing.verse(before: target) else { break }
@@ -277,16 +375,87 @@ public final class ListeningModel {
         jump(to: target)
     }
 
+    /// Within a plan's day a verse skip stays in it: past the end of a part it goes to the start
+    /// of the next, before the start to the last verse of the one before.
+    private func skipVerseInQueue(_ queue: ListeningQueue, from current: VerseRef, by delta: Int) {
+        var queue = queue
+        var target = current
+        for _ in 0..<abs(delta) {
+            let entry = queue.current
+            if delta > 0 {
+                if let next = timing.verse(after: target), entry.contains(next) {
+                    target = next
+                } else if queue.hasNext {
+                    queue.index += 1
+                    target = entryStart(queue.current) ?? queue.current.first
+                } else {
+                    break
+                }
+            } else {
+                if let previous = timing.verse(before: target), entry.contains(previous) {
+                    target = previous
+                } else if queue.hasPrevious {
+                    queue.index -= 1
+                    target = lastTimedVerse(of: queue.current) ?? queue.current.first
+                } else {
+                    break
+                }
+            }
+        }
+        if target == current, delta > 0 { return }
+        self.queue = queue
+        jump(to: target)
+    }
+
+    /// The last verse of an entry that the voice reads (a verse may have no recording).
+    private func lastTimedVerse(of entry: ListeningQueue.Entry) -> VerseRef? {
+        var verse = entry.last
+        while timing.locate(verse) == nil {
+            guard verse.verse > entry.first.verse else { return nil }
+            verse = VerseRef(book: verse.book, chapter: verse.chapter, verse: verse.verse - 1)
+        }
+        return verse
+    }
+
     /// The first verse of the next chapter (lock screen "next").
     public func nextChapter() {
-        guard isActive, let current = currentVerse, let target = timing.nextChapterStart(after: current) else { return }
+        guard isActive, let current = currentVerse else { return }
+        if var queue {
+            // In a plan's day: the start of its next part; after the last there is nothing.
+            guard queue.hasNext else { return }
+            queue.index += 1
+            self.queue = queue
+            jump(to: entryStart(queue.current) ?? queue.current.first)
+            return
+        }
+        guard let target = timing.nextChapterStart(after: current) else { return }
         jump(to: target)
+    }
+
+    /// Whether `nextChapter()` goes anywhere (the lock screen's next button).
+    public var canGoToNext: Bool {
+        guard isActive, let current = currentVerse else { return false }
+        if let queue { return queue.hasNext }
+        return timing.nextChapterStart(after: current) != nil
     }
 
     /// Back to the start of this chapter, or to the previous chapter when already within
     /// `restartChapterThresholdMs` of its start (lock screen "previous").
     public func previousChapter() {
-        guard isActive, let current = currentVerse, let start = timing.chapterStart(containing: current) else { return }
+        guard isActive, let current = currentVerse else { return }
+        if var queue {
+            // In a plan's day: the start of this part, or of the part before when already at
+            // its start.
+            let start = entryStart(queue.current) ?? queue.current.first
+            if queue.hasPrevious, current == start, let startMs = timing.locate(start)?.startMs,
+               (player?.currentMs ?? 0) - startMs <= Self.restartChapterThresholdMs {
+                queue.index -= 1
+            }
+            self.queue = queue
+            jump(to: entryStart(queue.current) ?? queue.current.first)
+            return
+        }
+        guard let start = timing.chapterStart(containing: current) else { return }
         var target = start
         if current == start, let startMs = timing.locate(start)?.startMs,
            (player?.currentMs ?? 0) - startMs <= Self.restartChapterThresholdMs {
@@ -303,6 +472,14 @@ public final class ListeningModel {
         standingAt = nil
         player.seek(toMs: ms)
         updateSpoken(atMs: ms, applySleepTimer: false)
+        // A seek out of the plan's day leaves it; ordinary listening goes on from there.
+        if let queue, let verse = currentVerse {
+            if let i = queue.entryIndex(of: verse) {
+                if i != queue.index { self.queue = queue.at(i) }
+            } else {
+                self.queue = nil
+            }
+        }
         if following { followToken &+= 1 }
         nowPlayingRevision &+= 1
         // Saved at once, playing or not: `audioOutputWasReset` goes back to the saved place.
@@ -339,6 +516,7 @@ public final class ListeningModel {
     public func stop() {
         guard isActive else { return }
         resumePoint = savedPosition
+        queue = nil
         player?.pause()
         isActive = false
         setPlaying(false)
@@ -404,6 +582,10 @@ public final class ListeningModel {
             trackDidFinish()
             return
         }
+        if isPlaying, queueEntryEnded(atMs: ms, in: track) {
+            finishQueueEntry()
+            return
+        }
         updateSpoken(atMs: ms, applySleepTimer: isPlaying)
         if isPlaying, case .until(let deadline) = sleepTimer, now() >= deadline {
             sleepTimer = .off
@@ -417,6 +599,11 @@ public final class ListeningModel {
     func trackDidFinish() {
         guard isActive, isPlaying, let player, let track else { return }
         let finishedChapter = currentVerse?.chapterRef
+        // In a plan's day, a part that ends in this track is over: go to the next part.
+        if let queue, let last = lastTimedVerse(of: queue.current), timing.locate(last)?.track == track.id {
+            finishQueueEntry()
+            return
+        }
         guard let nextID = timing.track(after: track.id), let next = timing.track(nextID), let first = next.firstVerse else {
             // After Revelation 22: stop on the last word, ready to replay the last verse.
             player.pause()
@@ -456,6 +643,82 @@ public final class ListeningModel {
             save(immediately: true)
         }
         preloadNextBook(after: next)
+    }
+
+    // MARK: A plan's day
+
+    /// Ordinary listening from here on.
+    private func leaveQueue() {
+        if queue != nil {
+            queue = nil
+            nowPlayingRevision &+= 1
+        }
+    }
+
+    /// Whether the narration, playing on at `ms`, has passed the end of the queue's current
+    /// entry: the next verse's lead-in has begun. An entry that ends with its track ends in
+    /// `trackDidFinish` instead.
+    private func queueEntryEnded(atMs ms: Int, in track: VoiceTrack) -> Bool {
+        guard let queue, let last = lastTimedVerse(of: queue.current),
+              let location = timing.locate(last), location.track == track.id,
+              let after = track.verses[safe: location.verseIndex + 1] else { return false }
+        // Only while the place is in the entry (a seek out of it leaves the queue).
+        guard let verse = currentVerse, queue.current.contains(verse) || verse == track.ref(at: location.verseIndex + 1) else { return false }
+        return after.startMs <= ms
+    }
+
+    /// The current entry was heard to its end: tick it, then play the next, or, after the last,
+    /// pause at what follows and leave the queue.
+    private func finishQueueEntry() {
+        guard let queue else { return }
+        let entry = queue.current
+        onQueueEntryHeard?(queue)
+        // A whole chapter heard out counts for the rating prompt as any chapter does.
+        if entry.wholeChapter { onChapterHeard?(entry.chapter) }
+        guard queue.hasNext else {
+            self.queue = nil
+            let after = lastTimedVerse(of: entry).flatMap { timing.verse(after: $0) }
+            if let after {
+                // Paused first, so the move to what follows makes no sound.
+                player?.pause()
+                setPlaying(false)
+                jump(to: after)
+            } else {
+                // The day ended with the last verse of the voice.
+                player?.pause()
+                reachedEnd = true
+                standingAt = nil
+                setPlaying(false)
+                nowPlayingRevision &+= 1
+                save(immediately: true)
+            }
+            return
+        }
+        // The next part that has a recording; one without is passed over.
+        var next = queue.at(queue.index + 1)
+        while entryStart(next.current).map(canListen(at:)) != true, next.hasNext { next = next.at(next.index + 1) }
+        self.queue = next
+        jump(to: entryStart(next.current) ?? next.current.first)
+        if sleepTimer == .endOfChapter {
+            // The timer set for the end of the chapter stops between the parts.
+            sleepTimer = .off
+            pause()
+        }
+    }
+
+    /// Whether any part of `queue` can be listened to here.
+    public func canListen(to queue: ListeningQueue) -> Bool {
+        queue.entries.contains { entryStart($0).map(canListen(at:)) == true }
+    }
+
+    /// The first verse of an entry that the voice reads.
+    private func entryStart(_ entry: ListeningQueue.Entry) -> VerseRef? {
+        var verse = entry.first
+        while timing.locate(verse) == nil {
+            guard verse.verse < entry.last.verse else { return nil }
+            verse = VerseRef(book: verse.book, chapter: verse.chapter, verse: verse.verse + 1)
+        }
+        return verse
     }
 
     // MARK: Internals
@@ -544,6 +807,12 @@ public final class ListeningModel {
     private func load(_ track: VoiceTrack) -> Bool {
         guard let player else { return false }
         if loadedFile != track.file {
+            guard bookOnDevice(track.id.book) else {
+                loadedFile = nil
+                problem = .notDownloaded(book: track.id.book)
+                onNotDownloaded?(track.id.book)
+                return false
+            }
             guard player.load(file: track.file) else {
                 loadedFile = nil
                 problem = .missingAudio(file: track.file)

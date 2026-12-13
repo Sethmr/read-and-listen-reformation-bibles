@@ -20,6 +20,16 @@ final class ReaderReport {
     private(set) var chromeTop: CGFloat = 0
     private(set) var chromeBottom: CGFloat = 0
 
+    /// Set when VoiceOver should move to the player: listening was started from a verse, or the
+    /// page turned with the voice and took away the verse VoiceOver was on. The player takes
+    /// the focus and clears it.
+    var playerFocusPending = false
+
+    func requestPlayerFocus() {
+        guard UIAccessibility.isVoiceOverRunning else { return }
+        playerFocusPending = true
+    }
+
     func setBarFrame(_ frame: CGRect) {
         if barFrame != frame { barFrame = frame }
     }

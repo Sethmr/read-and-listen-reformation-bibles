@@ -130,6 +130,35 @@ enum MartinEdition {
             let model = AppModel(store: store, saveDirectory: nil)
             #expect(model.citation(for: ref("JHN", 11, 35)).hasSuffix("\nJean 11:35 (Bible Martin 1744)"))
             #expect(model.myNotesExport() == "My notes, Bible Martin 1744\n")
+            // Exodus 10, 2 Chronicles and Job are Martin's own text again (from 1.0.1): cited as Martin.
+            #expect(model.citation(for: ref("JOB", 1, 1)).hasSuffix("\nJob 1:1 (Bible Martin 1744)"))
+            #expect(model.citation(for: ref("EXO", 10, 1)).hasSuffix("\nExode 10:1 (Bible Martin 1744)"))
         }
+    }
+
+    /// CrossWire's module has Ostervald's text in Exodus 10, 2 Chronicles and Job; the build replaces
+    /// it with Martin's own, transcribed from the 1744 printing (Editions/martin/1744, edition.json
+    /// "supplement"), with the same verse numbers and no chapter line.
+    @Test func exodus10SecondChroniclesAndJobAreMartinsOwnText() {
+        #expect(store.chapterEditions.isEmpty)
+        #expect(store.edition(for: ch("2CH", 1)) == "Bible Martin 1744")
+        #expect(store.edition(for: ch("JOB", 42)) == "Bible Martin 1744")
+        #expect(store.chapter(ch("EXO", 10))?.title == nil)
+        #expect(store.chapter(ch("2CH", 36))?.title == nil)
+        #expect(store.chapter(ch("JOB", 42))?.title == nil)
+        #expect(store.chapter(ch("JOB", 1))?.verse(1)?.original == "Il y avait au pays de Huts un homme appelé Job\u{202F}; et cet homme était intègre et droit, craignant Dieu, et se détournant du mal.")
+        #expect(store.chapter(ch("EXO", 10))?.verse(1)?.original.hasPrefix("Et l\u{2019}Eternel dit à Moïse\u{202F}: va vers Pharaon, car j\u{2019}ai endurci son coeur") == true)
+        #expect(store.chapter(ch("2CH", 1))?.verse(1)?.original.hasPrefix("Or Salomon, fils de David, se fortifia dans son règne") == true)
+        // Ostervald writes "Éternel"; Martin, as printed in 1744, "Eternel".
+        var verses = 0
+        for (book, count) in [("EXO", 0), ("2CH", 36), ("JOB", 42)] {
+            for c in (count == 0 ? [10] : Array(1...count)) {
+                for verse in store.chapter(ch(book, c))?.verses ?? [] {
+                    verses += 1
+                    #expect(!verse.original.contains("Éternel"), "\(book) \(c):\(verse.n)")
+                }
+            }
+        }
+        #expect(verses == 1921)
     }
 }

@@ -64,7 +64,7 @@ struct AboutView: View {
                 Text("The narration is a synthetic voice, not a person reading.")
                     .padding(.top, 6)
             }
-            Text("If you use iCloud, your bookmarks, highlights and notes are kept in your own iCloud, so a new device gets them back. Manu Games cannot read them.")
+            Text("If you use iCloud, your bookmarks, highlights, notes and reading plans are kept in your own iCloud, so a new device gets them back. Manu Games cannot read them.")
                 .padding(.top, 6)
         }
     }

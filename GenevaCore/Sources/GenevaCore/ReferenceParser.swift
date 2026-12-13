@@ -42,6 +42,7 @@ public struct ReferenceParser: Sendable {
     public func parse(_ input: String) -> ParsedReference? {
         var s = Self.plain(input.lowercased()).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty, s.count <= 40 else { return nil }
+        s = Self.dictated(s)
         s = s.replacing(#/(\d)\s*[.,]\s*(\d)/#) { "\($0.output.1):\($0.output.2)" }
         s = s.replacingOccurrences(of: ".", with: " ")
         s = s.replacing(#/\s+/#, with: " ").trimmingCharacters(in: .whitespaces)
@@ -103,6 +104,46 @@ public struct ReferenceParser: Sendable {
     static func plain(_ s: String) -> String {
         s.utf8.allSatisfy { $0 < 128 } ? s : s.folding(options: .diacriticInsensitive, locale: nil)
     }
+
+    /// What dictation types for a spoken reference: "john chapter 3 verse 16", "john three
+    /// sixteen", "psalm twenty-three". The words "chapter" and "verse" (in the four editions'
+    /// languages) go, and English number words up to 99 become digits after a book name. Text
+    /// that is not a reference afterwards still fails to parse and stays a word search.
+    static func dictated(_ s: String) -> String {
+        let words = s.replacingOccurrences(of: "-", with: " ").split(separator: " ").map(String.init)
+        guard words.contains(where: { fillers.contains($0) || numberWords[$0] != nil }) else { return s }
+        let kept = words.filter { !fillers.contains($0) }
+        var out: [String] = []
+        var i = 0
+        while i < kept.count {
+            // A number word only after the book's name, so a leading word is never a number.
+            if !out.isEmpty, let value = numberWords[kept[i]] {
+                var n = value
+                if value >= 20, i + 1 < kept.count, let unit = numberWords[kept[i + 1]], unit < 10 {
+                    n += unit
+                    i += 1
+                }
+                out.append(String(n))
+            } else {
+                out.append(kept[i])
+            }
+            i += 1
+        }
+        return out.joined(separator: " ")
+    }
+
+    private static let fillers: Set<String> = ["chapter", "verse", "verses", "chapitre", "verset", "versets",
+                                               "capitulo", "versiculo", "versiculos", "capitolo", "versetto", "versetti"]
+
+    private static let numberWords: [String: Int] = {
+        let units = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                     "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+        let tens = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+        var table: [String: Int] = [:]
+        for (i, w) in units.enumerated() { table[w] = i + 1 }
+        for (i, w) in tens.enumerated() { table[w] = (i + 2) * 10 }
+        return table
+    }()
 
     private static let ordinalWords: [String: String] = [
         "1": "1", "2": "2", "3": "3", "i": "1", "ii": "2", "iii": "3",

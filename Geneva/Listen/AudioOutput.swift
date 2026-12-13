@@ -10,6 +10,13 @@ final class AudioOutput: NSObject, AudioPlaying {
     var willPlay: (() -> Void)?
 
     private(set) var isPlaying = false
+    /// 0...1, for a sleep timer's fade (the read-along); 1 otherwise.
+    var volume: Float = 1 {
+        didSet {
+            player?.volume = volume
+            prepared?.player.volume = volume
+        }
+    }
     private var player: AVAudioPlayer?
     private var loadedFile: String?
     private var rate: Double = 1
@@ -19,11 +26,13 @@ final class AudioOutput: NSObject, AudioPlaying {
     private var playedOut = false
     /// The track expected next, already decoded and ready.
     private var prepared: (file: String, player: AVAudioPlayer)?
-    private let bundle: Bundle
+    /// The file of a track (name without extension), or nil when it is not on the device: in
+    /// the bundle, or in a downloaded narration pack (`NarrationPacks`).
+    private let locate: (String) -> URL?
     private let log = Logger(subsystem: "com.manugames.geneva", category: "listening")
 
-    init(bundle: Bundle = .main) {
-        self.bundle = bundle
+    init(locate: @escaping (String) -> URL?) {
+        self.locate = locate
     }
 
     // MARK: AudioPlaying
@@ -44,6 +53,7 @@ final class AudioOutput: NSObject, AudioPlaying {
         }
         next.currentTime = 0
         next.rate = Float(rate)
+        next.volume = volume
         lastMs = 0
         playedOut = false
         player = next
@@ -103,9 +113,9 @@ final class AudioOutput: NSObject, AudioPlaying {
         prepared = makePlayer(file: file).map { (file, $0) }
     }
 
-    /// True when `<file>.m4a` is in the bundle `load(file:)` opens it from. Does not open it.
+    /// True when `<file>.m4a` is where `load(file:)` opens it from. Does not open it.
     func hasAudio(file: String) -> Bool {
-        bundle.url(forResource: file, withExtension: "m4a") != nil
+        locate(file) != nil
     }
 
     /// After the system's media services restart every player object is dead. Drops them all
@@ -130,7 +140,7 @@ final class AudioOutput: NSObject, AudioPlaying {
     }
 
     private func makePlayer(file: String) -> AVAudioPlayer? {
-        guard let url = bundle.url(forResource: file, withExtension: "m4a") else {
+        guard let url = locate(file) else {
             log.error("Missing audio file \(file, privacy: .public).m4a")
             return nil
         }
@@ -173,6 +183,6 @@ extension AudioOutput: AVAudioPlayerDelegate {
 }
 
 /// Carries the player to the main actor only to compare its identity there.
-private struct FinishedPlayer: @unchecked Sendable {
+nonisolated private struct FinishedPlayer: @unchecked Sendable {
     let player: AVAudioPlayer
 }

@@ -116,4 +116,26 @@ class MartinEditionTests {
         val john = search.search("aim*").hits.first { it.ref == VerseRef("JHN", 3, 16) }
         assertEquals("aim", john.text.substring(john.ranges[0].first, john.ranges[0].last + 1))
     }
+
+    @Test fun exodus10SecondChroniclesAndJobAreMartinsOwnText() {
+        // CrossWire's module has Ostervald's text there; the build replaces it with Martin's own,
+        // transcribed from the 1744 printing (Editions/martin/1744, edition.json "supplement").
+        assertTrue(store.chapterEditions.isEmpty())
+        assertEquals("Bible Martin 1744", store.editionOf(ChapterRef("JOB", 1)))
+        assertEquals("Bible Martin 1744", store.editionOf(ChapterRef("EXO", 10)))
+        assertNull(store.chapter(ChapterRef("EXO", 10))!!.title)
+        assertNull(store.chapter(ChapterRef("2CH", 36))!!.title)
+        assertNull(store.chapter(ChapterRef("JOB", 42))!!.title)
+        assertEquals("Il y avait au pays de Huts un homme appelé Job\u202F; et cet homme était intègre et droit, craignant Dieu, et se détournant du mal.", store.verse(VerseRef("JOB", 1, 1))!!.original)
+        assertTrue(store.verse(VerseRef("EXO", 10, 1))!!.original.startsWith("Et l\u2019Eternel dit à Moïse\u202F: va vers Pharaon, car j\u2019ai endurci son coeur"))
+        // Ostervald writes "Éternel"; Martin, as printed in 1744, "Eternel".
+        var verses = 0
+        for ((book, chapters) in listOf("EXO" to listOf(10), "2CH" to (1..36).toList(), "JOB" to (1..42).toList())) {
+            for (c in chapters) for (v in store.chapter(ChapterRef(book, c))!!.verses) {
+                verses += 1
+                assertFalse("$book $c:${v.n}", v.original.contains("Éternel"))
+            }
+        }
+        assertEquals(1921, verses)
+    }
 }

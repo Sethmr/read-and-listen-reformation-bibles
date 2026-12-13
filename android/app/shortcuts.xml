@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: the Android side of the iOS App Shortcuts "Continue Listening" and
+     "Open Today's Reading". They open the app's own links (core/AppLink.kt).
+     A template: a static shortcut's intent must name its package in plain text (no resource or
+     manifest placeholder is read here), so the build writes res/xml/shortcuts.xml for each
+     edition with APPLICATION_ID replaced (the shortcutsXml task in build.gradle.kts). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="continue_listening"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_listen"
+        android:shortcutShortLabel="@string/shortcut_listen_short"
+        android:shortcutLongLabel="@string/shortcut_listen_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="APPLICATION_ID"
+            android:targetClass="com.manugames.geneva.MainActivity"
+            android:data="APPLICATION_ID://listen" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="todays_reading"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_today"
+        android:shortcutShortLabel="@string/shortcut_today_short"
+        android:shortcutLongLabel="@string/shortcut_today_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="APPLICATION_ID"
+            android:targetClass="com.manugames.geneva.MainActivity"
+            android:data="APPLICATION_ID://today" />
+    </shortcut>
+</shortcuts>

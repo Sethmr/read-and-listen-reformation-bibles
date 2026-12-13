@@ -42,6 +42,9 @@ class BibleStore(private val source: DataSource) {
 
     /** Words typed before a numbered book, if the edition gives its own. */
     val ordinals: Map<String, String>?
+
+    /** Chapters whose text is another translation's, by book or "BOOK chapter". */
+    val chapterEditions: Map<String, String>
     private val byId: Map<String, BookInfo>
     private val cache = object : LinkedHashMap<String, BookText?>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, BookText?>?): Boolean = size > 8
@@ -58,6 +61,7 @@ class BibleStore(private val source: DataSource) {
         foldsAccents = index.searchFold == "accents"
         hasModernLetters = index.modernLetters ?: true
         ordinals = index.ordinals
+        chapterEditions = index.chapterEditions ?: emptyMap()
         byId = books.associateBy { it.id }
     }
 
@@ -65,6 +69,10 @@ class BibleStore(private val source: DataSource) {
     val newTestament: List<BookInfo> get() = books.filter { !it.isOldTestament }
 
     fun book(id: String): BookInfo? = byId[id]
+
+    /** The translation a chapter's text actually is: the edition, unless the index names another. */
+    fun editionOf(ref: ChapterRef): String =
+        chapterEditions["${ref.book} ${ref.chapter}"] ?: chapterEditions[ref.book] ?: edition
 
     /** The whole text of a book, or null when its file cannot be read. */
     fun text(bookID: String): BookText? {

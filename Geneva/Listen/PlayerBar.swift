@@ -30,7 +30,7 @@ struct PlayerBar: View {
 
     private func row(_ fit: Fit) -> some View {
         HStack(spacing: 2) {
-            BarButton(systemImage: "xmark", label: String(localized: "Close player")) { model.listening.stop() }
+            BarButton(systemImage: "xmark", label: String(localized: "Close player"), spoken: [String(localized: "Close")]) { model.listening.stop() }
             PlayControls()
             CentreSlot(style: fit == .full ? .full : .short, idealWidth: fit == .full ? 96 : 64)
                 .layoutPriority(1)
@@ -44,6 +44,9 @@ struct PlayerBar: View {
             if fit != .full {
                 MoreMenu(includesNote: fit == .narrow)
             }
+            // AirPlay: the narration on a speaker or a TV (AirPlayButton.swift).
+            AirPlayButton()
+                .frame(width: barHitSize, height: barHitSize)
         }
         .padding(.horizontal, 6)
         .frame(height: 52)
@@ -68,6 +71,8 @@ private extension View {
 private struct BarButton: View {
     let systemImage: String
     let label: String
+    /// Other names Voice Control answers to, besides `label`.
+    var spoken: [String] = []
     let action: () -> Void
 
     var body: some View {
@@ -80,7 +85,9 @@ private struct BarButton: View {
         .buttonStyle(.plain)
         .foregroundStyle(.primary)
         .accessibilityLabel(label)
+        .accessibilityInputLabels([label] + spoken)
         .barLargeContent(label, systemImage: systemImage)
+        .accessibilityIdentifier(BarIdentifier.capped)
     }
 }
 
@@ -103,7 +110,7 @@ private struct PlayControls: View {
             // The label names what a tap does; the value says what is happening now, or why
             // the last Play did not start (the centre of the bar may be showing something else).
             .accessibilityValue(playing ? String(localized: "Playing") : (listening.problem?.message ?? String(localized: "Paused")))
-            BarButton(systemImage: "forward.end", label: String(localized: "Forward one verse")) { listening.skipVerse(1) }
+            BarButton(systemImage: "forward.end", label: String(localized: "Forward one verse"), spoken: [String(localized: "Forward")]) { listening.skipVerse(1) }
         }
     }
 }
@@ -117,9 +124,25 @@ private struct CentreSlot: View {
     /// and the text shrinks a little before it is cut.
     let idealWidth: CGFloat
 
+    @Environment(ReaderReport.self) private var report
+    @Environment(\.accessibilityShowButtonShapes) private var showsButtonShapes
+    @AccessibilityFocusState private var focused: Bool
+
     var body: some View {
         content
-            .frame(minWidth: 0, idealWidth: idealWidth, maxWidth: .infinity)
+            .frame(minWidth: 0, idealWidth: idealWidth, maxWidth: .infinity, minHeight: barHitSize)
+            .contentShape(.rect)
+            .modifier(PlayerAccessibility())
+            .accessibilityIdentifier(BarIdentifier.capped)
+            .accessibilityFocused($focused)
+            // Listening started from a verse, or the page turned under VoiceOver's focus: the
+            // player takes the focus, so VoiceOver says where the voice is once and then waits.
+            .task(id: report.playerFocusPending) {
+                guard report.playerFocusPending else { return }
+                try? await Task.sleep(for: .milliseconds(350))
+                focused = true
+                report.playerFocusPending = false
+            }
     }
 
     @ViewBuilder private var content: some View {
@@ -168,8 +191,13 @@ private struct CentreSlot: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(.tint)
+            // Text alone does not look like a button; Button Shapes asks for an outline.
+            .overlay {
+                if showsButtonShapes {
+                    Capsule().strokeBorder(.tint, lineWidth: 1).padding(2).allowsHitTesting(false)
+                }
+            }
             .accessibilityLabel("Back to the reading")
-            .accessibilityValue(reference)
             .barLargeContent(String(localized: "Back to the reading"), systemImage: "arrow.uturn.backward")
         } else if let problem = listening.problem {
             Text(problem.message)
@@ -178,6 +206,7 @@ private struct CentreSlot: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
                 .multilineTextAlignment(.center)
+                .accessibilityLabel("Player")
                 .accessibilityShowsLargeContentViewer()
         } else {
             Text(listening.currentVerse.map { model.format($0, style: style) } ?? "")
@@ -186,8 +215,7 @@ private struct CentreSlot: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
-                .accessibilityLabel("Reading")
-                .accessibilityValue(reference)
+                .accessibilityLabel("Player")
                 .accessibilityShowsLargeContentViewer { Text(reference) }
         }
     }
@@ -210,6 +238,101 @@ private struct BackToReadingText: View {
     }
 }
 
+/// The player as VoiceOver hears it: one adjustable element in the middle of the bar. Its
+/// value is where the voice is and whether it plays ("Genesis 1, verse 3, playing"); swiping up
+/// or down moves a verse forward or back; the actions rotor holds play or pause, the chapter
+/// before and after, speed and the sleep timer. The bar's own buttons stay for everyone else.
+private struct PlayerAccessibility: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openMyNote) private var openMyNote
+
+    func body(content: Content) -> some View {
+        let listening = model.listening
+        content
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(PlayerSpeech.value(model))
+            .accessibilityHint(listening.isActive && !listening.following
+                               ? String(localized: "Turns the page to the verse being read. Swipe up or down to move by verse.")
+                               : String(localized: "Swipe up or down to move by verse."))
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment: listening.skipVerse(1)
+                case .decrement: listening.skipVerse(-1)
+                @unknown default: break
+                }
+            }
+            .accessibilityAction(named: listening.isPlaying ? Text("Pause") : Text("Play")) {
+                if listening.isPlaying { listening.pause() } else { listening.playOrStart(from: model.position) }
+            }
+            .accessibilityAction(named: Text("Previous chapter")) {
+                listening.previousChapter()
+                PlayerSpeech.announceSoon(model)
+            }
+            .accessibilityAction(named: Text("Next chapter")) {
+                listening.nextChapter()
+                PlayerSpeech.announceSoon(model)
+            }
+            .accessibilityAction(named: Text("Faster")) { PlayerSpeech.step(rate: 1, model) }
+            .accessibilityAction(named: Text("Slower")) { PlayerSpeech.step(rate: -1, model) }
+            .accessibilityAction(named: Text("Sleep timer: \(sleepTimerDescription(listening))")) {
+                PlayerSpeech.nextSleepTimer(model)
+            }
+            .accessibilityAction(named: Text("My note")) {
+                if let verse = listening.currentVerse { openMyNote(verse) }
+            }
+            .accessibilityAction(named: Text("Close player")) { listening.stop() }
+    }
+}
+
+/// What the player says, shared by the bar and its actions.
+@MainActor
+enum PlayerSpeech {
+    /// "Genesis 1, verse 3, playing". A problem is said in place of the state.
+    static func value(_ model: AppModel) -> String {
+        let listening = model.listening
+        guard let verse = listening.currentVerse else { return listening.problem?.message ?? "" }
+        let chapter = model.format(verse.chapterRef)
+        let state = listening.problem?.message
+            ?? (listening.isPlaying ? String(localized: "playing") : String(localized: "paused"))
+        return String(localized: "\(chapter), verse \(verse.verse), \(state)")
+    }
+
+    /// After a chapter jump: the new place, once the model has moved there.
+    static func announceSoon(_ model: AppModel) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            UIAccessibility.post(notification: .announcement, argument: value(model))
+        }
+    }
+
+    static func step(rate direction: Int, _ model: AppModel) {
+        let listening = model.listening
+        let rates = ListeningModel.rates
+        let index = rates.firstIndex(of: listening.rate) ?? rates.firstIndex(of: 1) ?? 0
+        let next = min(max(index + direction, 0), rates.count - 1)
+        listening.setRate(rates[next])
+        UIAccessibility.post(notification: .announcement, argument: String(localized: "Speed \(rateText(rates[next]))"))
+    }
+
+    /// Off, end of chapter, then each of the timer's lengths, then off again.
+    static func nextSleepTimer(_ model: AppModel) {
+        let listening = model.listening
+        let minutes = ListeningModel.sleepTimerMinutes
+        switch listening.sleepTimer {
+        case .off: listening.setSleepTimer(.endOfChapter)
+        case .endOfChapter: listening.setSleepTimer(minutes: minutes[0])
+        case .until:
+            if let current = listening.activeSleepMinutes, let i = minutes.firstIndex(of: current), i + 1 < minutes.count {
+                listening.setSleepTimer(minutes: minutes[i + 1])
+            } else {
+                listening.setSleepTimer(.off)
+            }
+        }
+        UIAccessibility.post(notification: .announcement,
+                             argument: String(localized: "Sleep timer: \(sleepTimerDescription(listening))"))
+    }
+}
+
 private struct NoteButton: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openMyNote) private var openMyNote
@@ -221,7 +344,7 @@ private struct NoteButton: View {
             if let verse { openMyNote(verse) }
         }
         .disabled(verse == nil)
-        .accessibilityValue(verse.map { model.format($0) } ?? "")
+        .accessibilityValue(verse.map { model.spoken($0) } ?? "")
     }
 }
 
@@ -251,6 +374,7 @@ private struct SpeedMenu: View {
         .buttonStyle(.plain)
         .foregroundStyle(.primary)
         .accessibilityLabel("Speed")
+        .accessibilityIdentifier(BarIdentifier.capped)
         .accessibilityValue(rateText(rate))
         .barLargeContent(String(localized: "Speed \(rateText(rate))"), systemImage: "gauge.with.dots.needle.33percent")
     }
@@ -290,6 +414,7 @@ private struct SleepMenu: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Sleep timer")
+        .accessibilityIdentifier(BarIdentifier.capped)
         .accessibilityValue(sleepTimerDescription(model.listening))
         .barLargeContent(armed ? String(localized: "Sleep timer: \(sleepTimerDescription(model.listening))") : String(localized: "Sleep timer"),
                          systemImage: armed ? "moon.zzz.fill" : "moon.zzz")
@@ -376,6 +501,7 @@ private struct MoreMenu: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("More")
+        .accessibilityIdentifier(BarIdentifier.capped)
         .accessibilityValue("Speed \(rateText(listening.rate)), sleep timer \(sleepTimerDescription(listening))")
         .barLargeContent(String(localized: "More"), systemImage: "ellipsis")
     }

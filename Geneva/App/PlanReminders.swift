@@ -3,16 +3,22 @@ import Observation
 import SwiftUI
 import UIKit
 import UserNotifications
+import os
 
-/// The optional daily reminder for a reading plan (docs/READING_PLANS.md, "The optional daily
-/// reminder"): off unless the reader turns it on for a plan, and the system's permission is
-/// asked for only then. A notification made on this device; nothing leaves it.
+private let reminderLog = Logger(subsystem: "com.manugames.geneva", category: "reminders")
+
+/// The optional reminders (docs/REMINDERS.md): a reading plan's daily reminder
+/// (docs/READING_PLANS.md) and the study reminder in Reading settings. Both are off unless the
+/// reader turns them on, and the system's permission is asked for only then. Notifications made
+/// on this device; nothing leaves it.
 ///
-/// The reminders are not a repeating notification: each one names the reader's current day's
-/// readings, which only change when the reader reads. So the next seven are scheduled ahead,
-/// all naming the day the reader stands at, and scheduled again whenever the plans change and
-/// whenever the app comes to the front. A day on which the reader has already finished a reading
-/// of the plan gets no reminder.
+/// They are not repeating notifications: each names the reader's current day or place, which
+/// only change when the reader reads. So the next seven days are scheduled ahead and scheduled
+/// again whenever the plans change and whenever the app comes to the front or leaves it.
+/// `ReminderSchedule` (GenevaCore) decides which notices the week gets: on a day the study
+/// reminder covers it is the only one, naming today's plan reading; on other days each plan
+/// with a reminder gets its own. A day on which the reader has already finished a plan reading
+/// gets none.
 @MainActor @Observable
 final class PlanReminders: NSObject, UNUserNotificationCenterDelegate {
     static let shared = PlanReminders()
@@ -21,7 +27,8 @@ final class PlanReminders: NSObject, UNUserNotificationCenterDelegate {
     /// file (and its later backup) does not carry it, as a reminder belongs to a device.
     private static let defaultsKey = "genevaPlanReminders"
     private static let idPrefix = "geneva-plan-"
-    private static let daysAhead = 7
+    private static let studyPrefix = "geneva-study-"
+    private static let scripturePrefix = "geneva-scripture-"
     /// 7:00 in the morning.
     static let defaultMinutes = 7 * 60
 
@@ -45,13 +52,7 @@ final class PlanReminders: NSObject, UNUserNotificationCenterDelegate {
     /// Turns the reminder on at `minutes`, asking for permission the first time. Returns false
     /// when notifications are not allowed; the reminder then stays off.
     func turnOn(_ plan: ReadingPlan, minutes: Int) async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        var status = await center.notificationSettings().authorizationStatus
-        if status == .notDetermined {
-            _ = try? await center.requestAuthorization(options: [.alert, .sound])
-            status = await center.notificationSettings().authorizationStatus
-        }
-        guard status == .authorized || status == .provisional || status == .ephemeral else {
+        guard await allowed() else {
             times[plan.id] = nil
             save()
             return false
@@ -72,33 +73,137 @@ final class PlanReminders: NSObject, UNUserNotificationCenterDelegate {
         UserDefaults.standard.set(times, forKey: Self.defaultsKey)
     }
 
-    /// Replaces every pending reminder with the ones the plans now call for.
+    /// Turns the study reminder on, asking for permission the first time. Returns false when
+    /// notifications are not allowed; the reminder then stays off.
+    func turnOnStudy() async -> Bool {
+        guard let model else { return false }
+        guard await allowed() else {
+            model.settings.studyReminder.isOn = false
+            return false
+        }
+        model.settings.studyReminder.isOn = true
+        await reschedule()
+        return true
+    }
+
+    /// Turns the scripture notifications on, asking for permission the first time. Returns false
+    /// when notifications are not allowed; they then stay off.
+    func turnOnScripture() async -> Bool {
+        guard let model else { return false }
+        guard await allowed() else {
+            model.settings.scriptureNotice.isOn = false
+            return false
+        }
+        model.settings.scriptureNotice.isOn = true
+        await reschedule()
+        return true
+    }
+
+    /// Asks for permission when it has never been asked; true when notices may be shown.
+    private func allowed() async -> Bool {
+        let center = UNUserNotificationCenter.current()
+        var status = await center.notificationSettings().authorizationStatus
+        if status == .notDetermined {
+            _ = try? await center.requestAuthorization(options: [.alert, .sound])
+            status = await center.notificationSettings().authorizationStatus
+        }
+        return status == .authorized || status == .provisional || status == .ephemeral
+    }
+
+    /// Replaces every pending reminder with the ones the plans and the study reminder now call for.
     func reschedule() async {
         let center = UNUserNotificationCenter.current()
-        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.idPrefix) }
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+            .filter { $0.hasPrefix(Self.idPrefix) || $0.hasPrefix(Self.studyPrefix) || $0.hasPrefix(Self.scripturePrefix) }
         center.removePendingNotificationRequests(withIdentifiers: pending)
-        guard let model, !times.isEmpty else { return }
+        guard let model else { return }
+        let study = model.settings.studyReminder
+        guard study.isOn || !times.isEmpty || model.settings.scriptureNotice.isOn || model.settings.scriptureNotice.positionDate != nil
+        else { return }
         let calendar = Calendar.current
         let now = Date.now
-        for (id, minutes) in times.sorted(by: { $0.key < $1.key }) {
-            guard let plan = model.readingPlan(id), let status = model.planStatus(plan),
-                  !status.enrollment.isPaused, !status.isFinished, let day = status.currentDay else { continue }
-            let readToday = status.enrollment.marks.contains { calendar.isDate($0.date, inSameDayAs: now) }
+        let readToday: (PlanStatus) -> Bool = { status in
+            status.enrollment.marks.contains { calendar.isDate($0.date, inSameDayAs: now) }
+        }
+        let plans = times.sorted(by: { $0.key < $1.key }).map { id, minutes in
+            let status = model.readingPlan(id).flatMap(model.planStatus)
+            return PlanReminderInput(planID: id, minutes: minutes,
+                                     isActive: status.map { !$0.enrollment.isPaused && !$0.isFinished && $0.currentDay != nil } ?? false,
+                                     readToday: status.map(readToday) ?? false)
+        }
+        let notices = ReminderSchedule.make(study: study, plans: plans,
+                                            readToday: model.followedPlans.contains(where: readToday),
+                                            now: now, calendar: calendar)
+        var requests: [UNNotificationRequest] = []
+        for notice in notices {
+            let content: UNMutableNotificationContent
+            let identifier: String
+            switch notice.kind {
+            case .study:
+                content = studyContent(model)
+                identifier = "\(Self.studyPrefix)\(notice.daysAhead)"
+            case .plan(let id):
+                guard let plan = model.readingPlan(id), let day = model.planStatus(plan)?.currentDay else { continue }
+                content = UNMutableNotificationContent()
+                content.title = plan.displayName
+                content.body = String(localized: "\(PlanText.dayTitle(plan, day: day)): \(PlanText.readingsOfDay(plan, day: day, books: model.store.book))")
+                content.userInfo = ["plan": id]
+                content.threadIdentifier = Self.idPrefix + id
+                identifier = "\(Self.idPrefix)\(id)-\(notice.daysAhead)"
+            }
+            requests.append(Self.request(identifier, content, at: notice.date, calendar: calendar))
+        }
+        // The verses fill what is left of the system's 64 pending notices, a rolling window
+        // topped up whenever this runs (docs/REMINDERS.md, "Scripture notifications").
+        var scripture = model.settings.scriptureNotice
+        let verses = ScriptureSchedule.plan(&scripture, now: now, budget: ScriptureSchedule.budget(others: requests.count),
+                                            calendar: calendar)
+        if scripture != model.settings.scriptureNotice { model.settings.scriptureNotice = scripture }
+        for verse in verses {
+            guard let ref = ScripturePicker.verse(for: verse.sequence, scripture, store: model.store),
+                  let text = model.store.verse(ref).map(model.text(for:)) else { continue }
             let content = UNMutableNotificationContent()
-            content.title = plan.displayName
-            content.body = String(localized: "\(PlanText.dayTitle(plan, day: day)): \(PlanText.readingsOfDay(plan, day: day, books: model.store.book))")
-            content.userInfo = ["plan": id]
-            content.threadIdentifier = Self.idPrefix + id
-            for ahead in 0..<Self.daysAhead {
-                guard let date = calendar.date(byAdding: .day, value: ahead, to: calendar.startOfDay(for: now))
-                    .flatMap({ calendar.date(byAdding: .minute, value: minutes, to: $0) }),
-                      date > now, !(ahead == 0 && readToday) else { continue }
-                let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
-                let request = UNNotificationRequest(identifier: "\(Self.idPrefix)\(id)-\(ahead)", content: content,
-                                                    trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
-                try? await center.add(request)
+            content.title = model.format(ref)
+            content.body = text
+            content.userInfo = WatchLink.notificationInfo(for: ref)
+            content.threadIdentifier = Self.scripturePrefix
+            // A paired Apple Watch draws it with its own long look (Watch/VerseNotification.swift).
+            content.categoryIdentifier = WatchLink.verseCategory
+            requests.append(Self.request("\(Self.scripturePrefix)\(verse.sequence)", content, at: verse.date, calendar: calendar))
+        }
+        for request in requests {
+            let identifier = request.identifier, content = request.content
+            #if DEBUG
+            let when = (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() ?? .distantPast
+            reminderLog.notice("notice \(identifier, privacy: .public) at \(when, privacy: .public): \(content.title, privacy: .public) / \(content.body, privacy: .public)")
+            #endif
+            do {
+                try await center.add(request)
+            } catch {
+                reminderLog.error("\(identifier, privacy: .public) could not be scheduled: \(String(describing: error), privacy: .public)")
             }
         }
+    }
+
+    private static func request(_ identifier: String, _ content: UNNotificationContent, at date: Date,
+                                calendar: Calendar) -> UNNotificationRequest {
+        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        return UNNotificationRequest(identifier: identifier, content: content,
+                                     trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+    }
+
+    /// The study reminder's words: today's reading of the plan being followed, or the place.
+    private func studyContent(_ model: AppModel) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Time to read")
+        if let today = AppLinks.shared.todaysReading, let day = model.planStatus(today.plan)?.currentDay {
+            content.body = String(localized: "\(today.plan.displayName), \(PlanText.dayTitle(today.plan, day: day)): \(PlanText.readingsOfDay(today.plan, day: day, books: model.store.book))")
+        } else {
+            content.body = String(localized: "Carry on from \(model.store.format(model.position, style: .full)).")
+        }
+        content.userInfo = ["study": true]
+        content.threadIdentifier = Self.studyPrefix
+        return content
     }
 
     // MARK: UNUserNotificationCenterDelegate
@@ -107,10 +212,29 @@ final class PlanReminders: NSObject, UNUserNotificationCenterDelegate {
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
         async -> UNNotificationPresentationOptions { [] }
 
-    /// A tapped reminder opens its plan.
+    /// A tapped plan reminder opens its plan. A tapped study reminder opens the reader at
+    /// today's plan reading, or with none at the reader's place.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard let id = response.notification.request.content.userInfo["plan"] as? String else { return }
+        let info = response.notification.request.content.userInfo
+        if let ref = WatchLink.verse(inNotification: info) {
+            await MainActor.run { AppLinks.shared.perform(.read(ref)) }
+            return
+        }
+        if info["study"] as? Bool == true {
+            await MainActor.run { self.openStudy() }
+            return
+        }
+        guard let id = info["plan"] as? String else { return }
         await MainActor.run { self.planToOpen = id }
+    }
+
+    private func openStudy() {
+        let links = AppLinks.shared
+        if let today = links.todaysReading {
+            links.perform(.read(today.start))
+        } else if let model {
+            links.perform(.read(model.position))
+        }
     }
 }
 
@@ -151,7 +275,7 @@ struct PlanReminderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { DoneToolbarItem { dismiss() } }
         }
-        .presentationDetents([.medium, .large])
+        .halfSheetDetents()
         .onAppear {
             let minutes = reminders.minutes(for: plan)
             isOn = minutes != nil

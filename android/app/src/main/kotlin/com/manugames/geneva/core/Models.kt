@@ -123,4 +123,6 @@ data class BibleIndex(
     val modernLetters: Boolean? = null,
     /** Words typed before a numbered book ("primera" to "1"). Absent: the English ones. */
     val ordinals: Map<String, String>? = null,
+    /** Chapters whose text is another translation's ("JOB" or "EXO 10" to "Ostervald"). Absent: none. */
+    val chapterEditions: Map<String, String>? = null,
 )

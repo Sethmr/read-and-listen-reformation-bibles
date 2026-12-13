@@ -22,6 +22,17 @@ A rule first, then a hand list for what the rule got wrong, then every result ph
 - The Hebrew letters in Psalms 111, 112 and 119 and Proverbs 31 (Aleph, Beth, Daleth, Heth, Teth, Lamed, Thau).
 - Whether a final *-ette* (Nazarette, Japhette) sounds right for *-eth*.
 
+## Added after the listening check (2026-12-09)
+
+Whisper heard *gentilshommes* as "gentils chômes" four times: espeak reads the *sh* as *ch*
+(`ʒɑ̃tilʃˈɔm`) where French says *gen-ti-zomme*. Not a language switch, so the check above did not
+list it. Respelled; only Ezra 7 and 8 and Daniel 4, 5 and 6 were spoken again.
+
+| Printed (as found) | Places | Given to the voice | Sounds (espeak fr-fr) |
+|---|---|---|---|
+| gentilshommes | 9 | gentizommes | `ʒɑ̃tizˈɔm` |
+| gentils-hommes | 1 | gentizommes | `ʒɑ̃tizˈɔm` |
+
 ## The list, most frequent first
 
 | Printed (as found) | Places | Given to the voice | Sounds (espeak fr-fr) |

@@ -8,7 +8,9 @@ edition becomes its own app.
 
 | Path | What |
 |---|---|
-| `Geneva/` | The Apple app (SwiftUI with a TextKit reader) for iPhone, iPad, Mac and CarPlay. Files placed here join the target automatically. |
+| `Geneva/` | The Apple app (SwiftUI with a TextKit reader) for iPhone, iPad, Mac (Catalyst) and CarPlay. Files placed here join the target automatically. |
+| `ReadAlong/` | The Apple TV and Apple Vision Pro read-along app ([`APPLE_PLATFORMS.md`](APPLE_PLATFORMS.md)). |
+| `Watch/` | The Apple Watch companion app. |
 | `Geneva/Resources/` | The English edition's generated data: `bible-index.json`, 66 `bible-*.json`, `glossary.json`, `reading-plans.json`, `ATTRIBUTION.txt`, and the voice pack: 66 `timing-*.json` and `Audio/<ID>-<NNN>.m4a` (1,189 files, about 1.1 GB, not tracked by git). |
 | `Editions/<name>/` | One sibling Bible each (Spanish, Italian, French): `edition.json` (names, ids, store title, icon), its bundle data and its translated phrases. [`SIBLINGS.md`](SIBLINGS.md) explains how an edition becomes an app. |
 | `GenevaCore/` | Swift package: models, loading, reference parsing, search, saved state. |
@@ -90,6 +92,9 @@ xcrun simctl launch booted com.manugames.geneva
 
 Core tests: `cd GenevaCore && swift test`. These include a test that loads the full bundled
 Bible.
+
+Apple TV, Apple Vision Pro, Mac (Catalyst) and Apple Watch: their targets, launch arguments and
+the Siri Remote UI test are in [`APPLE_PLATFORMS.md`](APPLE_PLATFORMS.md).
 
 ### Launch arguments (Debug builds only)
 

@@ -5,7 +5,7 @@
 <h1 align="center">Read &amp; Listen Reformation Bibles</h1>
 
 <p align="center">
-  <b>The Bibles of the Reformation, read aloud, word by word, with no internet needed.</b><br>
+  <b>The Bibles of the Reformation, read aloud, word by word. After a one-time download of the narration, no internet needed.</b><br>
   Free. No accounts, no ads, no tracking. iPhone, iPad, Mac and Android.
 </p>
 
@@ -13,7 +13,7 @@
   <a href="LICENSE"><img alt="Code: GPL-3.0" src="https://img.shields.io/badge/code-GPL--3.0-8b1a1a"></a>
   <a href="LICENSE-ASSETS.md"><img alt="Assets: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-8b1a1a"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20Android-3a3a3a">
-  <img alt="Network use: none" src="https://img.shields.io/badge/network%20use-none-2f6f3e">
+  <img alt="Network use: narration download only" src="https://img.shields.io/badge/network%20use-narration%20download%20only-2f6f3e">
 </p>
 
 <p align="center">
@@ -27,13 +27,14 @@
 
 **Our goal is to bring as many Reformation-era Bibles as we can to iOS and Android as the best
 apps of their kind: free for everyone, as private as an app can be, and able to read every word
-aloud with no internet connection.**
+aloud with no internet connection once the narration is downloaded.**
 
 The Bibles that came out of the Reformation shaped whole languages, and most of them are in the
 public domain. Yet the apps that offer them often need a connection to listen, show ads, ask
 for an account, or collect data about their readers. These apps do none of that. Each one carries its whole
-Bible and its whole narration inside the app, so it works on a plane, in a field, or in a
-church with no signal, and nothing a reader does ever leaves the device.
+Bible inside the app and keeps its whole narration on the device after one free download, so it
+works on a plane, in a field, or in a church with no signal, and nothing a reader does ever
+leaves the device.
 
 ## The apps
 
@@ -48,8 +49,9 @@ church with no signal, and nothing a reader does ever leaves the device.
 
 - 📖 **Reads like a book.** Paginated pages in a choice of typefaces, Night, Black or Paper themes,
   and a two-page spread on wide screens and the iPhone Duo.
-- 🔊 **Reads aloud, fully offline.** The whole Bible is narrated inside the app, with each word
-  marked as it is spoken. Playback continues with the screen off.
+- 🔊 **Reads aloud offline.** The whole Bible is narrated, with each word marked as it is
+  spoken. The narration downloads once, free, from the App Store or Google Play, then works with
+  no connection. Playback continues with the screen off.
 - 🔎 **Finds any verse** by reference or by words.
 - 🖍️ **Keeps your study** private: highlights, bookmarks and notes, on your device (and in your own
   iCloud, if you use it).
@@ -92,10 +94,10 @@ review it in your language, [propose an edition](https://github.com/Sethmr/read-
 
 ## Privacy, by design
 
-- **No network code at all.** The apps contain no internet requests, so there is nothing to
-  send, even by accident.
-- **No accounts, ads, analytics or tracking.** The App Store privacy label reads "Data Not
-  Collected".
+- **No network code of our own.** The only download is the narration, fetched by Apple's or
+  Google's own store service. On Android, Google's download library sends Google the device model,
+  Android version and app version.
+- **No accounts, ads, analytics or tracking.**
 - **Your notes stay yours.** They are stored on the device; on Apple devices they can also travel
   through your own iCloud.
 

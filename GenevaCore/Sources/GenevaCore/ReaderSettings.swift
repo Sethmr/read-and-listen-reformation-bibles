@@ -103,6 +103,15 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     /// A fine dotted line under the old words the glossary explains; a tap on one shows its
     /// meaning. Only an edition with a glossary (the 1599 English) offers it.
     public var markOldWords = true
+    /// The optional study reminder (docs/REMINDERS.md). Off by default. Not part of
+    /// `layoutKey`: it changes nothing on the page.
+    public var studyReminder = StudyReminder()
+    /// Optional scripture notifications (docs/REMINDERS.md), with their place in the shuffle.
+    /// Not part of `layoutKey`.
+    public var scriptureNotice = ScriptureNotice()
+    /// With VoiceOver on, say the chapter's name when the voice moves on into a new chapter
+    /// (docs/ACCESSIBILITY.md). Nothing else is announced while it plays. Not in `layoutKey`.
+    public var announceChapters = true
 
     public init() {}
 
@@ -133,10 +142,14 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         openLayout = (try? c.decodeIfPresent(OpenLayout.self, forKey: .openLayout)) ?? d.openLayout
         keepScreenOn = (try? c.decodeIfPresent(Bool.self, forKey: .keepScreenOn)) ?? d.keepScreenOn
         markOldWords = (try? c.decodeIfPresent(Bool.self, forKey: .markOldWords)) ?? d.markOldWords
+        studyReminder = (try? c.decodeIfPresent(StudyReminder.self, forKey: .studyReminder)) ?? d.studyReminder
+        scriptureNotice = (try? c.decodeIfPresent(ScriptureNotice.self, forKey: .scriptureNotice)) ?? d.scriptureNotice
+        announceChapters = (try? c.decodeIfPresent(Bool.self, forKey: .announceChapters)) ?? d.announceChapters
     }
 
     enum CodingKeys: String, CodingKey {
         case theme, font, fontSize, leading, verseLayout, showVerseNumbers, justified
-        case modernLetters, showNoteMarkers, openLayout, keepScreenOn, markOldWords
+        case modernLetters, showNoteMarkers, openLayout, keepScreenOn, markOldWords, studyReminder, scriptureNotice
+        case announceChapters
     }
 }

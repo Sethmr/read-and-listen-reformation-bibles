@@ -19,6 +19,12 @@ import Testing
         ("I Cor 13", "1CO", 13, nil),
         ("first corinthians 13", "1CO", 13, nil),
         ("ps 23", "PSA", 23, nil),
+        // As dictation types them.
+        ("John chapter 3 verse 16", "JHN", 3, 16),
+        ("john three sixteen", "JHN", 3, 16),
+        ("Psalm twenty-three", "PSA", 23, nil),
+        ("psalm twenty three verse one", "PSA", 23, 1),
+        ("first Corinthians chapter thirteen", "1CO", 13, nil),
         ("Psalm 23", "PSA", 23, nil),
         ("psalms 23:1", "PSA", 23, 1),
         ("Psalm 119:105", "PSA", 119, 105),
@@ -72,6 +78,9 @@ import Testing
         "4 john 1",
         "xyz 1",
         "john 3:16 love",
+        // Number words stay words outside a reference.
+        "love one another",
+        "one",
     ]
 
     @Test(arguments: accepted.indices)

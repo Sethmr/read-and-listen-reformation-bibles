@@ -19,6 +19,11 @@
 //                     icon by name (UIImage(named: "AppIcon") raises an exception on iOS 26 and later).
 //   --android <res>   also write the adaptive icon (background, foreground, monochrome) into this res folder
 //   --play <png>      also write the 512 px Play icon here
+//   --large-screens <xcassets>
+//                     also write an asset catalog with the layered icons Apple TV and Apple Vision Pro
+//                     take (Icon Composer documents do not build for them): the tvOS "App Icon & Top
+//                     Shelf Image" brand assets (three parallax layers, and the Top Shelf images) and
+//                     the visionOS "AppIcon" solid image stack (three layers)
 //   --font <ttf>      typeface (default tools/fonts/EBGaramond-Bold.ttf, SIL Open Font License; see
 //                     tools/fonts/OFL.txt). The letters are converted to outlines; no font is shipped.
 import CoreGraphics
@@ -359,6 +364,148 @@ func flat(size: Int, to url: URL) {
     print("Wrote \(url.path)")
 }
 
+// MARK: Apple TV and Apple Vision Pro: layered icons
+
+/// The parts of the icon as separate layers, as tvOS and visionOS stack them: the ground at the
+/// back, the open book in the middle, the word and the year in front.
+enum Depth: String, CaseIterable { case front = "Front", middle = "Middle", back = "Back" }
+
+func layers(_ depth: Depth) -> [Layer] {
+    switch depth {
+    case .front: [digits, title]
+    case .middle: Array(book.reversed())
+    case .back: []
+    }
+}
+
+/// Draws one depth of the icon into a `width` × `height` pixel image: the 1024 design scaled to
+/// `fill` of the height and centred. The back is the ground gradient, edge to edge and opaque.
+func layered(_ depth: Depth, width: Int, height: Int, fill: CGFloat, to url: URL) {
+    let space = CGColorSpace(name: CGColorSpace.sRGB)!
+    let alpha = depth == .back ? CGImageAlphaInfo.noneSkipLast : CGImageAlphaInfo.premultipliedLast
+    guard let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                              space: space, bitmapInfo: alpha.rawValue) else { fatalError("No drawing context") }
+    ctx.translateBy(x: 0, y: CGFloat(height))
+    ctx.scaleBy(x: 1, y: -1)
+    if depth == .back {
+        let sky = CGGradient(colorsSpace: space, colors: [cg(groundTop), cg(groundBottom)] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(sky, start: .zero, end: CGPoint(x: 0, y: CGFloat(height)), options: [])
+    }
+    let s = CGFloat(height) * fill / canvas
+    ctx.translateBy(x: (CGFloat(width) - canvas * s) / 2, y: (CGFloat(height) - canvas * s) / 2)
+    ctx.scaleBy(x: s, y: s)
+    let space2 = space
+    for layer in layers(depth) {
+        ctx.addPath(layer.path)
+        if layer.sheen {
+            let box = layer.path.boundingBoxOfPath
+            let shade = CGGradient(colorsSpace: space2, colors: [cg(goldLight), cg(goldDeep)] as CFArray, locations: [0, 1])!
+            ctx.saveGState()
+            ctx.clip(using: .evenOdd)
+            ctx.drawLinearGradient(shade, start: CGPoint(x: 0, y: box.minY), end: CGPoint(x: 0, y: box.maxY), options: [])
+            ctx.restoreGState()
+        } else {
+            ctx.setFillColor(cg(layer.color))
+            ctx.fillPath(using: .evenOdd)
+        }
+    }
+    savePNG(ctx, to: url)
+}
+
+/// The whole icon flattened into a wide picture (the Top Shelf).
+func shelf(width: Int, height: Int, to url: URL) {
+    let space = CGColorSpace(name: CGColorSpace.sRGB)!
+    guard let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                              space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { fatalError("No drawing context") }
+    ctx.translateBy(x: 0, y: CGFloat(height))
+    ctx.scaleBy(x: 1, y: -1)
+    let sky = CGGradient(colorsSpace: space, colors: [cg(groundTop), cg(groundBottom)] as CFArray, locations: [0, 1])!
+    ctx.drawLinearGradient(sky, start: .zero, end: CGPoint(x: 0, y: CGFloat(height)), options: [])
+    let s = CGFloat(height) * 0.86 / canvas
+    ctx.translateBy(x: (CGFloat(width) - canvas * s) / 2, y: (CGFloat(height) - canvas * s) / 2)
+    ctx.scaleBy(x: s, y: s)
+    for layer in backToFront {
+        ctx.addPath(layer.path)
+        ctx.setFillColor(cg(layer.sheen ? goldLight : layer.color))
+        ctx.fillPath(using: .evenOdd)
+    }
+    savePNG(ctx, to: url)
+}
+
+func savePNG(_ ctx: CGContext, to url: URL) {
+    try! fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    guard let image = ctx.makeImage(),
+          let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil) else {
+        fatalError("Could not create \(url.path)")
+    }
+    CGImageDestinationAddImage(dest, image, nil)
+    guard CGImageDestinationFinalize(dest) else { fatalError("Could not write \(url.path)") }
+}
+
+func json(_ object: Any, to url: URL) {
+    let data = try! JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted, .sortedKeys])
+    try! fm.createDirectory(at: url, withIntermediateDirectories: true)
+    try! data.write(to: url.appendingPathComponent("Contents.json"))
+}
+
+let xcode: [String: Any] = ["author": "xcode", "version": 1]
+
+func writeLargeScreenIcons(catalog: URL) {
+    try? fm.removeItem(at: catalog)
+    json(["info": xcode], to: catalog)
+
+    // tvOS: the brand assets collection, named as Xcode names it.
+    let brand = catalog.appendingPathComponent("App Icon & Top Shelf Image.brandassets")
+    json(["info": xcode, "assets": [
+        ["filename": "App Icon - App Store.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "1280x768"],
+        ["filename": "App Icon.imagestack", "idiom": "tv", "role": "primary-app-icon", "size": "400x240"],
+        ["filename": "Top Shelf Image Wide.imageset", "idiom": "tv", "role": "top-shelf-image-wide", "size": "2320x720"],
+        ["filename": "Top Shelf Image.imageset", "idiom": "tv", "role": "top-shelf-image", "size": "1920x720"],
+    ]], to: brand)
+    for (stack, sizes) in [("App Icon.imagestack", [(400, 240, "1x"), (800, 480, "2x")]),
+                           ("App Icon - App Store.imagestack", [(1280, 768, "1x")])] {
+        let dir = brand.appendingPathComponent(stack)
+        json(["info": xcode, "layers": Depth.allCases.map { ["filename": "\($0.rawValue).imagestacklayer"] }], to: dir)
+        for depth in Depth.allCases {
+            let layerDir = dir.appendingPathComponent("\(depth.rawValue).imagestacklayer")
+            json(["info": xcode], to: layerDir)
+            let set = layerDir.appendingPathComponent("Content.imageset")
+            var images: [[String: Any]] = []
+            for (w, h, scale) in sizes {
+                let file = "\(depth.rawValue.lowercased())-\(w)x\(h).png"
+                // Parallax crops the edges as the icon tilts: the design keeps inside 80% of the height.
+                layered(depth, width: w, height: h, fill: 0.8, to: set.appendingPathComponent(file))
+                images.append(["filename": file, "idiom": "tv", "scale": scale])
+            }
+            json(["info": xcode, "images": images], to: set)
+        }
+    }
+    for (set, w) in [("Top Shelf Image.imageset", 1920), ("Top Shelf Image Wide.imageset", 2320)] {
+        let dir = brand.appendingPathComponent(set)
+        var images: [[String: Any]] = []
+        for scale in [1, 2] {
+            let file = "shelf-\(w * scale)x\(720 * scale).png"
+            shelf(width: w * scale, height: 720 * scale, to: dir.appendingPathComponent(file))
+            images.append(["filename": file, "idiom": "tv", "scale": "\(scale)x"])
+        }
+        json(["info": xcode, "images": images], to: dir)
+    }
+
+    // visionOS: a solid image stack, three layers of 1024 px; the system makes it round.
+    let vision = catalog.appendingPathComponent("AppIcon.solidimagestack")
+    json(["info": xcode, "layers": Depth.allCases.map { ["filename": "\($0.rawValue).solidimagestacklayer"] }], to: vision)
+    for depth in Depth.allCases {
+        let layerDir = vision.appendingPathComponent("\(depth.rawValue).solidimagestacklayer")
+        json(["info": xcode], to: layerDir)
+        let set = layerDir.appendingPathComponent("Content.imageset")
+        let file = "\(depth.rawValue.lowercased())-1024.png"
+        // The round mask cuts the corners of the square: the design keeps inside 78%.
+        layered(depth, width: 1024, height: 1024, fill: 0.78, to: set.appendingPathComponent(file))
+        json(["info": xcode, "images": [["filename": file, "idiom": "vision", "scale": "2x"]]], to: set)
+    }
+    print("Wrote \(catalog.path) (\(word) \(year))")
+}
+
 // MARK: Android adaptive icon
 
 func writeAndroid(res: URL) {
@@ -440,3 +587,4 @@ if let icon = options["icon"] { writeIconDocument(to: URL(fileURLWithPath: icon)
 if let artwork = options["artwork"] { flat(size: 1024, to: URL(fileURLWithPath: artwork)) }
 if let res = options["android"] { writeAndroid(res: URL(fileURLWithPath: res)) }
 if let play = options["play"] { flat(size: 512, to: URL(fileURLWithPath: play)) }
+if let catalog = options["large-screens"] { writeLargeScreenIcons(catalog: URL(fileURLWithPath: catalog)) }

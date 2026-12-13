@@ -83,10 +83,23 @@ The cost to the English app is a change of task names, not of output: `assembleD
 `assembleGenevaDebug`, `testDebugUnitTest` became `testGenevaDebugUnitTest`, and the release
 bundle is `packageGenevaReleaseBundle`. `android/tools/bundle_release.sh` takes the edition
 (default `geneva`) and writes `app/build/outputs/bundle/<id>Release/app-<id>-release.aab`.
+`android/tools/check_bundle.py` checks a bundle of any edition against that edition's own data
+(its books, timing files and recordings, its Bible's name, its application id in the launcher
+shortcuts, the narration packs' sizes against its `narration-sizes.json`);
+`android/tools/check_bundle_selftest.py` proves each check fails on broken input.
 
 The two narration asset packs (`narration_ot`, `narration_nt`) are shared modules whose files are
 links made by `android/tools/link_audio.sh <id>`. They hold whichever edition was linked last, so
 a release bundle is made for one edition at a time (`bundle_release.sh` links first).
+
+The packs are **on-demand** for every edition (docs/NARRATION_DOWNLOAD.md, "Android"): a store
+install has no audio, and the app offers the narration on first launch, stating its size, and
+downloads it through Google Play only on the reader's yes. The size comes from
+`data/narration-sizes.json`, which the Gradle task `narrationSizes<Edition>` writes from that
+edition's `Audio/` folder and timing files at build time (or copies from the edition's committed
+`narration-sizes.json` when the audio is not on the Mac). The card's phrases are in every
+edition's `phrases.json` like any other. A debug APK still carries its sample chapters inside it
+and never offers the download; `-Pgeneva.debugAudio=false` builds one without them.
 
 ## What is per app, and where it is set
 
@@ -340,6 +353,32 @@ xcodebuild -project Geneva.xcodeproj -list
 
 Both targets and a scheme for each must be listed.
 
+## 8b. The extensions and 1.2 settings (mechanical)
+
+```bash
+python3 -I tools/edition_strings.py <id>
+```
+
+```bash
+python3 -I tools/edition_extensions.py <id>
+```
+
+The first writes `Editions/<id>/Widgets/` (the widget's catalog and gallery samples) and
+`Bundle/AppShortcuts.xcstrings` (Siri's phrases, from `"appShortcuts"` in `phrases.json`). The
+second adds the widget extension `<Target>Widgets` and the narration downloader
+`<Target>NarrationDownloader`, embeds both, and gives the app iOS 26, `APP_SHORTCUTS`,
+`NARRATION_PACKS=1`, a Release build without `*.m4a`, and its own `Config/<Target>.entitlements`
+(CarPlay audio, App Group `group.<bundle id>`, iCloud key-value store). Then build the packs and
+the size file:
+
+```bash
+python3 -I tools/build_asset_packs.py --audio Editions/<id>/Bundle/Audio --data Editions/<id>/Bundle --out data/asset-packs/<id>
+```
+
+and check the edition with `python3 -I tools/check_release.py --edition <id>`. Before a device
+or store build the parent registers `<bundle id>`, `<bundle id>.widgets`,
+`<bundle id>.NarrationDownloader` and `group.<bundle id>`, with CarPlay Audio on the app id.
+
 ## 9. The Android flavor (mechanical)
 
 Add one line to `editions` in `android/app/build.gradle.kts`:
@@ -466,9 +505,11 @@ voice; the items in `doubts`; anything the text audit lists that was left as it 
 - CrossWire module in the "Calvin" versification: 62 psalms count the title as verse 1. The
   reader handles it; each edition keeps its own numbering, so nothing is renumbered.
 - Found by the French job: the module is not all Martin. Exodus 10, 2 Chronicles and Job (1,921
-  verses) are Ostervald's text (they match `fra_fob`, whose edition is unknown). It is disclosed
-  in the credits and `Editions/martin/CORRECTIONS.md`; keeping, replacing or relabelling those
-  books is Seth's decision, and `legal-gate` should look at it before a release.
+  verses) are Ostervald's text (they match `fra_fob`, whose edition is unknown). 1.0 shipped them
+  labelled; from 1.0.1 they are Martin's own text, transcribed from the 1744 printing
+  (`Editions/martin/1744/README.md`) and read by the build through `edition.json` `supplement`
+  (`tools/edition_text.py`: a transcription in the edition folder replaces the listed chapters,
+  with exactly the download's verse numbers).
 - The reader reports one problem, a mislabelled chapter tag in Haggai whose text is right: it is
   listed in `source.knownProblems`.
 - `clean.replace`: the pilot's three rules that cut the website's rule lines, "Retournez au
@@ -572,8 +613,8 @@ None of this is done for Spanish. Each needs Seth's yes, and the first three nee
    hour's listening to the voice.
 5. The full narration run and the listening check (both done for Spanish on 2026-12-09; a
    native listener has still not heard it).
-6. A release checker for the edition: `tools/check_release.py` and `android/tools/check_bundle.py`
-   check the English app only (book, verse and recording counts are the English ones).
+6. A release checker for the edition: done on iOS (`tools/check_release.py --edition <id>`,
+   2026-12-10); `android/tools/check_bundle.py` still checks the English counts only.
 7. The lock-screen picture for the edition (see "Known gaps").
 
 # Known gaps
@@ -591,6 +632,6 @@ None of this is done for Spanish. Each needs Seth's yes, and the first three nee
   does it is not known.
 - The debug launch argument `-genevaSavedTab` takes the English tab names ("My notes") in every
   edition.
-- About's iCloud sentence assumes the app has the iCloud key-value entitlement. The sibling
-  targets share `Config/Geneva.entitlements`; nothing was checked against a registered bundle id,
-  because none is registered.
+- About's iCloud sentence assumes the app has the iCloud key-value entitlement. Each sibling has
+  its own `Config/<Target>.entitlements` since 1.2; only Martin's bundle id is registered, and
+  nothing was checked against a registered id for the other two.

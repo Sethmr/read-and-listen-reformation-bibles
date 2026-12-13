@@ -123,11 +123,14 @@ def build(ident):
     check(not gone, "source.knownProblems lists what the reader no longer reports: " + "; ".join(gone))
     clean = cleaner(cfg.get("clean", {}))
     report = [f"edition {ident}: {cfg['edition']}", f"source {src['module']} sha256 {digest}", ""]
+    verses, supplied = supplement(ident, cfg, t.verses)
+    if supplied:
+        report[2:2] = [supplied]
 
     # -- verses, in canonical order; a verse slot the source leaves empty is left out
     books = collections.OrderedDict((b, collections.OrderedDict()) for b in texts.BOOKS)
     empty, changed = [], 0
-    for (b, c, v), raw in t.verses.items():
+    for (b, c, v), raw in verses.items():
         text = clean(raw)
         if not text:
             empty.append(f"{b} {c}:{v}")
@@ -222,7 +225,17 @@ def build(ident):
     for key in ("searchFold", "modernLetters", "ordinals"):
         if key in cfg.get("index", {}):
             index[key] = cfg["index"][key]
-    unknown = set(cfg.get("index", {})) - {"searchFold", "modernLetters", "ordinals"}
+    # chapterEditions: chapters whose text is another translation's ({"JOB": "Ostervald",
+    # "EXO 10": "Ostervald"}); the apps cite that name for them instead of the edition's.
+    borrowed = cfg.get("index", {}).get("chapterEditions")
+    if borrowed is not None:
+        for ref, name in borrowed.items():
+            m = re.fullmatch(r"(\w{3})(?: (\d+))?", ref)
+            check(m is not None and m.group(1) in books, f"chapterEditions: bad ref {ref!r} (want \"JOB\" or \"EXO 10\")")
+            check(m.group(2) is None or int(m.group(2)) in books[m.group(1)], f"chapterEditions: no chapter {ref}")
+            check(isinstance(name, str) and name.strip() == name and name, f"chapterEditions: {ref}: empty or padded name")
+        index["chapterEditions"] = borrowed
+    unknown = set(cfg.get("index", {})) - {"searchFold", "modernLetters", "ordinals", "chapterEditions"}
     check(not unknown, f"edition.json index: unknown key {sorted(unknown)}")
     index["books"] = []
     seen_alias = {}
@@ -292,6 +305,52 @@ def build(ident):
         fh.write("\n".join(report) + "\n")
     print("\n".join(report[3:9]))
     return 0
+
+
+def supplement(ident, cfg, source_verses):
+    """edition.json "supplement": chapters whose text the download gets wrong, taken instead from a
+    transcription kept in the edition folder, {"file": "1744/modern.tsv", "chapters": ["EXO 10",
+    "JOB"]}. The file has one verse a line, "JOB 1:1<TAB>text", and must give exactly the verse
+    numbers the download has for each listed chapter (so the numbering, the index and the narration
+    slots stay as they are) and nothing else. Its text goes through the same cleaning as the
+    download's. Returns the verses with those chapters replaced, and a report line."""
+    sup = cfg.get("supplement")
+    if not sup:
+        return source_verses, None
+    path = os.path.join(edition_dir(ident), sup["file"])
+    check(os.path.exists(path), f"supplement: missing {os.path.relpath(path, ROOT)}")
+    wanted = set()
+    for ref in sup["chapters"]:
+        m = re.fullmatch(r"(\w{3})(?: (\d+))?", ref)
+        check(m is not None, f"supplement.chapters: bad ref {ref!r} (want \"JOB\" or \"EXO 10\")")
+        b, c = m.group(1), m.group(2)
+        chapters = {cc for (bb, cc, _) in source_verses if bb == b}
+        check(chapters, f"supplement.chapters: the source has no book {b}")
+        if c is None:
+            wanted |= {(b, cc) for cc in chapters}
+        else:
+            check(int(c) in chapters, f"supplement.chapters: the source has no chapter {ref}")
+            wanted.add((b, int(c)))
+    given = {}
+    with open(path, encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            line = line.rstrip("\n")
+            if not line:
+                continue
+            m = re.fullmatch(r"(\w{3}) (\d+):(\d+)\t(.+)", line)
+            check(m is not None, f"{sup['file']} line {n}: want \"BOOK C:V<TAB>text\"")
+            key = (m.group(1), int(m.group(2)), int(m.group(3)))
+            check(key[:2] in wanted, f"{sup['file']} line {n}: {key[0]} {key[1]} is not in supplement.chapters")
+            check(key not in given, f"{sup['file']} line {n}: {key[0]} {key[1]}:{key[2]} given twice")
+            given[key] = m.group(4)
+    for b, c in sorted(wanted):
+        have = sorted(v for (bb, cc, v) in source_verses if (bb, cc) == (b, c))
+        got = sorted(v for (bb, cc, v) in given if (bb, cc) == (b, c))
+        check(have == got, f"supplement: {b} {c} has {len(got)} verses {got[:2]}..{got[-2:]}, the source {len(have)}")
+    out = collections.OrderedDict()
+    for key, raw in source_verses.items():
+        out[key] = given[key] if key[:2] in wanted else raw
+    return out, f"supplement {sup['file']} sha256 {sha256(path)}: {len(wanted)} chapters, {len(given)} verses"
 
 
 def alias_key(s):

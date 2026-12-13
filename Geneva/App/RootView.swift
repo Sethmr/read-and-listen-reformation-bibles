@@ -52,6 +52,7 @@ struct RootView: View {
                 case .verse(let ref): VerseActionsView(ref: ref)
                 case .notes(let ref): NotesView(ref: ref)
                 case .myNote(let ref): MyNoteEditor(ref: ref)
+                case .narration: NarrationOfferView()
                 }
             }
             // Given to the sheet by hand, not left to be inherited. Running on a Mac (as an
@@ -61,6 +62,13 @@ struct RootView: View {
             .environment(model)
             .environment(readerReport)
             .environment(\.openMyNote, OpenMyNoteAction { openMyNote($0) })
+            // Opaque, not Liquid Glass: at half height a glass sheet lets the page's text show
+            // through behind its own, and both are hard to read (the accessibility audit's
+            // contrast check failed on every half-height sheet).
+            .presentationBackground(.background)
+            // Magic Tap plays and pauses from every sheet too: a sheet is a window of its own
+            // to VoiceOver, so the action on the page underneath does not reach it.
+            .accessibilityAction(.magicTap) { magicTap() }
         }
         // Outside the sheet so the sheets (verse menu) see it as well as the player bar.
         .environment(\.openMyNote, OpenMyNoteAction { openMyNote($0) })
@@ -77,6 +85,22 @@ struct RootView: View {
             model.notesRequest = nil
             model.selection = nil
             planToOpen = id
+            route = .plans
+        }
+        // The menu bar on a Mac, or a keyboard shortcut on an iPad (MenuCommands.swift).
+        .onChange(of: MenuRequests.shared.routeToken) {
+            guard let requested = MenuRequests.shared.route else { return }
+            closeSheets()
+            planToOpen = nil
+            route = requested
+        }
+        .onChange(of: MenuRequests.shared.playToken) { magicTap() }
+        // A widget's link, or a Siri or Shortcuts action, moved the reader: show the page.
+        .onOpenURL { AppLinks.shared.open($0) }
+        .onChange(of: AppLinks.shared.revealToken) { closeSheets() }
+        .onChange(of: AppLinks.shared.plansToken) {
+            closeSheets()
+            planToOpen = nil
             route = .plans
         }
         // The system's rating prompt, at the model's calm moments (RatingPrompt.swift).
@@ -115,6 +139,10 @@ struct RootView: View {
             return
         }
         guard listening.isAvailable else { return }
+        if model.needsNarrationDownload(at: model.position) {
+            model.narration.offer()
+            return
+        }
         guard listening.canListen(at: model.position) else {
             UIAccessibility.post(notification: .announcement, argument: String(localized: "There is no recording for this chapter."))
             return
@@ -150,12 +178,21 @@ struct RootView: View {
         noteEditing = ref
     }
 
+    /// Closes every sheet, for a link that takes the reader to a page.
+    private func closeSheets() {
+        noteEditing = nil
+        model.notesRequest = nil
+        model.selection = nil
+        route = nil
+    }
+
     /// One sheet at a time: the note editor wins over Geneva notes, which win over the verse
     /// menu, which wins over a control's sheet.
     private var sheetBinding: Binding<ChromeSheet?> {
         Binding(
             get: {
                 if let ref = noteEditing { return .myNote(ref) }
+                if model.narration.offerShown { return .narration }
                 if let ref = model.notesRequest { return .notes(ref) }
                 if let ref = model.selection { return .verse(ref) }
                 return route.map(ChromeSheet.route)
@@ -167,6 +204,8 @@ struct RootView: View {
                     // used behind it, so a verse menu or notes opened from there return to it.
                     if noteEditing != nil {
                         noteEditing = nil
+                    } else if model.narration.offerShown {
+                        model.narration.offerShown = false
                     } else if model.notesRequest != nil || model.selection != nil {
                         model.notesRequest = nil
                         model.selection = nil
@@ -177,6 +216,7 @@ struct RootView: View {
                 case .verse(let ref): model.selection = ref
                 case .notes(let ref): model.notesRequest = ref
                 case .myNote(let ref): noteEditing = ref
+                case .narration: model.narration.offerShown = true
                 }
             })
     }
@@ -226,6 +266,8 @@ enum ChromeSheet: Identifiable, Hashable {
     case verse(VerseRef)
     case notes(VerseRef)
     case myNote(VerseRef)
+    /// The narration download card (NarrationViews.swift).
+    case narration
 
     var id: String {
         switch self {
@@ -233,6 +275,7 @@ enum ChromeSheet: Identifiable, Hashable {
         case .verse(let ref): "verse-\(ref)"
         case .notes(let ref): "notes-\(ref)"
         case .myNote(let ref): "mynote-\(ref)"
+        case .narration: "narration"
         }
     }
 }
@@ -241,14 +284,14 @@ private extension View {
     /// The status bar shows with the controls. iOS 27 has a toolbar-visibility placement for
     /// it; iOS 26 uses the older modifier.
     ///
-    /// Not on a Mac, where the app runs as an iPad app and there is no status bar. There a sheet
+    /// Not on a Mac (as an iPad app or built for Mac Catalyst), where there is no status bar. There a sheet
     /// that grows to full height takes over the status bar from a page that hides it, UIKit
     /// reports a change of visibility in the middle of a layout pass, and AppKit stops the app
     /// ("more Layout Window passes than there are views"; seen 2026-12-07 on macOS 27.2 by
     /// scrolling the settings sheet up). With nothing hidden there is no change to report.
     @ViewBuilder
     func statusBarVisibility(visible: Bool) -> some View {
-        if ProcessInfo.processInfo.isiOSAppOnMac {
+        if ProcessInfo.processInfo.isiOSAppOnMac || ProcessInfo.processInfo.isMacCatalystApp {
             self
         } else if #available(iOS 27.0, *) {
             toolbarVisibility(visible ? .automatic : .hidden, for: .statusBar)

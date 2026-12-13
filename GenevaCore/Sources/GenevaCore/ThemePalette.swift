@@ -25,6 +25,13 @@ public struct RGBColor: Sendable, Hashable, Codable {
         return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue)
     }
 
+    /// This colour laid over `background` at `alpha` (0...1), as a translucent tint is drawn.
+    public func over(_ background: RGBColor, alpha: Double) -> RGBColor {
+        RGBColor(red: red * alpha + background.red * (1 - alpha),
+                 green: green * alpha + background.green * (1 - alpha),
+                 blue: blue * alpha + background.blue * (1 - alpha))
+    }
+
     /// WCAG 2 contrast ratio between two colours, 1...21.
     public static func contrast(_ a: RGBColor, _ b: RGBColor) -> Double {
         let la = a.relativeLuminance, lb = b.relativeLuminance
@@ -36,6 +43,39 @@ public enum HighlightColor: String, Codable, Sendable, CaseIterable, Identifiabl
     case yellow, green, blue, rose
     public var id: String { rawValue }
     public var displayName: String { phrase(rawValue.capitalized) }
+
+    /// The colour at full strength, for the bar under a highlight when colour alone must not
+    /// carry the meaning (Differentiate Without Colour, Increase Contrast) and the rim of its
+    /// swatch. At least 3:1 against the page of every theme of its kind (dark or light), as WCAG
+    /// asks of a graphic (MarkContrastTests).
+    public func mark(isDark: Bool) -> RGBColor {
+        let hex: UInt32 = switch (self, isDark) {
+        case (.yellow, true): 0xE3C04A
+        case (.green, true): 0x5FBF7A
+        case (.blue, true): 0x6BA6F0
+        case (.rose, true): 0xE77A9B
+        case (.yellow, false): 0x8A6A00
+        case (.green, false): 0x2E7D46
+        case (.blue, false): 0x2F6DB5
+        case (.rose, false): 0xB5446A
+        }
+        return RGBColor(hex: hex)
+    }
+}
+
+/// How strongly the accent is laid over the page (or a highlight) for each mark the reader
+/// draws behind text. Shared by the reader and `MarkContrastTests`, which hold every one of them
+/// to 4.5:1 for the text on top, in every theme, over every highlight.
+public enum AccentTint {
+    /// The verse being read aloud.
+    public static let verse = 0.08
+    /// The word being read aloud, over the verse tint.
+    public static func word(isDark: Bool) -> Double { isDark ? 0.25 : 0.32 }
+    /// The verse whose menu is open.
+    public static let selection = 0.18
+    /// The verse a jump landed on, for a moment. Lighter in the dark themes, where 0.32 over a
+    /// yellow highlight took the Black theme's text just under 4.5:1.
+    public static func jump(isDark: Bool) -> Double { isDark ? 0.26 : 0.32 }
 }
 
 /// The colours of one theme. Highlights are background fills behind verse text.

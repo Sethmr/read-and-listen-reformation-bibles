@@ -157,7 +157,7 @@ data class ReaderGeometry(
     /** One frame (narrow) or two (spread, left then right), all the same size. */
     val textFrames: List<Rect>,
     val footerFrames: List<Rect>,
-    /** The strip between the two pages of a spread, centred on the window's centre line. */
+    /** The strip between the two pages of a spread: on the window's centre line, or round the hinge. */
     val gutter: Rect?,
 ) {
     val columnWidth: Int get() = textFrames.first().width.roundToInt()
@@ -173,6 +173,10 @@ data class ReaderGeometry(
         fun make(
             width: Float, height: Float, left: Float, top: Float, right: Float, bottom: Float,
             em: Float, footerHeight: Float, dp: Float,
+            /** A fold that splits the window into a left and a right side (Jetpack WindowManager's
+             *  separating `FoldingFeature`, as an x range in this view): the spread's gutter is the
+             *  hinge itself, so no line crosses it. null on a phone, a tablet or a fold lying flat. */
+            hinge: ClosedFloatingPointRange<Float>? = null,
         ): ReaderGeometry {
             val available = max(0f, width - left - right)
             val measure = floor(MEASURE_EM * em)
@@ -184,14 +188,18 @@ data class ReaderGeometry(
             val textHeight = max(1f, floor(textBottom - textTop))
             // Spread: the gutter sits on the window's centre line (the fold), and the two equal
             // columns hug it; any extra width goes to the outer margins.
-            val gutterWidth = 2 * margin
-            val centre = (width / 2).roundToInt().toFloat()
+            // With a hinge across the window, the gutter is the hinge and a margin on each side.
+            val fold = hinge?.takeIf { it.start > left && it.endInclusive < width - right }
+            val gutterWidth = if (fold != null) (fold.endInclusive - fold.start) + 2 * margin else 2 * margin
+            val centre = fold?.let { ((it.start + it.endInclusive) / 2).roundToInt().toFloat() } ?: (width / 2).roundToInt().toFloat()
             val spreadColumn = floor(
                 min(min(centre - gutterWidth / 2 - left - margin, width - centre - gutterWidth / 2 - right - margin), measure),
             )
-            val wide = available >= MINIMUM_SPREAD_WIDTH_DP * dp &&
-                available - 2 * margin > COMFORTABLE_MEASURE_EM * em &&
-                spreadColumn >= MINIMUM_SPREAD_COLUMN_EM * em
+            // A separating fold makes a spread whenever each side holds a page: a single page
+            // would run across the hinge.
+            val wide = spreadColumn >= MINIMUM_SPREAD_COLUMN_EM * em && (
+                fold != null || (available >= MINIMUM_SPREAD_WIDTH_DP * dp && available - 2 * margin > COMFORTABLE_MEASURE_EM * em)
+            )
             if (wide) {
                 val l = Rect(centre - gutterWidth / 2 - spreadColumn, textTop, centre - gutterWidth / 2, textTop + textHeight)
                 val r = Rect(centre + gutterWidth / 2, textTop, centre + gutterWidth / 2 + spreadColumn, textTop + textHeight)

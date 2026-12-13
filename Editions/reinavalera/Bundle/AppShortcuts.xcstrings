@@ -1,0 +1,106 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Continue listening in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sigue escuchando en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Keep listening in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continúa escuchando en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open ${book} in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre ${book} en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open a book in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre un libro en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open my reading plan in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre mi plan de lectura en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open today's reading in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la lectura de hoy en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Read ${book} in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lee ${book} en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Read aloud in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lee en voz alta en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Resume ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reanuda ${applicationName}"
+          }
+        }
+      }
+    },
+    "Today's reading in ${applicationName}": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lectura de hoy en ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -30,8 +30,22 @@ import Foundation
 /// arguments or after it has been completed. `-genevaAssistive 1` keeps the controls on screen
 /// as VoiceOver and Switch Control do (the simulator runs neither).
 ///
+/// The TV page of AirPlay mirroring (ExternalReadAlong.swift), where the simulator cannot attach
+/// a screen: `-genevaExternalPreview tv` shows that page in place of the app, `phone` shows the
+/// app with its "Showing on" line.
+///
 /// Older systems: `-genevaOlderChrome 1` draws the controls and the player bar as iOS 17 and 18
 /// do (material, not Liquid Glass) on any system, to check that surface without an old simulator.
+///
+/// Study reminder: `-genevaStudyReminder "21:30|2,4,6"` turns it on at that time on those
+/// weekdays (1 is Sunday; `all` for every day), as the settings page would once allowed
+/// (`-genevaSheet settings -genevaStudyReminderPage 1` opens that page); the
+/// notices are scheduled only if notifications are already allowed. Every reschedule prints each
+/// notice it schedules, or why it could not, to the log (category `reminders`).
+///
+/// Verse notifications: `-genevaScripture "interval|60|anywhere"` (every hour, 8:00 to 21:00) or
+/// `"daily|08:30|curated"`, `"weekdays|08:30|curated"` (Monday to Friday) turns them on as the page
+/// would once allowed; `-genevaSheet settings -genevaScripturePage 1` opens their page.
 ///
 /// Rating prompt: `-genevaAskForRating 1` asks the system for its rating prompt two seconds
 /// after launch, whatever the rule says, and records nothing (RatingPrompt.swift). A launch with
@@ -48,6 +62,15 @@ enum DebugLaunch {
         let given = arguments
         if given[FirstRun.doneKey] != nil { return false }
         return given.keys.contains { $0.hasPrefix("geneva") }
+    }
+
+    /// `-genevaExternalPreview tv|phone`, see above.
+    static var externalPreview: String? {
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        defaults.string(forKey: "genevaExternalPreview")
+        #else
+        nil
+        #endif
     }
 
     /// True when any `-geneva…` argument was given. A scripted launch seeds highlights and
@@ -68,12 +91,47 @@ enum DebugLaunch {
     /// `-genevaAssistive 1`: hold the controls on screen as an assistive mode would.
     static var assistive: Bool { defaults.bool(forKey: "genevaAssistive") }
 
+    /// `-genevaTallSheets 1`: open the half-height sheets at full height, so the accessibility
+    /// audit in GenevaUITests sees them whole rather than scaled behind the page.
+    static var tallSheets: Bool { defaults.bool(forKey: "genevaTallSheets") }
+
     static func apply(to model: AppModel) {
         if let raw = defaults.string(forKey: "genevaTheme"), let theme = Theme(rawValue: raw) {
             model.settings.theme = theme
         }
         if let raw = defaults.string(forKey: "genevaOpenLayout"), let layout = OpenLayout(rawValue: raw) {
             model.settings.openLayout = layout
+        }
+        if let text = defaults.string(forKey: "genevaScripture") {
+            let parts = text.split(separator: "|").map(String.init)
+            if parts.count == 3, let cadence = ScriptureNotice.Cadence(rawValue: parts[0]),
+               let source = ScriptureNotice.Source(rawValue: parts[2]) {
+                var notice = model.settings.scriptureNotice
+                notice.cadence = cadence
+                notice.source = source
+                let clock = parts[1].split(separator: ":").compactMap { Int($0) }
+                if cadence == .interval, let every = Int(parts[1]) {
+                    notice.intervalMinutes = every
+                } else if clock.count == 2 {
+                    notice.minutes = clock[0] * 60 + clock[1]
+                }
+                if cadence == .weekdays { notice.weekdays = [2, 3, 4, 5, 6] }
+                notice.isOn = true
+                model.settings.scriptureNotice = notice
+            }
+        }
+        if let text = defaults.string(forKey: "genevaStudyReminder") {
+            let parts = text.split(separator: "|").map(String.init)
+            let clock = (parts.first ?? "").split(separator: ":").compactMap { Int($0) }
+            if clock.count == 2 {
+                model.settings.studyReminder.minutes = clock[0] * 60 + clock[1]
+                if parts.count > 1, parts[1] != "all" {
+                    model.settings.studyReminder.weekdays = Set(parts[1].split(separator: ",").compactMap { Int($0) })
+                } else {
+                    model.settings.studyReminder.weekdays = StudyReminder.allWeekdays
+                }
+                model.settings.studyReminder.isOn = true
+            }
         }
         if let text = defaults.string(forKey: "genevaJump"), let parsed = model.parseReference(text) {
             model.go(to: parsed)

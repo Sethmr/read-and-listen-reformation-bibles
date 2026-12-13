@@ -4,7 +4,7 @@ import os
 
 /// The lists on the car screen and what tapping them does.
 ///
-/// Root: "Resume" (when there is a place to go back to), then the books under "Old Testament" and
+/// Root: "Continue listening" (when there is a place to go back to), then the books under "Old Testament" and
 /// "New Testament". A book opens its chapters; a chapter starts listening at its first verse and
 /// shows Now Playing. Every phrase here is one the app already has, so the sibling Bibles need no
 /// new translations.
@@ -54,7 +54,7 @@ final class CarPlayLibrary {
         var isPlaying = false
         /// The chapter of the open session, nil when none is open.
         var chapter: ChapterRef?
-        /// With no session open: where "Resume" would start.
+        /// With no session open: where "Continue listening" would start.
         var resume: VerseRef?
     }
 
@@ -126,18 +126,19 @@ final class CarPlayLibrary {
         return sections
     }
 
-    /// "Resume" and where it goes on: the chapter being heard, or the verse listening stopped at.
+    /// "Continue listening" and where it goes on: the chapter being heard, or the verse listening stopped at.
     private func resumeItem(_ state: State) -> CPListItem? {
         guard let model else { return nil }
         let detail: String
         if let chapter = state.chapter {
             detail = model.store.format(chapter)
         } else if let verse = state.resume {
-            detail = model.store.format(verse)
+            // Said as words, not "23:4", which the car's voice can read as a time.
+            detail = model.spoken(verse)
         } else {
             return nil
         }
-        let item = CPListItem(text: String(localized: "Resume"), detailText: detail,
+        let item = CPListItem(text: String(localized: "Continue listening"), detailText: detail,
                               image: UIImage(systemName: "play.fill"))
         item.isPlaying = state.isPlaying
         item.handler = { [weak self] _, completion in
@@ -166,9 +167,16 @@ final class CarPlayLibrary {
     }
 
     private func bookItem(_ book: BookInfo, _ state: State) -> CPListItem {
-        let recorded = model?.listening.timing.hasTiming(book.id) ?? false
+        let hasTiming = model?.listening.timing.hasTiming(book.id) ?? false
+        // A downloadable narration not on the phone yet is greyed like a book with no recording;
+        // the download is started in the app, never from the car.
+        let downloaded = model?.narration.isOnDevice(book.id) ?? false
+        let recorded = hasTiming && downloaded
+        let detail: String? = recorded ? nil
+            : hasTiming ? String(localized: "Download the narration in the app.")
+            : String(localized: "This book has no recording.")
         let item = CPListItem(text: book.name,
-                              detailText: recorded ? nil : String(localized: "This book has no recording."),
+                              detailText: detail,
                               image: nil, accessoryImage: nil, accessoryType: .disclosureIndicator)
         item.isEnabled = recorded
         item.isPlaying = state.isPlaying && state.chapter?.book == book.id

@@ -35,6 +35,8 @@ public final class BibleStore: Sendable {
     public let hasModernLetters: Bool
     /// Words typed before a numbered book, if the edition gives its own.
     public let ordinals: [String: String]?
+    /// Chapters whose text is another translation's (`BibleIndex.chapterEditions`).
+    public let chapterEditions: [String: String]
 
     private let booksByID: [String: BookInfo]
     private let positions: [String: Int]
@@ -89,6 +91,7 @@ public final class BibleStore: Sendable {
         }
         self.directory = directory
         self.edition = index.edition
+        self.chapterEditions = index.chapterEditions ?? [:]
         self.source = index.source
         self.books = index.books.sorted { $0.ordinal < $1.ordinal }
         (self.language, self.searchFold, self.hasModernLetters, self.ordinals) = Self.traits(index)
@@ -98,10 +101,17 @@ public final class BibleStore: Sendable {
         (self.booksByID, self.positions) = Self.lookups(self.books)
     }
 
+    /// The translation a chapter's text actually is: the edition, unless the index names another for
+    /// that chapter or its book (a source that fills a gap with another translation).
+    public func edition(for chapter: ChapterRef) -> String {
+        chapterEditions["\(chapter.book) \(chapter.chapter)"] ?? chapterEditions[chapter.book] ?? edition
+    }
+
     /// An in-memory store (previews, tests). Books without text read as empty.
     public init(index: BibleIndex, texts: [BookText], notes: [BookNotes] = []) {
         self.directory = nil
         self.edition = index.edition
+        self.chapterEditions = index.chapterEditions ?? [:]
         self.source = index.source
         self.books = index.books.sorted { $0.ordinal < $1.ordinal }
         (self.language, self.searchFold, self.hasModernLetters, self.ordinals) = Self.traits(index)

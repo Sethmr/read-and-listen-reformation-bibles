@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.DragInteraction
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
@@ -23,7 +24,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.focus.focusTarget
+import com.manugames.geneva.ui.announce
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.platform.LocalContext
+import androidx.window.layout.FoldingFeature
+import androidx.window.layout.WindowInfoTracker
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -92,6 +105,22 @@ class ReaderHandle {
 }
 
 /**
+ * The x range, in the window, of a fold that splits it into a left and a right side (Jetpack
+ * WindowManager's `FoldingFeature` when `isSeparating` and vertical), or null. The reader fills
+ * the window edge to edge, so the window's coordinates are the reader's.
+ */
+@Composable
+private fun rememberVerticalHinge(): ClosedFloatingPointRange<Float>? {
+    val activity = LocalContext.current as? android.app.Activity ?: return null
+    val layouts = remember(activity) { WindowInfoTracker.getOrCreate(activity).windowLayoutInfo(activity) }
+    val info by layouts.collectAsState(initial = null)
+    val fold = info?.displayFeatures?.filterIsInstance<FoldingFeature>()?.firstOrNull {
+        it.isSeparating && it.orientation == FoldingFeature.Orientation.VERTICAL
+    } ?: return null
+    return fold.bounds.left.toFloat()..fold.bounds.right.toFloat()
+}
+
+/**
  * The paginated reader: pages like a book, one page in a narrow window and a two-page spread
  * in a wide one, across chapters and books. A port of Geneva/Reader/ReaderHostController.swift.
  */
@@ -101,7 +130,12 @@ fun ReaderScreen(
     model: AppModel, handle: ReaderHandle, modifier: Modifier = Modifier,
     /** Room kept clear at the top and bottom when the controls never hide (a screen reader is on). */
     chromeTop: Dp = 0.dp, chromeBottom: Dp = 0.dp,
+    /** A verse's "Add my note" or "My note" action, from TalkBack. */
+    openMyNote: (VerseRef) -> Unit = {},
+    /** TalkBack is on: a page the reader turns says where it is ("John 3, page 2 of 9"); one the voice turns says nothing. */
+    announcePages: Boolean = false,
 ) {
+    val view = LocalView.current
     val palette = LocalPalette.current
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
@@ -112,6 +146,8 @@ fun ReaderScreen(
     // Insets that do not change when the status bar hides with the controls, so showing the
     // controls never re-flows the page.
     val insets = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
+    // A book-style foldable half open, or a hinge that hides pixels: where the fold is.
+    val hinge = rememberVerticalHinge()
 
     BoxWithConstraints(modifier.fillMaxSize().background(palette.background)) {
         val width = constraints.maxWidth.toFloat()
@@ -127,11 +163,11 @@ fun ReaderScreen(
         val insetRight = insets.getRight(density, direction).toFloat()
         val insetBottom = insets.getBottom(density).toFloat()
         val geometry = remember(
-            width, height, insetLeft, insetTop, insetRight, insetBottom, style.em, bar, footerHeight, extraTop, extraBottom,
+            width, height, insetLeft, insetTop, insetRight, insetBottom, style.em, bar, footerHeight, extraTop, extraBottom, hinge,
         ) {
             ReaderGeometry.make(
                 width, height, insetLeft, insetTop + extraTop, insetRight, insetBottom + bar + extraBottom,
-                style.em, footerHeight, dp,
+                style.em, footerHeight, dp, hinge,
             )
         }
         val paginator = remember(style.key, geometry.columnWidth, geometry.pageHeight, model.contentRevision) {
@@ -184,6 +220,8 @@ fun ReaderScreen(
 
         // Turning pages by hand during a listening session stops the page following the voice.
         val turnedByHand = remember { booleanArrayOf(false) }
+        // A turn the voice made, so the page that comes says nothing.
+        val turnedByVoice = remember { booleanArrayOf(false) }
         LaunchedEffect(pagerState) {
             pagerState.interactionSource.interactions.collect { if (it is DragInteraction.Start) turnedByHand[0] = true }
         }
@@ -206,6 +244,14 @@ fun ReaderScreen(
                     turnedByHand[0] = false
                     if (turned) listening.stopFollowing()
                 }
+                if (turned && announcePages && !turnedByVoice[0]) {
+                    val pages = addresses(index).map { address ->
+                        val c = paginator.chapter(address.chapter)
+                        str(R.string.page_description, c.typeset.title, address.page + 1, c.pages.size)
+                    }
+                    announce(view, pages.joinToString(", "))
+                }
+                turnedByVoice[0] = false
                 model.readerDidShow(verse, place[0].word, hideControls = turned)
             }
         }
@@ -226,6 +272,7 @@ fun ReaderScreen(
             val index = pagerState.currentPage
             if (isOnScreen(verse.chapterRef, char, index)) return
             if (turnPage && isOnScreen(verse.chapterRef, char, index + 1)) {
+                turnedByVoice[0] = true
                 scope.launch { pagerState.animateScrollToPage(index + 1) }
             } else {
                 place[0] = Place(verse, word)
@@ -244,21 +291,24 @@ fun ReaderScreen(
 
         HorizontalPager(
             state = pagerState,
-            modifier = Modifier.fillMaxSize(),
+            // A keyboard (a Chromebook, a tablet's keyboard, a D-pad): Tab reaches the page; the
+            // arrows or Page Up and Page Down turn it, Space plays and pauses the voice.
+            modifier = Modifier.fillMaxSize().onKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                when (event.key) {
+                    Key.DirectionRight, Key.PageDown -> { turn(1); true }
+                    Key.DirectionLeft, Key.PageUp -> { turn(-1); true }
+                    Key.Spacebar -> if (listening.isActive) { listening.togglePlay(); true } else false
+                    else -> false
+                }
+            }.focusTarget(),
             beyondViewportPageCount = 1,
             key = { it },
         ) { index ->
             val shown = remember(anchor, index) { addresses(index) }
-            val description = remember(shown) {
-                shown.joinToString(" ") { address ->
-                    val chapter = paginator.chapter(address.chapter)
-                    val slice = chapter.pages[address.page]
-                    chapter.typeset.text.text.substring(slice.startChar, slice.endChar.coerceAtLeast(slice.startChar))
-                }
-            }
+            Box(Modifier.fillMaxSize()) {
             Canvas(
                 Modifier.fillMaxSize()
-                    .semantics { contentDescription = description }
                     .pointerInput(anchor, index, geometry) {
                         detectTapGestures(
                             onLongPress = { at -> hit(at, shown, geometry, paginator)?.let { model.selection = it } },
@@ -294,6 +344,9 @@ fun ReaderScreen(
                     drawText(title, topLeft = Offset(footer.left, footer.top))
                     drawText(count, topLeft = Offset(footer.right - count.size.width, footer.top))
                 }
+            }
+            // The page as TalkBack and the other services read it: a node per verse (PageSemantics.kt).
+            PageSemantics(model, paginator, shown, geometry, style.em, openMyNote)
             }
         }
     }
@@ -425,6 +478,13 @@ private fun DrawScope.drawPage(
             for ((number, color) in typeset.highlights) {
                 val span = typeset.verse(number) ?: continue
                 fill(span.textStart, span.end, palette.highlight(color))
+                // Raised contrast or colour correction: a solid bar along each band's lower edge, so a highlight shows by more than its tint.
+                if (palette.markHighlights) {
+                    val bar = 2.dp.toPx()
+                    for (band in chapter.bands(span.textStart, span.end, slice, em)) {
+                        drawRect(palette.mark(color), Offset(band.left, band.bottom - bar), Size(band.width, bar))
+                    }
+                }
             }
             val listening = model.listening
             val spoken = listening.currentVerse?.takeIf { it.chapterRef == typeset.ref }?.let { typeset.verse(it.verse) }
@@ -432,11 +492,11 @@ private fun DrawScope.drawPage(
                 // The verse being read carries a faint tint; the word being spoken is marked.
                 fill(spoken.textStart, spoken.end, palette.text.copy(alpha = if (palette.isDark) 0.07f else 0.06f))
                 listening.currentWord?.takeIf { it < spoken.wordCount }?.let { word ->
-                    fill(spoken.wordStart(word), spoken.wordEnd(word), palette.accent.copy(alpha = if (palette.isDark) 0.42f else 0.30f))
+                    fill(spoken.wordStart(word), spoken.wordEnd(word), palette.accent.copy(alpha = palette.wordTint))
                 }
             }
             model.selection?.takeIf { it.chapterRef == typeset.ref }?.let { typeset.verse(it.verse) }?.let { span ->
-                fill(span.textStart, span.end, palette.accent.copy(alpha = 0.24f))
+                fill(span.textStart, span.end, palette.accent.copy(alpha = palette.selectionTint))
             }
             // A personal note: a small mark in the margin beside the verse's first line.
             for (number in typeset.personalNotes) {

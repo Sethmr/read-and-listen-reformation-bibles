@@ -76,6 +76,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -138,8 +141,10 @@ fun Panel(
         Box(
             Modifier.fillMaxSize()
                 .background(if (dim) Color.Black.copy(alpha = if (palette.isDark) 0.55f else 0.35f) else Color.Transparent)
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
-                .clearAndSetSemantics {},
+                // A tap outside closes the sheet; screen readers and Switch Access use Done or Back,
+                // so this area is not offered to them (it would be a control with no name).
+                .clearAndSetSemantics {}
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss),
         )
         val system = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
         BoxWithConstraints(
@@ -167,16 +172,19 @@ fun Panel(
             ) {
                 Column(if (wide) Modifier else Modifier.windowInsetsPadding(bottom)) {
                     Row(
-                        Modifier.fillMaxWidth().padding(start = if (onBack != null) 4.dp else 20.dp, end = 8.dp).height(56.dp),
+                        Modifier.fillMaxWidth().padding(start = if (onBack != null) 4.dp else 20.dp, end = 8.dp).heightIn(min = 56.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (onBack != null) IconControl(Icons.Back, str(R.string.back), onClick = onBack)
                         Text(
-                            title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).semantics { heading() },
+                            // Two lines before an ellipsis: "Reading settings" at the largest text size.
+                            title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(vertical = 6.dp).semantics { heading() },
                         )
                         actions()
-                        TextButton(onClick = onDismiss) { Text(str(R.string.done), fontWeight = FontWeight.SemiBold) }
+                        TextButton(onClick = onDismiss, modifier = Modifier.defaultMinSize(minHeight = HitSize)) {
+                            Text(str(R.string.done), fontWeight = FontWeight.SemiBold)
+                        }
                     }
                     HorizontalDivider(color = palette.rule)
                     content()
@@ -187,46 +195,70 @@ fun Panel(
 }
 
 @Composable
-private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text, style = MaterialTheme.typography.labelLarge, color = LocalPalette.current.secondary,
         modifier = modifier.semantics { heading() },
     )
 }
 
-/** One choice out of a few, side by side. */
+/**
+ * How many of `labels` fit side by side in `width`, at the current text size, with no word
+ * broken (each slot loses `inset` to padding and shares `gap`): `count` when they all do, fewer
+ * as the text grows, down to one a row (docs/ACCESSIBILITY-ANDROID.md).
+ */
 @Composable
-private fun <T> Segmented(options: List<T>, selected: T, name: (T) -> String, label: String, onSelect: (T) -> Unit) {
+internal fun columnsThatFit(labels: List<String>, style: TextStyle, width: Dp, count: Int, inset: Dp, gap: Dp = 0.dp): Int {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val widest = remember(labels, style, density) {
+        labels.flatMap { it.split(' ') }.maxOfOrNull { word -> measurer.measure(word, style, maxLines = 1).size.width } ?: 0
+    }
+    for (n in count downTo 2) {
+        val slot = with(density) { ((width - gap * (n - 1)) / n - inset).toPx() }
+        if (widest <= slot) return n
+    }
+    return 1
+}
+
+/** One choice out of a few, side by side; stacked one above another when large text would break a word. */
+@Composable
+internal fun <T> Segmented(options: List<T>, selected: T, name: (T) -> String, label: String, onSelect: (T) -> Unit) {
     val palette = LocalPalette.current
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(palette.control).padding(3.dp)
-            .semantics { contentDescription = label },
-    ) {
-        for (option in options) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+        val sideBySide = columnsThatFit(options.map(name), style, maxWidth - 6.dp, options.size, inset = 8.dp) == options.size
+        val outer = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(palette.control).padding(3.dp)
+            .semantics { contentDescription = label }
+        @Composable
+        fun Option(option: T, modifier: Modifier) {
             val on = option == selected
             Box(
-                Modifier.weight(1f).defaultMinSize(minHeight = 42.dp).clip(RoundedCornerShape(9.dp))
+                modifier.defaultMinSize(minHeight = HitSize).clip(RoundedCornerShape(9.dp))
                     .background(if (on) palette.accent.copy(alpha = if (palette.isDark) 0.28f else 0.20f) else Color.Transparent)
                     .selectable(selected = on, role = Role.RadioButton) { onSelect(option) }
-                    .padding(horizontal = 4.dp),
-                contentAlignment = Alignment.Center,
+                    .padding(horizontal = if (sideBySide) 4.dp else 12.dp),
+                contentAlignment = if (sideBySide) Alignment.Center else Alignment.CenterStart,
             ) {
                 Text(
-                    name(option), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, maxLines = 2,
+                    name(option), style = MaterialTheme.typography.bodyMedium, textAlign = if (sideBySide) TextAlign.Center else TextAlign.Start,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                 )
             }
         }
+        if (sideBySide) Row(outer) { for (option in options) Option(option, Modifier.weight(1f)) }
+        else Column(outer) { for (option in options) Option(option, Modifier.fillMaxWidth()) }
     }
 }
 
 @Composable
-private fun ActionRow(title: String, icon: ImageVector, enabled: Boolean = true, onClick: () -> Unit) {
+private fun ActionRow(title: String, icon: ImageVector, enabled: Boolean = true, state: String? = null, onClick: () -> Unit) {
     val palette = LocalPalette.current
     Row(
         Modifier.fillMaxWidth().defaultMinSize(minHeight = HitSize).clip(RoundedCornerShape(12.dp)).background(palette.control)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick).alpha(if (enabled) 1f else 0.35f)
-            .padding(horizontal = 14.dp),
+            .semantics(mergeDescendants = true) { if (state != null) stateDescription = state }
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(22.dp))
@@ -286,7 +318,9 @@ fun LibrarySheet(model: AppModel, dismiss: () -> Unit) {
             val current = (old + new).indexOfFirst { it.id == model.position.book }
             val start = if (current < 0) 0 else (current + (if (current >= old.size) 2 else 1) - 6).coerceAtLeast(0)
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(132.dp), state = rememberLazyGridState(initialFirstVisibleItemIndex = start),
+                // Wider cells as the text grows, so a name is never broken ("Zechariah" at 200%).
+                columns = GridCells.Adaptive(132.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)),
+                state = rememberLazyGridState(initialFirstVisibleItemIndex = start),
                 contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize(),
             ) {
@@ -303,7 +337,7 @@ fun LibrarySheet(model: AppModel, dismiss: () -> Unit) {
         Panel(book.name, dismiss, tall = true, onBack = { picked = null }) {
             val here = if (book.id == model.position.book) model.position.chapter else 0
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(56.dp),
+                columns = GridCells.Adaptive(56.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)),
                 state = rememberLazyGridState(initialFirstVisibleItemIndex = (here - 20).coerceAtLeast(0)),
                 contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize(),
@@ -569,6 +603,21 @@ fun SettingsSheet(model: AppModel, dismiss: () -> Unit) {
     var about by rememberSaveable { mutableStateOf(false) }
     var licences by rememberSaveable { mutableStateOf(false) }
     var oldWords by rememberSaveable { mutableStateOf(false) }
+    var studyReminder by rememberSaveable { mutableStateOf(false) }
+    var scripture by rememberSaveable { mutableStateOf(false) }
+    var showOnTv by rememberSaveable { mutableStateOf(false) }
+    if (showOnTv) {
+        Panel(str(R.string.show_on_tv), dismiss, tall = true, onBack = { showOnTv = false }) { ShowOnTvPage(model) }
+        return
+    }
+    if (scripture) {
+        Panel(str(R.string.scripture), dismiss, tall = true, onBack = { scripture = false }) { ScripturePage() }
+        return
+    }
+    if (studyReminder) {
+        Panel(str(R.string.study_reminder), dismiss, tall = true, onBack = { studyReminder = false }) { StudyReminderPage() }
+        return
+    }
     if (oldWords) {
         Panel(str(R.string.old_words), dismiss, tall = true, onBack = { oldWords = false }) { OldWordsContent(model) }
         return
@@ -593,24 +642,32 @@ fun SettingsSheet(model: AppModel, dismiss: () -> Unit) {
                 for (option in Theme.entries) ThemeSwatch(option, option == settings.theme) { model.updateSettings { it.copy(theme = option) } }
             }
             SectionTitle(str(R.string.section_type), Modifier.padding(top = 6.dp))
-            for (row in FontChoice.entries.chunked(3)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (choice in row) {
-                        val on = choice == settings.font
-                        val shape = RoundedCornerShape(10.dp)
-                        Box(
-                            Modifier.weight(1f).defaultMinSize(minHeight = HitSize).clip(shape)
-                                .background(if (on) palette.accent.copy(alpha = 0.22f) else palette.control)
-                                .then(if (on) Modifier.border(1.5.dp, palette.accent, shape) else Modifier)
-                                .selectable(selected = on, role = Role.RadioButton) { model.updateSettings { it.copy(font = choice) } }
-                                .padding(horizontal = 6.dp, vertical = 4.dp)
-                                .semantics { contentDescription = str(R.string.typeface_name, choice.displayName) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                choice.displayName, fontFamily = choice.family, fontSize = (15 * choice.sizeFactor).sp,
-                                textAlign = TextAlign.Center, maxLines = 2,
-                            )
+            // Three a row; fewer when large text would break a name ("Crimson Pro").
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val perRow = columnsThatFit(
+                    FontChoice.entries.map { it.displayName }, MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp), maxWidth, 3, inset = 12.dp, gap = 8.dp,
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (row in FontChoice.entries.chunked(perRow)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (choice in row) {
+                                val on = choice == settings.font
+                                val shape = RoundedCornerShape(10.dp)
+                                Box(
+                                    Modifier.weight(1f).defaultMinSize(minHeight = HitSize).clip(shape)
+                                        .background(if (on) palette.accent.copy(alpha = 0.22f) else palette.control)
+                                        .then(if (on) Modifier.border(1.5.dp, palette.accent, shape) else Modifier)
+                                        .selectable(selected = on, role = Role.RadioButton) { model.updateSettings { it.copy(font = choice) } }
+                                        .padding(horizontal = 6.dp, vertical = 4.dp)
+                                        .semantics { contentDescription = str(R.string.typeface_name, choice.displayName) },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        choice.displayName, fontFamily = choice.family, fontSize = (15 * choice.sizeFactor).sp,
+                                        textAlign = TextAlign.Center, maxLines = 2,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -654,7 +711,19 @@ fun SettingsSheet(model: AppModel, dismiss: () -> Unit) {
                 ActionRow(str(R.string.old_words), Icons.Search) { oldWords = true }
                 Text(str(R.string.old_words_help), style = MaterialTheme.typography.bodySmall, color = palette.secondary)
             }
+            // Only when the narration is a download (docs/NARRATION_DOWNLOAD.md).
+            NarrationSettings(model)
+            // Off by default (StudyReminders.kt).
+            StudyReminderRow { studyReminder = true }
+            // Off by default (ScriptureNotifications.kt).
+            ScriptureRow { scripture = true }
+            // A cable to a TV, the system's screen cast, or the sound alone (docs/CASTING.md).
+            ShowOnTvRow { showOnTv = true }
             SwitchRow(str(R.string.keep_screen_on), settings.keepScreenOn) { on -> model.updateSettings { it.copy(keepScreenOn = on) } }
+            // TalkBack never talks over the voice; a new chapter's name is its one announcement (docs/ACCESSIBILITY-ANDROID.md).
+            SectionTitle(str(R.string.listening_with_talkback), Modifier.padding(top = 4.dp))
+            SwitchRow(str(R.string.announce_chapters), settings.announceChapters) { on -> model.updateSettings { it.copy(announceChapters = on) } }
+            Text(str(R.string.announce_chapters_help), color = LocalPalette.current.secondary, style = MaterialTheme.typography.bodySmall)
             ActionRow(str(R.string.about), Icons.Info) { about = true }
         }
     }
@@ -862,61 +931,91 @@ fun VerseSheet(model: AppModel, ref: VerseRef, dismiss: () -> Unit, openMyNote: 
     val myNote = model.note(ref)
     Panel(model.format(ref), dismiss, tall = false) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (model.listening.canListen(ref)) {
-                    ActionTile(str(R.string.listen_from_here), Icons.Play) {
-                        if (model.listening.start(ref)) dismiss()
-                        else listenProblem = model.listening.problem?.label ?: str(R.string.listening_could_not_start)
-                    }
-                }
-                ActionTile(str(R.string.my_note), Icons.Edit) { openMyNote(ref) }
-                ActionTile(
-                    if (bookmarked) str(R.string.remove_bookmark) else str(R.string.add_bookmark), if (bookmarked) Icons.BookmarkFilled else Icons.Bookmark,
-                    state = if (bookmarked) str(R.string.bookmarked) else str(R.string.not_bookmarked),
-                ) { model.toggleBookmark(ref) }
+            // Three tiles side by side; with large text, one full-width row each, so no word is broken.
+            val offersDownload = model.needsNarrationDownload(ref)
+            val canListen = offersDownload || model.listening.canListen(ref)
+            val listen = {
+                // The card replaces this sheet (the app shows one sheet at a time).
+                if (offersDownload) { model.selection = null; model.narration.offer() }
+                else if (model.listening.start(ref)) dismiss()
+                else listenProblem = model.listening.problem?.label ?: str(R.string.listening_could_not_start)
             }
-            Row(Modifier.fillMaxWidth()) {
-                for (color in HighlightColor.entries) {
-                    val selected = current == color
-                    Column(
-                        Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                            .selectable(selected = selected, role = Role.Button) {
-                                model.highlight(ref, color)
-                                dismiss()
-                            }
-                            .defaultMinSize(minHeight = HitSize).padding(vertical = 4.dp)
-                            .semantics { contentDescription = str(R.string.color_highlight, color.label) },
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Box(
-                            Modifier.size(40.dp)
-                                .then(if (selected) Modifier.border(2.dp, palette.text, CircleShape) else Modifier)
-                                .padding(4.dp).clip(CircleShape).background(palette.highlight(color))
-                                .border(2.dp, palette.swatch(color), CircleShape),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (selected) Icon(Icons.Check, contentDescription = null, tint = palette.text, modifier = Modifier.size(18.dp))
-                        }
-                        Text(color.label, style = MaterialTheme.typography.bodySmall, maxLines = 1,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+            val bookmarkTitle = if (bookmarked) str(R.string.remove_bookmark) else str(R.string.add_bookmark)
+            val bookmarkIcon = if (bookmarked) Icons.BookmarkFilled else Icons.Bookmark
+            val bookmarkState = if (bookmarked) str(R.string.bookmarked) else str(R.string.not_bookmarked)
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val titles = listOfNotNull(if (canListen) str(R.string.listen_from_here) else null, str(R.string.my_note), bookmarkTitle)
+                val tiles = columnsThatFit(titles, MaterialTheme.typography.bodySmall, maxWidth, titles.size, inset = 12.dp, gap = 8.dp) == titles.size
+                if (tiles) {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (canListen) ActionTile(str(R.string.listen_from_here), Icons.Play, onClick = listen)
+                        ActionTile(str(R.string.my_note), Icons.Edit) { openMyNote(ref) }
+                        ActionTile(bookmarkTitle, bookmarkIcon, state = bookmarkState) { model.toggleBookmark(ref) }
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (canListen) ActionRow(str(R.string.listen_from_here), Icons.Play, onClick = listen)
+                        ActionRow(str(R.string.my_note), Icons.Edit) { openMyNote(ref) }
+                        ActionRow(bookmarkTitle, bookmarkIcon, state = bookmarkState) { model.toggleBookmark(ref) }
                     }
                 }
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                        .clickable(enabled = current != null, role = Role.Button) {
-                            model.removeHighlight(ref)
-                            dismiss()
-                        }
-                        .alpha(if (current != null) 1f else 0.35f)
+            }
+            // The four colours and Remove side by side; with large text, one row each (a swatch, then its name).
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val names = HighlightColor.entries.map { it.label } + str(R.string.remove)
+                val side = columnsThatFit(names, MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold), maxWidth, names.size, inset = 4.dp) == names.size
+                @Composable
+                fun Choice(name: String, description: String, enabled: Boolean, selected: Boolean?, modifier: Modifier, onClick: () -> Unit, mark: @Composable () -> Unit) {
+                    val base = modifier.clip(RoundedCornerShape(12.dp))
+                        .then(
+                            if (selected != null) Modifier.selectable(selected = selected, role = Role.Button, onClick = onClick)
+                            else Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+                        )
+                        .alpha(if (enabled) 1f else 0.35f)
                         .defaultMinSize(minHeight = HitSize).padding(vertical = 4.dp)
-                        .semantics { contentDescription = str(R.string.remove_highlight) },
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Cancel, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(28.dp))
+                        .semantics { contentDescription = description }
+                    val weight = if (selected == true) FontWeight.SemiBold else FontWeight.Normal
+                    if (side) {
+                        Column(base, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            mark()
+                            Text(name, style = MaterialTheme.typography.bodySmall, maxLines = 1, fontWeight = weight)
+                        }
+                    } else {
+                        Row(base.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            mark()
+                            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = weight)
+                        }
                     }
-                    Text(str(R.string.remove), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                 }
+                val content: @Composable (Modifier) -> Unit = { each ->
+                    for (color in HighlightColor.entries) {
+                        val selected = current == color
+                        Choice(color.label, str(R.string.color_highlight, color.label), true, selected, each, onClick = {
+                            model.highlight(ref, color)
+                            dismiss()
+                        }) {
+                            Box(
+                                Modifier.size(40.dp)
+                                    .then(if (selected) Modifier.border(2.dp, palette.text, CircleShape) else Modifier)
+                                    .padding(4.dp).clip(CircleShape).background(palette.highlight(color))
+                                    .border(2.dp, palette.swatch(color), CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (selected) Icon(Icons.Check, contentDescription = null, tint = palette.text, modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                    Choice(str(R.string.remove), str(R.string.remove_highlight), current != null, null, each, onClick = {
+                        model.removeHighlight(ref)
+                        dismiss()
+                    }) {
+                        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Cancel, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(28.dp))
+                        }
+                    }
+                }
+                if (side) Row(Modifier.fillMaxWidth()) { content(Modifier.weight(1f)) }
+                else Column(Modifier.fillMaxWidth()) { content(Modifier.fillMaxWidth()) }
             }
             if (myNote != null) {
                 Column(

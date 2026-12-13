@@ -1,0 +1,106 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Continue listening in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continue l’écoute dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Keep listening in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reprends l’écoute dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open ${book} in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre ${book} dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open a book in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre un livre dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open my reading plan in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre mon plan de lecture dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open today's reading in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre la lecture du jour dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Read ${book} in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lis ${book} dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Read aloud in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lis à voix haute dans ${applicationName}"
+          }
+        }
+      }
+    },
+    "Resume ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reprends ${applicationName}"
+          }
+        }
+      }
+    },
+    "Today's reading in ${applicationName}": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lecture du jour dans ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

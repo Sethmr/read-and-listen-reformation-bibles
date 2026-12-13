@@ -21,10 +21,9 @@ struct ReadAlongColors {
 
     init(style: ReaderStyle) {
         let accent = style.accent
-        verseTint = accent.withAlphaComponent(0.08).cgColor
+        verseTint = accent.withAlphaComponent(AccentTint.verse).cgColor
         // Paper's accent is a dark brown, so it needs a little more to show behind dark text.
-        let wordAlpha: CGFloat = style.isDark ? 0.25 : 0.32
-        word = accent.withAlphaComponent(wordAlpha).cgColor
+        word = accent.withAlphaComponent(AccentTint.word(isDark: style.isDark)).cgColor
         wordOutline = style.increasedContrast ? accent.cgColor : nil
     }
 }

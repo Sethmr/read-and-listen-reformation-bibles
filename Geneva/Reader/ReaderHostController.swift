@@ -65,6 +65,11 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
     /// The page area keeps a band free for the player bar while a listening session is open.
     private var barReserved = false
     private var lastFollowToken: Int?
+    /// The chapter the voice was last heard in, for VoiceOver's "next chapter" announcement.
+    private var heardChapter: ChapterRef?
+    /// Set while a rotor moves the page: the rotor hands VoiceOver the element itself, so the
+    /// rebuild must not post a focus change of its own.
+    private var rotorMoving = false
 
     private var current: SpreadViewController? { pager.viewControllers?.first as? SpreadViewController }
     private var reduceMotion: Bool { inputs?.reduceMotion ?? UIAccessibility.isReduceMotionEnabled }
@@ -134,7 +139,9 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
 
         barReserved = model.listening.isActive
         lastFollowToken = model.listening.followToken
+        heardChapter = model.listening.currentVerse?.chapterRef
         observeListening()
+        view.accessibilityCustomRotors = makeRotors()
 
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitLegibilityWeight.self,
                                  UITraitAccessibilityContrast.self, UITraitDisplayScale.self]) {
@@ -176,6 +183,20 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
         if forceTarget { stopFollowingIfJumpedAway() }
         if old?.selection != new.selection {
             current?.setSelection(new.selection)
+            if let closed = old?.selection, new.selection == nil { returnVoiceOver(to: closed) }
+        }
+    }
+
+    /// The verse menu closed: VoiceOver goes back to its verse. The element it came from may be
+    /// gone (a highlight redraws the page), so it is found again on the page now showing, once
+    /// the sheet has gone. Not while another sheet took its place (my note, Geneva notes).
+    private func returnVoiceOver(to verse: VerseRef) {
+        guard UIAccessibility.isVoiceOverRunning else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(600))
+            guard let self, view.window?.rootViewController?.presentedViewController == nil,
+                  model.selection == nil, let element = current?.verseElement(for: verse) else { return }
+            UIAccessibility.post(notification: .layoutChanged, argument: element)
         }
     }
 
@@ -239,12 +260,15 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
             pendingFlash = nil
             spread.loadViewIfNeeded()
             spread.flash(verse, animated: !reduceMotion)
-            UIAccessibility.post(notification: .screenChanged, argument: spread.announcement)
-        } else if replaced, UIAccessibility.isVoiceOverRunning {
-            // The old page's elements are gone; keep VoiceOver on the same verse.
+            if !rotorMoving { UIAccessibility.post(notification: .screenChanged, argument: spread.announcement) }
+        } else if replaced, UIAccessibility.isVoiceOverRunning, !rotorMoving, let focused,
+                  !(model.listening.isActive && model.listening.isPlaying) {
+            // The old page's elements are gone; keep VoiceOver on the same verse. Only when
+            // VoiceOver was on a verse: focus in the controls stays there (the page makes room
+            // for the player bar as listening starts, and must not pull VoiceOver onto a verse
+            // to read it over the voice).
             spread.view.layoutIfNeeded()
-            UIAccessibility.post(notification: .layoutChanged,
-                                 argument: spread.accessibilityElement(for: focused ?? position))
+            UIAccessibility.post(notification: .layoutChanged, argument: spread.accessibilityElement(for: focused))
         }
     }
 
@@ -439,7 +463,22 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
             rebuildIfNeeded()
         }
         lastFollowToken = listening.followToken
+        announceChapterIfNeeded()
         followIfNeeded()
+    }
+
+    /// While the voice plays, VoiceOver stays quiet: no word, verse or page is announced. The
+    /// one exception is the voice moving on into a new chapter, said once, after anything
+    /// VoiceOver is already saying, and only if the reader has not turned it off.
+    private func announceChapterIfNeeded() {
+        let listening = model.listening
+        let chapter = listening.isActive ? listening.currentVerse?.chapterRef : nil
+        defer { heardChapter = chapter }
+        guard let chapter, let heard = heardChapter, heard != chapter, listening.isPlaying,
+              model.settings.announceChapters, UIAccessibility.isVoiceOverRunning else { return }
+        UIAccessibility.post(notification: .announcement,
+                             argument: NSAttributedString(string: model.format(chapter),
+                                                          attributes: [.accessibilitySpeechQueueAnnouncement: true]))
     }
 
     /// The spoken word as a character in its typeset chapter (the verse start before its
@@ -482,7 +521,10 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
         let forward = target.chapterRef != left.chapterRef ? target.chapterRef > left.chapterRef
                                                          : target.pageIndex > left.pageIndex
         let direction: UIPageViewController.NavigationDirection = forward ? .forward : .reverse
-        // No VoiceOver announcement or focus move: the person is listening, not navigating.
+        // No VoiceOver announcement: the person is listening, not navigating. If VoiceOver was
+        // resting on the page, the turn takes that element away and VoiceOver would read
+        // whatever it lands on next, over the voice; the player takes the focus instead.
+        if UIAccessibility.isVoiceOverRunning, voiceOverIsOnPage(spread) { report?.requestPlayerFocus() }
         if reduceMotion {
             pager.setViewControllers([next], direction: direction, animated: false)
             settled(byHand: false)
@@ -678,6 +720,11 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
         }
         // No voice in this build: leave the gesture to the system.
         guard listening.isAvailable else { return false }
+        // A book not downloaded yet: offer the download, as the Listen button does.
+        if model.needsNarrationDownload(at: model.position) {
+            model.narration.offer()
+            return true
+        }
         // The Play button is dimmed for a book with no recording; here the gesture says why.
         guard listening.canListen(at: model.position) else {
             UIAccessibility.post(notification: .announcement, argument: String(localized: "There is no recording for this chapter."))
@@ -693,11 +740,214 @@ final class ReaderHostController: UIViewController, UIPageViewControllerDataSour
         return true
     }
 
-    /// Escape (two-finger scrub): lets go of a selected verse, which also closes its menu.
+    /// Escape (two-finger scrub): lets go of a selected verse, which also closes its menu;
+    /// otherwise goes back after a jump, as the Back button in the controls does.
     override func accessibilityPerformEscape() -> Bool {
-        guard model.selection != nil else { return false }
-        model.selection = nil
+        if model.selection != nil {
+            model.selection = nil
+            return true
+        }
+        guard model.canGoBack else { return false }
+        model.goBack()
         return true
+    }
+}
+
+// MARK: VoiceOver: verse actions and rotors
+
+extension ReaderHostController {
+    /// The actions VoiceOver offers on every verse, before the ones the page adds itself (old
+    /// words, Geneva notes, the verse menu): what the verse menu does most, without opening it.
+    func pageVerseActions(for verse: VerseRef, source: UIView, rect: CGRect) -> [UIAccessibilityCustomAction] {
+        var list: [UIAccessibilityCustomAction] = []
+        let listening = model.listening
+        if listening.isAvailable, listening.canListen(at: verse) || model.needsNarrationDownload(at: verse) {
+            list.append(action(String(localized: "Listen from here")) { [weak self] in self?.listen(from: verse) })
+        }
+        if model.isBookmarked(verse) {
+            list.append(action(String(localized: "Remove bookmark")) { [weak self] in
+                self?.model.removeBookmark(verse)
+                Self.announce(String(localized: "Bookmark removed"))
+            })
+        } else {
+            list.append(action(String(localized: "Add bookmark")) { [weak self] in
+                self?.model.addBookmark(verse)
+                Self.announce(String(localized: "Bookmarked"))
+            })
+        }
+        if model.highlightColor(for: verse) != nil {
+            list.append(action(String(localized: "Remove highlight")) { [weak self] in
+                self?.model.removeHighlight(verse)
+                Self.announce(String(localized: "Highlight removed"), redrawn: true)
+            })
+        } else {
+            // The colour last chosen; another colour is in Verse options.
+            let colour = lastHighlightColour
+            let name = colour.displayName.lowercased()
+            list.append(action(String(localized: "Highlight \(name)")) { [weak self] in
+                self?.model.highlight(verse, color: colour)
+                Self.announce(String(localized: "highlighted \(name)"), redrawn: true)
+            })
+        }
+        list.append(action(model.note(for: verse) == nil ? String(localized: "Add my note") : String(localized: "My note")) {
+            [weak self] in self?.pageRequestsMyNote(verse)
+        })
+        list.append(action(String(localized: "Copy")) { [weak self] in
+            guard let self else { return }
+            UIPasteboard.general.string = model.citation(for: verse)
+            Self.announce(String(localized: "Copied"))
+        })
+        list.append(action(String(localized: "Share")) { [weak self, weak source] in
+            guard let self, let source else { return }
+            share(verse, from: source, rect: rect)
+        })
+        return list
+    }
+
+    private func action(_ name: String, _ perform: @escaping @MainActor () -> Void) -> UIAccessibilityCustomAction {
+        UIAccessibilityCustomAction(name: name) { _ in
+            perform()
+            return true
+        }
+    }
+
+    /// `redrawn`: the action redraws the page, and VoiceOver reads the verse again on its new
+    /// page first; the confirmation waits so that reading does not cut it off.
+    private static func announce(_ text: String, redrawn: Bool = false) {
+        guard redrawn else {
+            UIAccessibility.post(notification: .announcement, argument: text)
+            return
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
+            UIAccessibility.post(notification: .announcement, argument: text)
+        }
+    }
+
+    /// The colour of the most recent highlight, so "Highlight" repeats the reader's own choice.
+    private var lastHighlightColour: HighlightColor {
+        model.library.highlights.max { $0.date < $1.date }?.color ?? .yellow
+    }
+
+    /// As "Listen from here" in the verse menu. VoiceOver then moves to the player, so the page
+    /// turning under the voice never takes the focus away.
+    private func listen(from verse: VerseRef) {
+        if model.needsNarrationDownload(at: verse) {
+            model.narration.offer()
+            return
+        }
+        if model.listening.start(at: verse) {
+            report?.requestPlayerFocus()
+        } else {
+            Self.announce(model.listening.problem?.message ?? String(localized: "Listening could not start here."))
+        }
+    }
+
+    private func share(_ verse: VerseRef, from source: UIView, rect: CGRect) {
+        guard presentedViewController == nil else { return }
+        let sheet = UIActivityViewController(activityItems: [model.citation(for: verse)], applicationActivities: nil)
+        if let popover = sheet.popoverPresentationController {
+            popover.sourceView = source
+            popover.sourceRect = rect
+        }
+        present(sheet, animated: !reduceMotion)
+    }
+
+    /// Whether VoiceOver's focus is on something drawn on this spread (a verse, a heading, a
+    /// footer), which a page turn takes away.
+    private func voiceOverIsOnPage(_ spread: SpreadViewController) -> Bool {
+        guard spread.isViewLoaded, let focused = UIAccessibility.focusedElement(using: .notificationVoiceOver) else { return false }
+        if let view = focused as? UIView { return view.isDescendant(of: spread.view) }
+        if let element = focused as? UIAccessibilityElement, let container = element.accessibilityContainer as? UIView {
+            return container.isDescendant(of: spread.view)
+        }
+        return false
+    }
+
+    // MARK: Rotors
+
+    /// Verses (crossing pages), chapters, and the reader's bookmarks, highlights and notes
+    /// across the whole Bible. Each moves the page itself and hands VoiceOver the element.
+    func makeRotors() -> [UIAccessibilityCustomRotor] {
+        [UIAccessibilityCustomRotor(name: String(localized: "Verses")) { [weak self] in self?.verseRotor($0) },
+         UIAccessibilityCustomRotor(name: String(localized: "Chapters")) { [weak self] in self?.chapterRotor($0) },
+         savedRotor(String(localized: "Bookmarks")) { $0.library.bookmarks.map(\.ref) },
+         savedRotor(String(localized: "Highlights")) { $0.library.highlights.map(\.ref) },
+         savedRotor(String(localized: "My notes")) { $0.library.notes.map(\.ref) }]
+    }
+
+    private func rotorVerse(_ predicate: UIAccessibilityCustomRotorSearchPredicate) -> VerseRef? {
+        (predicate.currentItem.targetElement as? VerseAccessibilityElement)?.ref
+    }
+
+    /// The next or previous verse; past the last verse on the spread the page turns.
+    private func verseRotor(_ predicate: UIAccessibilityCustomRotorSearchPredicate) -> UIAccessibilityCustomRotorItemResult? {
+        guard let spread = current else { return nil }
+        let forward = predicate.searchDirection == .next
+        let elements = spread.verseElements
+        if let focused = predicate.currentItem.targetElement as? VerseAccessibilityElement,
+           let index = elements.firstIndex(where: { $0 === focused }) {
+            let next = index + (forward ? 1 : -1)
+            if elements.indices.contains(next) { return UIAccessibilityCustomRotorItemResult(targetElement: elements[next], targetRange: nil) }
+        } else if let first = forward ? elements.first : elements.last {
+            return UIAccessibilityCustomRotorItemResult(targetElement: first, targetRange: nil)
+        }
+        guard let turned = turnForRotor(forward: forward),
+              let target = forward ? turned.verseElements.first : turned.verseElements.last else { return nil }
+        return UIAccessibilityCustomRotorItemResult(targetElement: target, targetRange: nil)
+    }
+
+    /// The start of the next chapter, or of the previous one.
+    private func chapterRotor(_ predicate: UIAccessibilityCustomRotorSearchPredicate) -> UIAccessibilityCustomRotorItemResult? {
+        let here = rotorVerse(predicate)?.chapterRef ?? current?.left.chapterRef ?? model.position.chapterRef
+        let target = predicate.searchDirection == .next ? model.store.nextChapter(after: here)
+                                                        : model.store.previousChapter(before: here)
+        guard let target, let spread = jumpForRotor(to: model.store.firstVerse(of: target)),
+              let element = spread.firstElement as? NSObject else { return nil }
+        return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
+    }
+
+    /// The next or previous saved verse in Bible order, wherever it is.
+    private func savedRotor(_ name: String, refs: @escaping @MainActor (AppModel) -> [VerseRef]) -> UIAccessibilityCustomRotor {
+        UIAccessibilityCustomRotor(name: name) { [weak self] predicate in
+            guard let self else { return nil }
+            let here = rotorVerse(predicate) ?? model.position
+            let saved = refs(model)
+            let target = predicate.searchDirection == .next ? saved.filter { $0 > here }.min() : saved.filter { $0 < here }.max()
+            guard let target else { return nil }
+            if let element = current?.verseElement(for: target) {
+                return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
+            }
+            guard let element = jumpForRotor(to: target)?.verseElement(for: target) else { return nil }
+            return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
+        }
+    }
+
+    /// A page turn made at once, for a rotor that must hand VoiceOver an element of the new page.
+    private func turnForRotor(forward: Bool) -> SpreadViewController? {
+        guard !turnInProgress, let spread = current,
+              let destination = forward ? engine.forward(from: spread.left, steps: step) : engine.back(from: spread.left, steps: step),
+              let next = makeSpread(left: destination) else { return nil }
+        pager.setViewControllers([next], direction: forward ? .forward : .reverse, animated: false)
+        settled()
+        model.listening.stopFollowing()
+        next.view.layoutIfNeeded()
+        return next
+    }
+
+    /// A jump made at once (it goes on the back stack like any other), for the same reason.
+    private func jumpForRotor(to verse: VerseRef) -> SpreadViewController? {
+        model.go(to: verse)
+        inputs?.jumpToken = model.jumpToken
+        inputs?.selection = nil
+        lastJumpToken = model.jumpToken
+        pendingFlash = model.position
+        rotorMoving = true
+        defer { rotorMoving = false }
+        rebuildIfNeeded(forceTarget: true)
+        stopFollowingIfJumpedAway()
+        current?.view.layoutIfNeeded()
+        return current
     }
 }
 

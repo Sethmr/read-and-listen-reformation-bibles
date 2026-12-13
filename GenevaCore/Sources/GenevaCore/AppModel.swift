@@ -9,6 +9,9 @@ public final class AppModel {
     public let search: BibleSearch
     /// Listening (read-along). Attach the audio output with `listening.attach(_:)`.
     public let listening: ListeningModel
+    /// The narration download (docs/NARRATION_DOWNLOAD.md). The app calls `narration.configure`
+    /// at launch; until then it counts the narration as inside the app.
+    public let narration: Narration
     /// nil: nothing is saved (previews).
     public let saveDirectory: URL?
 
@@ -70,12 +73,22 @@ public final class AppModel {
     public let readingPlans: [ReadingPlan]
     /// The plans followed and what is ticked in them, saved in `plan-progress.json`.
     public private(set) var planProgress: PlanProgress
-    /// Called after the plans followed or their ticks change (the app reschedules reminders).
+    /// Called after the plans followed or their ticks change, here or by a merge from iCloud
+    /// (the app reschedules reminders).
     @ObservationIgnored public var onPlansChange: (() -> Void)?
+    /// Called after a change made on this device (not after a merge from iCloud). The iCloud
+    /// copy of the plans is written from here.
+    @ObservationIgnored public var onPlanProgressChange: (() -> Void)?
     /// The bundled glossary of old words, or nil (every edition but the 1599 English).
     public let glossary: Glossary?
 
-    @ObservationIgnored private var positionSaveTask: Task<Void, Never>?
+    /// The pending debounced save of the place (`schedulePositionSave`), readable so tests can
+    /// wait for it instead of sleeping.
+    @ObservationIgnored private(set) var positionSaveTask: Task<Void, Never>?
+    /// The debounce before a page turn is saved: 400 ms. Tests replace it with a gate they open.
+    @ObservationIgnored var positionSaveDelay: @Sendable () async -> Void = {
+        try? await Task.sleep(for: .milliseconds(400))
+    }
     /// The library as last written, so a position save does not rewrite an unchanged library.
     @ObservationIgnored private var savedLibrary: SavedLibrary?
     static let backStackLimit = 50
@@ -115,7 +128,13 @@ public final class AppModel {
         self.parser = ReferenceParser(store: store)
         self.search = BibleSearch(store: store)
         self.saveDirectory = saveDirectory
+        let recorded = store.books.map(\.id).filter(timing.hasTiming)
+        let sizes = store.directory.flatMap(NarrationSizes.load(from:))
         if let saveDirectory {
+            // Every earlier version saved a reading state and carried the narration inside the
+            // app, so a state found before this launch means an update from one of them.
+            let older = FileManager.default.fileExists(atPath: saveDirectory.appendingPathComponent(ReadingState.fileName).path)
+            narration = Narration(books: recorded, sizes: sizes, saveDirectory: saveDirectory, foundOlderState: older)
             settings = ReaderSettings.load(from: saveDirectory)
             library = SavedLibrary.load(from: saveDirectory)
             let state = ReadingState.load(from: saveDirectory)
@@ -131,6 +150,7 @@ public final class AppModel {
             savedLibrary = library
             if let record = state.rating { ratingGate = RatingGate(record: record) }
         } else {
+            narration = Narration(books: recorded, sizes: sizes, saveDirectory: nil)
             planProgress = PlanProgress()
             settings = ReaderSettings()
             library = SavedLibrary()
@@ -138,7 +158,10 @@ public final class AppModel {
             listening = ListeningModel(store: store, timing: timing, now: now)
         }
         listening.onSaveRequest = { [weak self] in self?.saveNow() }
+        listening.onNotDownloaded = { [weak self] _ in self?.narration.offer() }
+        listening.bookOnDevice = { [weak self] book in self?.narration.isOnDevice(book) ?? true }
         listening.onChapterHeard = { [weak self] in self?.chapterHeard($0) }
+        listening.onQueueEntryHeard = { [weak self] in self?.queueEntryHeard($0) }
         listening.onSessionEnded = { [weak self] in self?.offerRatingMoment() }
     }
 
@@ -164,7 +187,8 @@ public final class AppModel {
         let left = position.chapterRef
         // Forward within a chapter: the verses before the new page's top verse were read (or,
         // following the voice, heard). A plan portion ending there is finished.
-        if ref.chapterRef == left, ref.verse > position.verse,
+        // While a plan's day is read aloud the queue ticks what is heard (`queueEntryHeard`).
+        if ref.chapterRef == left, ref.verse > position.verse, hideControls || listening.queue == nil,
            !hideControls || now().timeIntervalSince(chapterOpened) >= RatingGate.minimumReadingSeconds {
             planChapterFinished(left, throughVerse: ref.verse - 1)
         }
@@ -230,8 +254,9 @@ public final class AppModel {
     private func schedulePositionSave() {
         guard saveDirectory != nil else { return }
         positionSaveTask?.cancel()
+        let delay = positionSaveDelay
         positionSaveTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(400))
+            await delay()
             guard !Task.isCancelled else { return }
             self?.saveNow()
         }
@@ -318,7 +343,8 @@ public final class AppModel {
     }
 
     private func chapterHeard(_ chapter: ChapterRef) {
-        planChapterFinished(chapter)
+        // A plan's day being heard ticks its own parts (`queueEntryHeard`); here only the rating.
+        if listening.queue == nil { planChapterFinished(chapter) }
         let before = ratingGate.record
         ratingGate.chapterHeard(chapter)
         if ratingGate.record != before { saveNow() }
@@ -385,17 +411,84 @@ public final class AppModel {
         if planProgress != before { savePlans() }
     }
 
+    // MARK: Listening to a plan's day
+
+    /// The plan's day `day` as a queue to listen to, standing on the first part not yet done
+    /// (the first part when all are). `title` names it on the lock screen.
+    public func listeningQueue(for plan: ReadingPlan, day: Int, title: String) -> ListeningQueue? {
+        guard var queue = ListeningQueue(plan: plan, day: day, title: title, store: store) else { return nil }
+        if let status = planStatus(plan),
+           let open = queue.entries.firstIndex(where: { !status.isDone(day: day, reading: $0.reading, part: $0.partIndex) }) {
+            queue.index = open
+        }
+        return queue
+    }
+
+    /// Whether the day can be offered for listening: listening works and the voice reads a book
+    /// of the day. Asked as the plan screen draws, so it reads no timing file; whether the audio
+    /// files are there is found when `listen(to:day:title:)` starts.
+    public func canListen(to plan: ReadingPlan, day: Int) -> Bool {
+        guard listening.isAvailable, let parts = plan.day(day)?.parts else { return false }
+        return parts.contains { listening.timing.hasTiming($0.book) }
+    }
+
+    /// Plays the plan's day: its parts one after another, each ticked as it is heard to its
+    /// end, from the first part not yet done, or from where listening to this day last stopped.
+    /// Returns false when it cannot play (`listening.problem` says why).
+    @discardableResult
+    public func listen(to plan: ReadingPlan, day: Int, title: String) -> Bool {
+        guard let queue = listeningQueue(for: plan, day: day, title: title) else { return false }
+        let saved = listening.savedPosition
+        // Carry on where this day was left, if that part is still to finish.
+        let resume = saved.flatMap { point -> ListeningPosition? in
+            guard point.queue?.plan == plan.id, point.queue?.day == day,
+                  let i = queue.entryIndex(of: point.verse), i >= queue.index,
+                  let status = planStatus(plan),
+                  !status.isDone(day: day, reading: queue.entries[i].reading, part: queue.entries[i].partIndex) else { return nil }
+            return point
+        }
+        return listening.start(queue: queue, from: resume)
+    }
+
+    /// The narration of a plan's day played one of its parts to the end: tick it in that plan,
+    /// and count it in the other plans followed by their own rule.
+    private func queueEntryHeard(_ queue: ListeningQueue) {
+        let entry = queue.current
+        let before = planProgress
+        if let plan = readingPlan(queue.plan) {
+            planProgress.partHeard(plan: plan, day: queue.day, reading: entry.reading, part: entry.partIndex,
+                                   key: entry.part, at: now())
+        }
+        if !planProgress.enrollments.isEmpty {
+            planProgress.chapterFinished(entry.chapter, throughVerse: entry.wholeChapter ? nil : entry.last.verse,
+                                         plans: readingPlans.filter { $0.id != queue.plan }, at: now())
+        }
+        if planProgress != before { savePlans() }
+    }
+
     private func planChapterFinished(_ chapter: ChapterRef, throughVerse: Int? = nil) {
         guard !planProgress.enrollments.isEmpty else { return }
         let changed = planProgress.chapterFinished(chapter, throughVerse: throughVerse, plans: readingPlans, at: now())
         if !changed.isEmpty { savePlans() }
     }
 
-    private func savePlans() {
-        defer { onPlansChange?() }
+    private func savePlans(fromCloud: Bool = false) {
+        defer {
+            onPlansChange?()
+            if !fromCloud { onPlanProgressChange?() }
+        }
         guard let saveDirectory else { return }
         let progress = planProgress
         persist { try progress.save(to: saveDirectory) }
+    }
+
+    /// Folds the copy of the plans kept in the reader's iCloud into this device's (see
+    /// `PlanProgress.merge`) and saves the result. Returns true when anything changed.
+    @discardableResult
+    public func mergePlansFromCloud(_ remote: PlanProgress) -> Bool {
+        guard planProgress.merge(remote) else { return false }
+        savePlans(fromCloud: true)
+        return true
     }
 
     // MARK: Old words
@@ -440,7 +533,7 @@ public final class AppModel {
     /// Text for Copy and Share: the verse in quotes, then its reference.
     public func citation(for ref: VerseRef) -> String {
         guard let verse = store.verse(ref) else { return format(ref) }
-        return "\u{201C}\(text(for: verse))\u{201D}\n\(format(ref)) (\(store.edition))"
+        return "\u{201C}\(text(for: verse))\u{201D}\n\(format(ref)) (\(store.edition(for: ref.chapterRef)))"
     }
 
     /// Typed text as a reference, or nil (then search for it as words).

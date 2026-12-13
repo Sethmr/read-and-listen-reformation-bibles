@@ -34,9 +34,15 @@ struct SearchView: View {
                 if let parsed {
                     Section {
                         Button { jump(to: parsed.target) } label: {
-                            Label("Go to \(title(for: parsed))", systemImage: "arrow.right.circle")
-                                .font(.body.weight(.semibold))
-                                .frame(minHeight: chromeHitSize, alignment: .leading)
+                            HStack(spacing: 10) {
+                                Image(systemName: "arrow.right.circle")
+                                    .accessibilityHidden(true)
+                                Text("Go to \(title(for: parsed))")
+                                Spacer(minLength: 0)
+                            }
+                            .font(.body.weight(.semibold))
+                            .padding(.vertical, 4)
+                            .frame(minHeight: chromeHitSize)
                         }
                     }
                 }
@@ -144,6 +150,7 @@ struct SearchView: View {
 
 private struct SearchRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let hit: SearchHit
 
     var body: some View {
@@ -151,9 +158,10 @@ private struct SearchRow: View {
             Text(model.format(hit.ref))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
+            // Whole at the accessibility sizes, where four lines hold only a few words.
             Text(emphasised)
                 .font(.body)
-                .lineLimit(4)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 4)
         }
         .frame(maxWidth: .infinity, minHeight: chromeHitSize, alignment: .leading)
         .contentShape(.rect)

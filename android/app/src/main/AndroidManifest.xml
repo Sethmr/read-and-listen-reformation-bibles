@@ -17,8 +17,24 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
+    <!-- One app for phones, tablets, cars and TVs: a TV has no touch screen, and the phone
+         screens need no TV (docs/ANDROID_TV.md). Google Play requires both lines for a TV app. -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- The system screens the narration's "Play on another device" and "Show on a TV" open
+         (OutputSwitcher.kt, docs/CASTING.md): Android 11 and later hide them from apps that do
+         not name them here. Only these actions, no packages. -->
+    <queries>
+        <intent><action android:name="com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG" /></intent>
+        <intent><action android:name="com.android.settings.panel.action.MEDIA_OUTPUT" /></intent>
+        <intent><action android:name="android.settings.BLUETOOTH_SETTINGS" /></intent>
+        <intent><action android:name="android.settings.CAST_SETTINGS" /></intent>
+    </queries>
+
     <application
         android:name=".GenevaApp"
+        android:banner="@drawable/tv_banner"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -39,16 +55,66 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- The app's own links (AppLink.kt): the widget, the app shortcuts and anything on
+                 the device. The scheme is the application id, so each edition answers its own. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="${applicationId}" />
+            </intent-filter>
+            <!-- Long-press the app icon: "Continue listening" and "Today's reading". The build
+                 writes this file for each edition (shortcuts.xml beside build.gradle.kts). -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Android TV and Google TV: the read-along (TvActivity.kt, docs/ANDROID_TV.md). The TV's
+             launcher lists only this activity, with the edition's banner; phones never list it. -->
+        <activity
+            android:name=".TvActivity"
+            android:banner="@drawable/tv_banner"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|density|fontScale|uiMode|navigation"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Geneva">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The "Today's reading" Home Screen widget (widget/TodayWidget.kt), in every edition. -->
+        <receiver
+            android:name=".widget.TodayWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_widget_info" />
+        </receiver>
 
         <service
             android:name=".audio.PlaybackService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
                 <action android:name="androidx.media3.session.MediaSessionService" />
+                <!-- Android Auto and other media browsers find the lists here (CarLibrary.kt). -->
+                <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
+
+        <!-- Android Auto: the app is a media app for the car (Old and New Testament, books,
+             chapters, Resume). A manifest key only: no Google Play Services library and no
+             permission come with it. -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
 
         <receiver
             android:name=".PlanReminderReceiver"

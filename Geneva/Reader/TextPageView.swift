@@ -17,6 +17,10 @@ protocol ReaderPageActions: AnyObject {
     var pageControlsVisible: Bool { get }
     /// Shows the controls if they are hidden, hides them if they show.
     func pageRequestsControlsToggle()
+    /// VoiceOver's actions on a verse that the host carries out: listen from here, bookmark,
+    /// highlight, my note, copy, share. `source` and `rect` (in the source's coordinates) are
+    /// where a share sheet points.
+    func pageVerseActions(for verse: VerseRef, source: UIView, rect: CGRect) -> [UIAccessibilityCustomAction]
 }
 
 /// One page of text, drawn straight from the chapter's layout manager. Its bounds are exactly
@@ -264,14 +268,14 @@ final class TextPageView: UIView {
         selectionViews.forEach { $0.removeFromSuperview() }
         selectionViews = []
         guard let verse, contains(verse: verse) else { return }
-        selectionViews = addTint(for: verse, alpha: 0.18)
+        selectionViews = addTint(for: verse, alpha: AccentTint.selection)
     }
 
     /// Briefly tints a verse so the eye finds it after a jump. Without motion, the tint simply
     /// appears and goes.
     func flash(_ verse: VerseRef, animated: Bool) {
         guard contains(verse: verse) else { return }
-        let views = addTint(for: verse, alpha: 0.32)
+        let views = addTint(for: verse, alpha: AccentTint.jump(isDark: style.isDark))
         if animated {
             UIView.animate(withDuration: 1.2, delay: 0.6, options: [.curveEaseOut, .allowUserInteraction],
                            animations: { views.forEach { $0.alpha = 0 } },
@@ -339,20 +343,24 @@ final class TextPageView: UIView {
             // of the controls action are read when VoiceOver asks, not fixed here.
             element.savedSummary = { [weak self] in self?.actions?.pageSavedSummary(for: ref) }
             let markers = typeset.markersByVerse[span.number] ?? []
-            let hasMyNote = typeset.personalNotes.contains(span.number)
             // The old words of the verse that are on this page.
             let oldWords = (typeset.oldWordsByVerse[span.number] ?? []).filter { NSLocationInRange($0.range.location, pageRange) }
-            element.customActions = { [weak self] in
-                self?.customActions(for: ref, markers: markers, hasMyNote: hasMyNote, oldWords: oldWords) ?? []
+            element.customActions = { [weak self, weak element] in
+                guard let self else { return [] }
+                return customActions(for: ref, frame: element?.accessibilityFrameInContainerSpace ?? .zero,
+                                     markers: markers, oldWords: oldWords)
             }
             elements.append(element)
         }
         return elements
     }
 
-    private func customActions(for ref: VerseRef, markers: [MarkerSpan], hasMyNote: Bool,
+    /// In the order a listener reaches for them: the host's (listen, bookmark, highlight, my
+    /// note, copy, share), then the old words and the Geneva notes of this verse, then the full
+    /// verse menu and the controls.
+    private func customActions(for ref: VerseRef, frame: CGRect, markers: [MarkerSpan],
                                oldWords: [OldWordSpan]) -> [UIAccessibilityCustomAction] {
-        var list: [UIAccessibilityCustomAction] = []
+        var list = actions?.pageVerseActions(for: ref, source: self, rect: frame) ?? []
         // One action per old word, read out where VoiceOver is: "wot: know".
         var named = Set<String>()
         for word in oldWords where named.insert(word.printed.lowercased()).inserted {
@@ -367,12 +375,6 @@ final class TextPageView: UIView {
                 guard let self else { return false }
                 actions?.pageRequestsNotes(for: marker, in: chapterRef)
                 return true
-            })
-        }
-        if hasMyNote {
-            list.append(UIAccessibilityCustomAction(name: String(localized: "My note")) { [weak self] _ in
-                self?.actions?.pageRequestsMyNote(ref)
-                return self != nil
             })
         }
         list.append(UIAccessibilityCustomAction(name: String(localized: "Verse options")) { [weak self] _ in
@@ -418,7 +420,6 @@ final class VerseAccessibilityElement: UIAccessibilityElement {
     var onActivate: (() -> Void)?
     var savedSummary: (() -> String?)?
     var customActions: (() -> [UIAccessibilityCustomAction])?
-
     override func accessibilityActivate() -> Bool {
         guard let onActivate else { return false }
         onActivate()

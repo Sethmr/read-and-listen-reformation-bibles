@@ -1,0 +1,250 @@
+{
+ "_note": "From the store lane (bibles-store, branch claude/store-pages, docs/store/pages/captions-1.2.json), 2026-12-10, copied as given. en = Geneva: listen, read, plans, search, study, words and spread are Seth's approved 1.1 words; download, widget, reminder, verses, large and mac are NEW and not approved. fr (Martin), es (Reina-Valera, es-419, usted), it (Diodati, tu): each by a separate Opus translator, not read by a native speaker, not approved. 'en' inside a language is a back-translation. ' / ' is the line break. feature: the Play feature graphic (name, the store lane's line in gold); Geneva keeps its 1.0 graphic.",
+ "status": "store lane's words, not yet approved by Seth",
+ "scenes": {
+  "listen": {
+   "en": {
+    "kicker": "Listen",
+    "caption": "Listen as every word / is marked"
+   },
+   "fr": {
+    "kicker": "Écouter",
+    "caption": "Chaque mot est marqué / à mesure qu'il est lu"
+   },
+   "es": {
+    "kicker": "Escuchar",
+    "caption": "Cada palabra se marca / al pronunciarse"
+   },
+   "it": {
+    "kicker": "Ascolta",
+    "caption": "Ascolta mentre ogni / parola si illumina"
+   }
+  },
+  "read": {
+   "en": {
+    "kicker": "Read",
+    "caption": "The 1599 Geneva Bible, / set like a book"
+   },
+   "fr": {
+    "kicker": "Lire",
+    "caption": "La Bible Martin de 1744, / composée comme un livre"
+   },
+   "es": {
+    "kicker": "Leer",
+    "caption": "La Reina-Valera 1865, / como un libro"
+   },
+   "it": {
+    "kicker": "Leggi",
+    "caption": "La Bibbia Diodati, / impaginata come un libro"
+   }
+  },
+  "download": {
+   "en": {
+    "kicker": "Narration",
+    "caption": "Download it once, / then listen offline"
+   },
+   "fr": {
+    "kicker": "Narration",
+    "caption": "Téléchargez-la une fois, / puis écoutez hors ligne"
+   },
+   "es": {
+    "kicker": "Narración",
+    "caption": "Descárguela una vez / y escuche sin conexión"
+   },
+   "it": {
+    "kicker": "Narrazione",
+    "caption": "Scaricala una volta, / poi ascoltala offline"
+   }
+  },
+  "plans": {
+   "en": {
+    "kicker": "Reading plans",
+    "caption": "Five reading plans, / at your own pace"
+   },
+   "fr": {
+    "kicker": "Plans",
+    "caption": "Cinq plans de lecture, / à votre rythme"
+   },
+   "es": {
+    "kicker": "Planes",
+    "caption": "Cinco planes de lectura, / a su propio ritmo"
+   },
+   "it": {
+    "kicker": "Piani",
+    "caption": "Cinque piani di lettura, / al tuo ritmo"
+   }
+  },
+  "widget": {
+   "en": {
+    "kicker": "Home Screen",
+    "caption": "Today's reading / on your Home Screen"
+   },
+   "fr": {
+    "kicker": "Écran d'accueil",
+    "caption": "La lecture du jour / sur l'écran d'accueil"
+   },
+   "es": {
+    "kicker": "Widget",
+    "caption": "La lectura de hoy / en su pantalla de inicio"
+   },
+   "it": {
+    "kicker": "Schermata Home",
+    "caption": "La lettura di oggi / nella schermata Home"
+   }
+  },
+  "reminder": {
+   "en": {
+    "kicker": "Reminder",
+    "caption": "A study reminder / on the days you choose"
+   },
+   "fr": {
+    "kicker": "Rappel",
+    "caption": "Un rappel de lecture / les jours de votre choix"
+   },
+   "es": {
+    "kicker": "Recordatorio",
+    "caption": "Un aviso para estudiar / los días que elija"
+   },
+   "it": {
+    "kicker": "Promemoria",
+    "caption": "Un promemoria di studio / nei giorni che scegli"
+   }
+  },
+  "verses": {
+   "en": {
+    "kicker": "Verses",
+    "caption": "A verse each day, / chosen or at random"
+   },
+   "fr": {
+    "kicker": "Versets",
+    "caption": "Un verset chaque jour, / d'une liste ou au hasard"
+   },
+   "es": {
+    "kicker": "Versículos",
+    "caption": "Un versículo cada día, / de una lista o al azar"
+   },
+   "it": {
+    "kicker": "Versetti",
+    "caption": "Un versetto al giorno, / da un elenco o a caso"
+   }
+  },
+  "large": {
+   "en": {
+    "kicker": "Large text",
+    "caption": "Text from small / to very large"
+   },
+   "fr": {
+    "kicker": "Grand texte",
+    "caption": "Un texte de petit / à très grand"
+   },
+   "es": {
+    "kicker": "Letra grande",
+    "caption": "Texto de pequeño / a muy grande"
+   },
+   "it": {
+    "kicker": "Testo grande",
+    "caption": "Testo da piccolo / a molto grande"
+   }
+  },
+  "search": {
+   "en": {
+    "kicker": "Search",
+    "caption": "Find any verse / by reference or by words"
+   },
+   "fr": {
+    "kicker": "Recherche",
+    "caption": "Cherchez par référence / ou par mots"
+   },
+   "es": {
+    "kicker": "Buscar",
+    "caption": "Encuentre un versículo / por cita o por palabras"
+   },
+   "it": {
+    "kicker": "Cerca",
+    "caption": "Trova qualsiasi versetto / per riferimento o parole"
+   }
+  },
+  "study": {
+   "en": {
+    "kicker": "Study",
+    "caption": "Highlight, bookmark / and write your own notes"
+   },
+   "fr": {
+    "kicker": "Étudier",
+    "caption": "Surlignages, signets / et vos propres notes"
+   },
+   "es": {
+    "kicker": "Estudiar",
+    "caption": "Resaltados, marcadores / y sus propias notas"
+   },
+   "it": {
+    "kicker": "Studia",
+    "caption": "Evidenzia, aggiungi / segnalibri e le tue note"
+   }
+  },
+  "words": {
+   "en": {
+    "kicker": "Old words",
+    "caption": "Old words and / what they meant"
+   }
+  },
+  "spread": {
+   "en": {
+    "kicker": "Two pages",
+    "caption": "Opens like a book / on a wide screen"
+   },
+   "fr": {
+    "kicker": "Double page",
+    "caption": "S'ouvre comme un livre / sur un grand écran"
+   },
+   "es": {
+    "kicker": "Dos páginas",
+    "caption": "Se abre como un libro / en una pantalla ancha"
+   },
+   "it": {
+    "kicker": "Due pagine",
+    "caption": "Si apre come un libro / su uno schermo largo"
+   }
+  },
+  "mac": {
+   "en": {
+    "kicker": "Mac",
+    "caption": "On the Mac, with menus / and keyboard shortcuts"
+   },
+   "fr": {
+    "kicker": "Mac",
+    "caption": "Sur Mac, avec menus / et raccourcis clavier"
+   },
+   "es": {
+    "kicker": "Mac",
+    "caption": "En Mac, con menús / y atajos de teclado"
+   },
+   "it": {
+    "kicker": "Mac",
+    "caption": "Sul Mac, con i menu / e i comandi da tastiera"
+   }
+  },
+  "feature": {
+   "en": {
+    "name": "Geneva Bible",
+    "sub": "The 1599 Geneva Bible, read aloud",
+    "line": ""
+   },
+   "fr": {
+    "name": "Bible Martin",
+    "sub": "Lisez et écoutez la Bible Martin",
+    "line": ""
+   },
+   "es": {
+    "name": "Reina-Valera",
+    "sub": "La Reina-Valera 1865, en voz alta",
+    "line": ""
+   },
+   "it": {
+    "name": "Bibbia Diodati",
+    "sub": "La Bibbia Diodati ad alta voce",
+    "line": ""
+   }
+  }
+ }
+}

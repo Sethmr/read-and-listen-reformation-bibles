@@ -96,6 +96,9 @@ data class ReadingState(
     val positionWord: Int? = null,
     val backStack: List<VerseRef> = emptyList(),
     val listening: ListeningPosition? = null,
+    /** What the rating prompt remembers (`RatingGate`); null until there is something. */
+    @Serializable(with = LenientRatingSerializer::class)
+    val rating: RatingRecord? = null,
 )
 
 /** Small JSON files in the app's private folder. A file that cannot be read is left alone. */

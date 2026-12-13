@@ -230,9 +230,13 @@ public struct BibleIndex: Codable, Sendable {
     public let modernLetters: Bool?
     /// Words typed before a numbered book ("primera": "1"). Absent: the English ones.
     public let ordinals: [String: String]?
+    /// Chapters whose text is another translation's ("JOB": "Ostervald", "EXO 10": "Ostervald"), keyed
+    /// by book or by "BOOK chapter". Absent: every chapter is the edition's own.
+    public let chapterEditions: [String: String]?
 
     public init(edition: String, source: String, books: [BookInfo], language: String? = nil,
-                searchFold: String? = nil, modernLetters: Bool? = nil, ordinals: [String: String]? = nil) {
+                searchFold: String? = nil, modernLetters: Bool? = nil, ordinals: [String: String]? = nil,
+                chapterEditions: [String: String]? = nil) {
         self.edition = edition
         self.source = source
         self.books = books
@@ -240,6 +244,7 @@ public struct BibleIndex: Codable, Sendable {
         self.searchFold = searchFold
         self.modernLetters = modernLetters
         self.ordinals = ordinals
+        self.chapterEditions = chapterEditions
     }
 }
 

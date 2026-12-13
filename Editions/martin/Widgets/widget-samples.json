@@ -1,0 +1,79 @@
+{
+  "firstLaunch": {
+    "edition": "Bible Martin 1744",
+    "place": {
+      "chapterTitle": "Genèse 1",
+      "excerpt": "Au commencement DIEU créa les cieux et la terre.",
+      "ref": {
+        "book": "GEN",
+        "chapter": 1,
+        "verse": 1
+      },
+      "title": "Genèse 1:1"
+    },
+    "schemaVersion": 1,
+    "theme": "night"
+  },
+  "sample": {
+    "edition": "Bible Martin 1744",
+    "place": {
+      "chapterTitle": "Psaume 23",
+      "excerpt": "Psaume de David. L’Eternel est mon berger, je n’aurai point de disette.",
+      "ref": {
+        "book": "PSA",
+        "chapter": 23,
+        "verse": 1
+      },
+      "title": "Psaume 23:1"
+    },
+    "plan": {
+      "dayTitle": "",
+      "finishedReadings": 1373,
+      "id": "mcheyne",
+      "isFinished": false,
+      "isPaused": false,
+      "name": "Le calendrier de M’Cheyne",
+      "readings": [
+        {
+          "done": true,
+          "start": {
+            "book": "1CH",
+            "chapter": 4,
+            "verse": 1
+          },
+          "title": "1 Chroniques 4"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "REV",
+            "chapter": 9,
+            "verse": 1
+          },
+          "title": "Apocalypse 9"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "HAG",
+            "chapter": 1,
+            "verse": 1
+          },
+          "title": "Aggée 1"
+        },
+        {
+          "done": false,
+          "start": {
+            "book": "JHN",
+            "chapter": 19,
+            "verse": 1
+          },
+          "title": "Jean 19"
+        }
+      ],
+      "totalReadings": 1460
+    },
+    "schemaVersion": 1,
+    "theme": "night"
+  }
+}

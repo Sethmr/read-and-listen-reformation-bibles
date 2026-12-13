@@ -123,6 +123,21 @@ data class PlanProgress(
         return update(plan.id) { if (done) it.mark(slots, date) else it.clear(slots, date) }
     }
 
+    /**
+     * Ticks one part of a reading that the narration of the day played to its end
+     * (`ListeningQueue`). `key` is the part as the queue named it: a plan rebuilt since, with
+     * another part there, ticks nothing. Like every automatic tick, nothing while paused.
+     * Returns the progress unchanged when it ticked nothing.
+     */
+    fun partHeard(plan: ReadingPlan, day: Int, reading: Int, part: Int, key: String, date: Long): PlanProgress {
+        val status = status(plan) ?: return this
+        if (status.enrollment.isPaused) return this
+        if (plan.day(day)?.readings?.getOrNull(reading)?.parts?.getOrNull(part)?.key != key) return this
+        val slot = status.slots(day, reading)?.getOrNull(part) ?: return this
+        if (slot in status.enrollment.done) return this
+        return update(plan.id) { it.mark(listOf(slot), date) }
+    }
+
     fun setDay(done: Boolean, plan: ReadingPlan, day: Int, date: Long): PlanProgress {
         val readings = plan.day(day)?.readings?.indices ?: return this
         return readings.fold(this) { p, r -> p.setReading(done, plan, day, r, date) }

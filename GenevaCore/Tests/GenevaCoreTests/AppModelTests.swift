@@ -96,13 +96,36 @@ import Testing
         #expect(SavedLibrary.load(from: dir).isBookmarked(ref("PSA", 23, 1)))
     }
 
+    /// The debounce is a gate the test opens, not a sleep, so a busy machine cannot make it late:
+    /// nothing is written while the gate is shut, and the place is written once it opens.
     @Test func pageTurnIsSavedAfterADebounce() async throws {
         let dir = Fixture.tempDirectory()
         let model = try makeModel(dir)
+        let gate = Gate()
+        model.positionSaveDelay = { await gate.wait() }
         model.readerDidShow(ref("JHN", 3, 17))
-        try await Task.sleep(for: .milliseconds(900))
-        #expect(ReadingState.load(from: dir).position == ref("JHN", 3, 17))
         #expect(model.library.history.first?.ref == ref("JHN", 3, 17))
+        let pending = try #require(model.positionSaveTask)
+        for _ in 0..<20 { await Task.yield() }
+        #expect(ReadingState.load(from: dir).position != ref("JHN", 3, 17), "saved before the debounce ended")
+        await gate.open()
+        await pending.value
+        #expect(ReadingState.load(from: dir).position == ref("JHN", 3, 17))
+    }
+
+    /// A gate a task waits at until the test opens it.
+    actor Gate {
+        private var isOpen = false
+        private var waiting: [CheckedContinuation<Void, Never>] = []
+        func wait() async {
+            if isOpen { return }
+            await withCheckedContinuation { waiting.append($0) }
+        }
+        func open() {
+            isOpen = true
+            waiting.forEach { $0.resume() }
+            waiting = []
+        }
     }
 
     @Test func jumpsAndBack() throws {

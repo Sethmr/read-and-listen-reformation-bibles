@@ -45,6 +45,9 @@ struct MyNoteEditor: View {
                         .lineSpacing(4)
                         .foregroundStyle(.secondary)
                         .textSelection(.enabled)
+                        // Scrolls in a short box above the note; the accessibility tests know it
+                        // by this (docs/ACCESSIBILITY.md, "Audit exceptions").
+                        .accessibilityIdentifier("note-verse")
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { verseHeight = $0 }
                 }

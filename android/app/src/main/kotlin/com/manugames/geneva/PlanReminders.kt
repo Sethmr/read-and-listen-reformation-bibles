@@ -16,6 +16,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import com.manugames.geneva.core.PlanReminderSchedule
+import com.manugames.geneva.core.ReminderDay
 import com.manugames.geneva.ui.PlanText
 import com.manugames.geneva.ui.label
 import com.manugames.geneva.ui.str
@@ -86,7 +87,8 @@ object PlanReminders {
                 continue
             }
             if (!PlanReminderSchedule.wanted(status)) continue
-            val at = PlanReminderSchedule.next(now, minutes, PlanReminderSchedule.readOn(status, now, zone), zone)
+            // Not on the days the study reminder covers: it names this reading then (ReminderDay).
+            val at = ReminderDay.nextPlanReminder(now, minutes, PlanReminderSchedule.readOn(status, now, zone), StudyReminders.settings(context), zone) ?: continue
             // Inexact, so it needs no permission to set exact alarms: the system may hold it
             // back for a while (Android 17 on the emulator gives it a window of up to an hour).
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(context, id))
@@ -100,8 +102,12 @@ object PlanReminders {
         val plan = model.readingPlan(id)
         val status = plan?.let { model.planStatus(it) }
         val now = model.currentTime()
+        val zone = ZoneId.systemDefault()
+        // Never twice in a day: on a day the study reminder covers, it is the only notice (ReminderDay).
+        val today = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
         if (plan != null && status != null && id in times(context) && PlanReminderSchedule.wanted(status) &&
-            !PlanReminderSchedule.readOn(status, now, ZoneId.systemDefault()) && !appInFront && canNotify(context)
+            !PlanReminderSchedule.readOn(status, now, zone) && !ReminderDay.covers(StudyReminders.settings(context), today) &&
+            !appInFront && canNotify(context)
         ) {
             val day = status.currentDay ?: return
             val text = str(R.string.label_value, PlanText.dayTitle(model, plan, day), PlanText.readingsOfDay(model, plan, day))
@@ -154,13 +160,22 @@ object PlanReminders {
     private const val NOTIFICATION_ID = 1
 }
 
-/** The reminder's alarm, and the moments every alarm must be set again: a restart, an update, a clock change. */
+/** The reminders' alarms, and the moments every alarm must be set again: a restart, an update, a clock or time-zone change. */
 class PlanReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val plan = PlanReminders.planOf(intent)
         when {
             plan != null -> PlanReminders.remind(context, plan)
-            intent.action in PlanReminders.resetActions -> PlanReminders.reschedule(context)
+            // The study reminder's alarm comes here too (StudyReminders.kt).
+            intent.action == StudyReminders.ACTION_REMIND -> StudyReminders.remind(context)
+            // Off the main thread: choosing and reading a verse may read a whole book.
+            intent.action == ScriptureNotifications.ACTION -> {
+                val pending = goAsync()
+                ScriptureNotifications.worker.execute {
+                    try { ScriptureNotifications.deliver(context) } finally { pending.finish() }
+                }
+            }
+            intent.action in PlanReminders.resetActions -> Reminders.rescheduleAll(context)
         }
     }
 }

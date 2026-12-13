@@ -4,6 +4,9 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -20,11 +23,29 @@ import com.manugames.geneva.core.ThemePalette
 fun Int.toColor(): Color = Color(0xFF000000 or toLong())
 
 /** The colours of the theme in use, as Compose colours. */
-class Palette(val theme: Theme) {
+class Palette(
+    val theme: Theme,
+    /**
+     * The system's contrast is raised (Android 14 and later, Settings > Accessibility > Colour and
+     * motion > Colour contrast): verse numbers, footers and other secondary text take the text's
+     * own colour, and a highlight gets a solid bar along its lower edge, so it shows by more than
+     * its tint (docs/ACCESSIBILITY-ANDROID.md).
+     */
+    val highContrast: Boolean = false,
+    /**
+     * A highlight shows by more than its tint: a solid bar along its lower edge. On with raised
+     * contrast and with Colour correction (Settings > Accessibility), Android's nearest signal
+     * to iOS's Differentiate Without Colour.
+     */
+    val markHighlights: Boolean = highContrast,
+) {
     private val raw: ThemePalette = theme.palette
     val background = raw.background.toColor()
     val text = raw.text.toColor()
-    val secondary = raw.secondary.toColor()
+    /** With raised contrast, iOS's stronger secondary (at least 7:1). */
+    val secondary = if (highContrast) {
+        Color(when (theme) { Theme.night -> 0xFFB2AEA5; Theme.black -> 0xFFA4A097; Theme.paper -> 0xFF403D37 })
+    } else raw.secondary.toColor()
     val accent = raw.accent.toColor()
     val rule = raw.rule.toColor()
     val surface = raw.surface.toColor()
@@ -34,6 +55,23 @@ class Palette(val theme: Theme) {
     val control: Color get() = if (isDark) Color.White.copy(alpha = 0.09f) else Color.Black.copy(alpha = 0.06f)
 
     fun highlight(color: HighlightColor): Color = raw.highlight(color).toColor()
+
+    /**
+     * A highlight's colour at full strength: the bar under it when contrast is raised, at least
+     * 3:1 against the page (ContrastTests). The same colours as iOS's `HighlightColor.mark`.
+     */
+    fun mark(color: HighlightColor): Color = Color(
+        when (color) {
+            HighlightColor.yellow -> if (isDark) 0xFFE3C04A else 0xFF8A6A00
+            HighlightColor.green -> if (isDark) 0xFF5FBF7A else 0xFF2E7D46
+            HighlightColor.blue -> if (isDark) 0xFF6BA6F0 else 0xFF2F6DB5
+            HighlightColor.rose -> if (isDark) 0xFFE77A9B else 0xFFB5446A
+        },
+    )
+
+    /** How strongly the accent is laid over the text for the word being read, and for the selected verse (iOS's AccentTint). */
+    val wordTint: Float get() = if (isDark) 0.25f else 0.32f
+    val selectionTint: Float get() = 0.18f
 
     /** The swatch for a highlight colour: its fill is too dark to tell apart on a dark sheet. */
     fun swatch(color: HighlightColor): Color = when (color) {
@@ -124,6 +162,45 @@ object Icons {
     val Circle = icon("Circle", "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z")
     val CheckCircle = icon("CheckCircle", "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z")
     val HalfCircle = icon("HalfCircle", "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z")
+    val Headphones = icon("Headphones", "M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z")
     val Add = icon("Add", "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z")
+    val Book = icon("Book", "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z")
+    val Bell = icon("Bell", "M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z")
+    /** Play on another device (the system's output switcher). */
+    val Speaker = icon("Speaker", "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z")
+    /** Show on a TV. */
+    val Tv = icon("Tv", "M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z")
     val Speed = icon("Speed", "M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z")
+}
+
+/** True while the system's contrast is raised (Android 14 and later); see `Palette.highContrast`. */
+@Composable
+fun rememberHighContrast(): Boolean {
+    if (android.os.Build.VERSION.SDK_INT < 34) return false
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ui = androidx.compose.runtime.remember { context.getSystemService(android.app.UiModeManager::class.java) }
+    var level by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(ui?.contrast ?: 0f) }
+    androidx.compose.runtime.DisposableEffect(ui) {
+        val listener = android.app.UiModeManager.ContrastChangeListener { level = it }
+        ui?.addContrastChangeListener(context.mainExecutor, listener)
+        onDispose { ui?.removeContrastChangeListener(listener) }
+    }
+    return level > 0f
+}
+
+/** True while Colour correction is on (Settings > Accessibility > Colour and motion); see `Palette.markHighlights`. */
+@Composable
+fun rememberColourCorrection(): Boolean {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val key = "accessibility_display_daltonizer_enabled"
+    fun read() = android.provider.Settings.Secure.getInt(context.contentResolver, key, 0) == 1
+    var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(read()) }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { on = read() }
+        }
+        context.contentResolver.registerContentObserver(android.provider.Settings.Secure.getUriFor(key), false, observer)
+        onDispose { context.contentResolver.unregisterContentObserver(observer) }
+    }
+    return on
 }

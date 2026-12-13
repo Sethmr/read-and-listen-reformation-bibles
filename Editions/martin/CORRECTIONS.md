@@ -4,9 +4,11 @@ Written 2026-12-08 by Opus (Claude Opus 5.5) from `Editions/martin/edition.json`
 
 Source: CrossWire SWORD module `FreBDM1744` version 2.0 (2021-02-17), SHA-256 `96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628`, copied by CrossWire from earnestlycontending.com.
 
-## 1. What the source is not
+## 1. What the source is not, and what replaces it
 
-**Exodus 10, all of 2 Chronicles (822 verses) and all of Job (1,070 verses) are not Martin.** Every one of those 1,921 verses is identical, after spacing and apostrophes, to the Ostervald text eBible publishes as `fra_fob` (they also carry its typography: `Éternel` with an accent, `œ`, lower-case `roi` and `prophète`, straight quotation marks in Job). No other book is more than 15% identical to `fra_fob`; elsewhere the two share only the verses where Ostervald kept Martin's wording. They are kept, and the app's credits say so. Replacing them needs a Martin text for those passages (a printed or scanned 1744 Martin, or another transcription); that is Seth's decision, and a legal one too, because eBible does not say which Ostervald revision `fra_fob` is.
+**Exodus 10, all of 2 Chronicles (822 verses) and all of Job (1,070 verses) are not Martin in the source.** Every one of those 1,921 verses is identical, after spacing and apostrophes, to the Ostervald text eBible publishes as `fra_fob` (they also carry its typography: `Éternel` with an accent, `œ`, lower-case `roi` and `prophète`, straight quotation marks in Job). No other book is more than 15% identical to `fra_fob`. Version 1.0 kept them and said so in each chapter (Seth, 2026-12-09).
+
+**From 1.0.1 those 79 chapters are Martin's own text,** transcribed for this app from the 1744 printing and read by the build from `1744/modern.tsv` (`edition.json` `supplement`); the source's text for them is not used. How the transcription was made and checked, the printer's misprints corrected in it, and how its spelling was brought into line with the rest of this text: `1744/README.md`. The cleaning rules below apply to it as to the rest, and no hand correction below touches it.
 
 ## 2. Cleaning rules (applied to every verse)
 
@@ -22,14 +24,12 @@ Source: CrossWire SWORD module `FreBDM1744` version 2.0 (2021-02-17), SHA-256 `9
 | the subscription after Titus 3:15 | 1 | TIT 3:15 |
 | a stray control character (U+0096) for the hyphen in Jésus-Christ | 1 | 1CO 2:2 |
 | straight apostrophes made curly | 65 | 2PE 1:7 |
-| a space left after a hyphen by line wrapping (quatre- vingt, vas- tu) | 391 | GEN 5:17 |
+| a space left after a hyphen by line wrapping (quatre- vingt, vas- tu) | 370 | GEN 5:17 |
 | a space left before a hyphen | 1 | ACT 7:2 |
-| a space added before ; : ! ? where the typist left none | 200 | GEN 14:16 |
-| opening straight quotes made « (Job only) | 21 | JOB 4:17 |
-| closing straight quotes made » (Job only) | 21 | JOB 4:21 |
+| a space added before ; : ! ? where the typist left none | 197 | GEN 14:16 |
 | a missing apostrophe of elision restored (qu il, d eau, n ai) | 43 | GEN 30:1 |
 | a space after an opening parenthesis | 7 | 1CH 1:12 |
-| a space before a closing parenthesis | 8 | 1SA 14:18 |
+| a space before a closing parenthesis | 4 | 1SA 14:18 |
 
 Then the build's `french-spacing` rule puts a narrow no-break space before ; : ! ? » and after «, and takes the space out before , and .
 

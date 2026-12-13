@@ -127,7 +127,7 @@ fun PlansSheet(model: AppModel, dismiss: () -> Unit, initialPlan: String? = null
                 when {
                     plan == null -> Text(page.id, Modifier.padding(20.dp))
                     status == null -> PlanStart(model, plan)
-                    else -> PlanFollowed(model, status, ::openReading) { open(PlanPage.AllDays(plan.id)) }
+                    else -> PlanFollowed(model, status, ::openReading, close = dismiss) { open(PlanPage.AllDays(plan.id)) }
                 }
             }
             if (plan != null && confirm != null) {
@@ -296,7 +296,8 @@ private fun PlanStart(model: AppModel, plan: ReadingPlan) {
 
 @Composable
 private fun PlanFollowed(
-    model: AppModel, status: PlanStatus, openReading: (com.manugames.geneva.core.PlanReading) -> Unit, everyDay: () -> Unit,
+    model: AppModel, status: PlanStatus, openReading: (com.manugames.geneva.core.PlanReading) -> Unit,
+    close: () -> Unit = {}, everyDay: () -> Unit,
 ) {
     val palette = LocalPalette.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -312,6 +313,7 @@ private fun PlanFollowed(
         } else if (current != null) {
             item { PlanHeading(PlanText.dayTitle(model, status.plan, current)) }
             readingRows(model, status, current, openReading)
+            if (model.canListen(status.plan, current)) item(key = "listen$current") { PlanListenRow(model, status.plan, current, close) }
             val ahead = status.daysAhead(model.currentTime(), ZoneId.systemDefault())
             val note = when {
                 status.enrollment.pausedAt != null -> str(R.string.plan_paused_note)
@@ -339,6 +341,47 @@ private fun PlanFollowed(
                 Text(PlanText.readings(status), color = palette.secondary, style = MaterialTheme.typography.bodySmall)
             }
         }
+    }
+}
+
+/**
+ * "Listen to these readings": the narration plays the day's readings one after another, ticking
+ * each as it is heard to its end (`AppModel.listen`). While that day is playing the row pauses
+ * and resumes it. The Android side of `PlanListenRow` in ReadingPlansView.swift (branch plans-12).
+ */
+@Composable
+private fun PlanListenRow(model: AppModel, plan: ReadingPlan, day: Int, close: () -> Unit) {
+    val palette = LocalPalette.current
+    val listening = model.listening
+    var problem by remember(plan.id, day) { mutableStateOf<String?>(null) }
+    val queue = listening.queue
+    val thisDay = listening.isActive && queue?.plan == plan.id && queue.day == day
+    val title = when {
+        !thisDay -> str(R.string.plan_listen_day)
+        listening.isPlaying -> str(R.string.pause)
+        else -> str(R.string.listen_resume)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+            Modifier.fillMaxWidth().defaultMinSize(minHeight = HitSize).clip(RoundedCornerShape(12.dp)).background(palette.control)
+                .clickable(role = Role.Button) {
+                    if (thisDay) {
+                        listening.togglePlay()
+                    } else if (model.listen(plan, day, PlanText.listeningTitle(model, plan, day))) {
+                        problem = null
+                        close()
+                    } else {
+                        problem = listening.problem?.label
+                    }
+                }
+                .padding(horizontal = 14.dp)
+                .semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(if (thisDay && listening.isPlaying) Icons.Pause else Icons.Play, null, tint = palette.accent, modifier = Modifier.size(22.dp))
+            Text(title, color = palette.accent, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 12.dp))
+        }
+        problem?.let { Text(it, color = palette.secondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 4.dp)) }
     }
 }
 
@@ -428,7 +471,7 @@ private fun PlanCard(onClick: () -> Unit, modifier: Modifier = Modifier, content
 }
 
 @Composable
-private fun PlanButton(title: String, onClick: () -> Unit) {
+internal fun PlanButton(title: String, onClick: () -> Unit) {
     val palette = LocalPalette.current
     Box(
         Modifier.fillMaxWidth().defaultMinSize(minHeight = HitSize).clip(RoundedCornerShape(12.dp)).background(palette.control)
@@ -507,6 +550,9 @@ object PlanText {
         status.enrollment.pausedAt != null -> str(R.string.paused)
         else -> status.currentDay?.let { dayTitle(model, status.plan, it) } ?: ""
     }
+
+    /** What the lock screen names while a day is heard: "M'Cheyne's calendar, December 9". */
+    fun listeningTitle(model: AppModel, plan: ReadingPlan, day: Int): String = "${plan.label}, ${dayTitle(model, plan, day)}"
 
     fun readings(status: PlanStatus): String = str(R.string.plan_readings, status.finishedReadings, status.totalReadings)
 

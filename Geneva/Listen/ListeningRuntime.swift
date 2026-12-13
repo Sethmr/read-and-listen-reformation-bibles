@@ -10,7 +10,9 @@ import os
 /// and keeps it for its lifetime.
 final class ListeningRuntime {
     private let model: AppModel
-    private let output = AudioOutput()
+    private let output: AudioOutput
+    /// Where the audio comes from in this build (inside the app, or downloaded packs).
+    let narrationSource: NarrationSource
     private let ticker = ListeningTicker()
     private let nowPlaying: NowPlayingController
     private let log = Logger(subsystem: "com.manugames.geneva", category: "listening")
@@ -30,12 +32,34 @@ final class ListeningRuntime {
 
     init(model: AppModel) {
         self.model = model
+        let source = NarrationPacks.source(timing: model.listening.timing)
+        narrationSource = source
+        output = AudioOutput { file in NarrationPacks.url(of: file, source: source) }
         nowPlaying = NowPlayingController(model: model)
         configureSession()
         output.willPlay = { [weak self] in self?.activateSession() }
         model.listening.attach(output)
-        // "Listen from here" is offered only where the track's audio file is in the bundle.
-        model.listening.audioFileAvailable = { [output] file in output.hasAudio(file: file) }
+        // "Listen from here" is offered only where the track's audio file is on the device. A
+        // downloaded book is known by `Narration` (`bookOnDevice`), so its files are not looked
+        // up one by one on the main actor; the player still reports a file that is not there.
+        model.listening.audioFileAvailable = { [output] file in
+            source == .download ? true : output.hasAudio(file: file)
+        }
+        let narration = model.narration
+        #if DEBUG
+        let ask = !DebugLaunch.isScripted
+        #else
+        let ask = true
+        #endif
+        // At once, so a play at launch finds the books saved as downloaded; the system is asked
+        // in the background (about 3 s on the first call, while its helper starts).
+        narration.start(source: source, fetcher: Self.packFetcher(for: source))
+        let log = self.log
+        Task {
+            let started = Date()
+            await narration.refresh(askIfUndecided: ask)
+            log.info("Narration \(String(describing: source), privacy: .public): \(narration.booksOnDevice, privacy: .public) of \(narration.books.count, privacy: .public) books on the device, checked in \(Int(Date().timeIntervalSince(started) * 1000), privacy: .public) ms")
+        }
         ticker.onTick = { [weak self] in self?.tick() }
         nowPlaying.installCommands()
         observeSystem()
@@ -185,7 +209,9 @@ final class ListeningRuntime {
 
     private func configureSession() {
         do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+            // Long-form audio: the narration goes where the system sends long listening (music,
+            // podcasts), and AirPlay 2 speakers and Apple TVs are offered for it.
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, policy: .longFormAudio)
         } catch {
             log.error("Audio session category failed: \(error.localizedDescription, privacy: .public)")
         }
@@ -318,6 +344,11 @@ final class ListeningRuntime {
     }
 
     private static var appIsActive: Bool { UIApplication.shared.applicationState == .active }
+
+    /// The pack downloader when the narration is a download.
+    private static func packFetcher(for source: NarrationSource) -> (any NarrationFetching)? {
+        source == .download ? AssetPackFetcher() : nil
+    }
 }
 
 // MARK: - Ticker

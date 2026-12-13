@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@, read": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, lue"
+          }
+        }
+      }
+    },
+    "%lld percent of the plan read": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld pour cent du plan lu"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuer"
+          }
+        }
+      }
+    },
+    "Continue listening, %@, verse %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reprendre l’écoute, %@, verset %lld"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Écouter"
+          }
+        }
+      }
+    },
+    "Listen, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Écouter, %@"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir"
+          }
+        }
+      }
+    },
+    "Open %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir %@"
+          }
+        }
+      }
+    },
+    "Read today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lue aujourd’hui"
+          }
+        }
+      }
+    },
+    "Reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En lecture"
+          }
+        }
+      }
+    },
+    "Today's Reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lecture du jour"
+          }
+        }
+      }
+    },
+    "Today's reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lecture du jour"
+          }
+        }
+      }
+    },
+    "Your next reading plan reading, or where you are reading, with a button to listen.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La prochaine lecture de votre plan de lecture, ou l’endroit où vous lisez, avec un bouton pour écouter."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

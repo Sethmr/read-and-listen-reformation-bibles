@@ -6,10 +6,19 @@
   "source": {
     "module": "FreBDM1744",
     "sha256": "96fe27fb3e8ee0ba4ffa2b747d1848ca2411258767ee410c7393563446045628",
-    "line": "CrossWire SWORD module FreBDM1744, version 2.0 (public domain)",
+    "line": "CrossWire SWORD module FreBDM1744, version 2.0 (public domain); Exodus 10, 2 Chronicles and Job transcribed from the 1744 printing (Basel, e-rara.ch, doi:10.3931/e-rara-98421; public domain)",
     "knownProblems": [
       "walk out of step: slot for HAG 1 holds chapter Hag.2"
     ]
+  },
+  "supplement": {
+    "file": "1744/modern.tsv",
+    "chapters": [
+      "EXO 10",
+      "2CH",
+      "JOB"
+    ],
+    "why": "FreBDM1744 has Ostervald's text in these chapters, not Martin's. Martin's own text, transcribed for this app from the 1744 printing (1744/README.md): 1744/diplomatic.tsv as printed, 1744/modern.tsv in the spelling of the rest of this text."
   },
   "expect": {
     "books": 66,
@@ -62,14 +71,6 @@
       [
         "(?<=[^\\s])([;:!?])",
         " \\1"
-      ],
-      [
-        "(?:(?<=^)|(?<=\\s))\\\"(?=\\S)",
-        "« "
-      ],
-      [
-        "(?<=\\S) ?\\\"(?=\\s|$)",
-        " »"
       ],
       [
         "(?<![\\w’-])(qu|jusqu|lorsqu|puisqu|quoiqu|presqu|d|l|s|n|j|m|t|c) (?=[aeiouyhéèêëâàîïôûœAEIOUYHÉÈÊÂÎÔÛ])",
@@ -1434,6 +1435,7 @@
       "beth-kérem": "bette-kérème",
       "beth-lebaoth": "bette-lebaote",
       "beth-lehem": "bette-lehème",
+      "beth-léhem": "bette-léhème",
       "beth-mahaca": "bette-mahaca",
       "beth-marcaboth": "bette-marcabote",
       "beth-méhon": "bette-méhon",
@@ -1450,6 +1452,7 @@
       "beth-semes": "bette-semèsse",
       "beth-shémèsh": "bette-chémèch",
       "beth-sittah": "bette-sitta",
+      "beth-sur": "bette-sur",
       "beth-séan": "bette-séan",
       "beth-sémes": "bette-sémèsse",
       "beth-sémite": "bette-sémite",
@@ -1535,6 +1538,7 @@
       "d'ethan": "d'étan",
       "d'ethanim": "d'étanime",
       "d'ethiopie": "d'étiopie",
+      "d'ethiopiens": "d'étiopiens",
       "d'ezel": "d'ézèl",
       "d'habed-nego": "d'abède-nego",
       "d'hamath": "d'amate",
@@ -1572,6 +1576,7 @@
       "elisabeth": "élisabette",
       "elizabeth": "élisabette",
       "elnathan": "elnatan",
+      "eloth": "élote",
       "enter": "anté",
       "ephphatha": "éffata",
       "erec": "erèque",
@@ -1593,6 +1598,8 @@
       "gath": "gate",
       "gath-rimmon": "gate-rimmon",
       "gathhépher": "gathéphère",
+      "gentils-hommes": "gentizommes",
+      "gentilshommes": "gentizommes",
       "gethsémané": "guetsémané",
       "golgotha": "golgota",
       "goliath": "goliate",
@@ -1608,6 +1615,7 @@
       "guinath": "guinate",
       "guinnethoï": "guinnetoï",
       "guittith": "guittite",
+      "guéderoth": "guéderote",
       "guédéroth": "guédérote",
       "guédérothite": "guédérotite",
       "guénubath": "guénubate",
@@ -1669,6 +1677,7 @@
       "hikkes": "ikèsse",
       "hobed": "hobède",
       "hobed-edom": "hobède-edom",
+      "hoded": "hodède",
       "hotham": "hotame",
       "hothir": "hotir",
       "hothni": "hotni",
@@ -1720,7 +1729,9 @@
       "jéduthun": "jédutun",
       "jégar-sahadutha": "jégar-sahaduta",
       "jéhoachaz": "jéhoakaze",
+      "jéhonatham": "jéhonatame",
       "jéhonathan": "jéhonatan",
+      "jéhosabhath": "jéhosabhate",
       "jéred": "jérède",
       "jérihoth": "jérihote",
       "jérimoth": "jérimote",
@@ -1737,6 +1748,7 @@
       "kamath": "kamate",
       "karéath": "karéate",
       "kattath": "kattate",
+      "kehathites": "kéhatites",
       "kehélath": "kehélate",
       "kesulloth": "kesullote",
       "kibroth-taava": "kibrote-taava",
@@ -1764,6 +1776,7 @@
       "kéhath": "kéhate",
       "kéhathites": "kéhatites",
       "kénath": "kénate",
+      "kéren-happuch": "kéren-happuque",
       "kérijoth": "kérijote",
       "kérith": "kérite",
       "késed": "késède",
@@ -1787,6 +1800,7 @@
       "mahalath-lehannoth": "mahalate-lehannote",
       "mahaloth": "mahalote",
       "maharath": "maharate",
+      "mahath": "mahate",
       "mahazioth": "mahaziote",
       "mahersalal-has-baz": "mahère-chalal-hache-baze",
       "makath": "makate",
@@ -1825,6 +1839,7 @@
       "méred": "mérède",
       "méronothite": "méronotite",
       "mérémoth": "mérémote",
+      "mésillemoth": "mésillemote",
       "mésillémith": "mésillémite",
       "mésillémoth": "mésillémote",
       "méthusaël": "métusaël",
@@ -1832,6 +1847,7 @@
       "méthusélah": "métuséla",
       "naboth": "nabote",
       "nachath": "nachate",
+      "nahamathite": "nahamatite",
       "naharath": "naharate",
       "nahath": "nahate",
       "najoth": "najote",
@@ -1919,6 +1935,7 @@
       "semailles": "semaïe",
       "semed": "semède",
       "seminith": "seminite",
+      "semiramoth": "sémiramote",
       "seth": "sette",
       "shaphan": "chaphan",
       "shimeath": "chiméate",
@@ -1931,6 +1948,7 @@
       "sied-il": "sié-til",
       "simhath": "simhate",
       "simrath": "simrate",
+      "simrith": "simrite",
       "siphamoth": "siphamote",
       "siphthan": "siphtan",
       "sithri": "sitri",
@@ -1960,6 +1978,7 @@
       "talitha": "talita",
       "tanhumeth": "tanhumette",
       "taphath": "taphate",
+      "tekoah": "tékoa",
       "teth": "tète",
       "thaddée": "tadée",
       "thadmor": "tadmor",
@@ -1979,6 +1998,7 @@
       "tibhath": "tibhate",
       "tiglath-pilhéser": "tiglate-pilhésère",
       "tiglath-piléser": "tiglate-pilésère",
+      "tillegath-pilnéeser": "tillegate-pilnéeser",
       "timnath": "timnate",
       "timnath-hérés": "timnate-hérésse",
       "timnath-sérah": "timnate-séra",
@@ -1990,6 +2010,7 @@
       "tsaphenath-pahanéah": "tsaphenate-pahanéa",
       "tsarthan": "tsartan",
       "tsephath": "tsephate",
+      "tséphath": "tséphate",
       "tséphatha": "tséphata",
       "tséreth": "tsérette",
       "tébeth": "tébette",
@@ -2019,8 +2040,8 @@
         "paragraphs": [
           "Source : CrossWire Bible Society, module SWORD « FreBDM1744 » (version 2.0, 2021) : la Sainte Bible, version de David Martin (révision de 1744), en orthographe modernisée, d’après le texte publié sur le site earnestlycontending.com.",
           "Licence : domaine public, selon le module.",
-          "Le texte est donné tel que la source le fournit, sauf sur ces points : les restes du site web d’où il a été copié (lignes de séparation, liens « Retournez au Début », mention d’hébergement) sont retirés ; les crochets autour des mots ajoutés par les traducteurs sont retirés ; les apostrophes, les guillemets et les espaces devant la ponctuation sont uniformisés ; les souscriptions finales de deux épîtres (2 Timothée, Tite), seules restées dans cette copie, sont omises ; le titre du Psaume 133, perdu dans la copie, est rétabli ; des fautes de frappe évidentes (un chiffre à la place d’une lettre, une lettre en trop, manquante ou intervertie, une espace ou une apostrophe oubliée) sont corrigées, chacune vérifiée contre le contexte et la Bible d’Ostervald. Les mots et l’orthographe ancienne de Martin ne sont pas modernisés.",
-          "Dans la copie utilisée, le chapitre 10 de l’Exode, tout le second livre des Chroniques et tout le livre de Job ne sont pas le texte de Martin : ils reproduisent mot pour mot une version d’Ostervald (celle que publie eBible.org sous le code fra_fob, domaine public selon eBible.org). Ils sont gardés tels quels en attendant le texte de Martin pour ces passages."
+          "Le texte est donné tel que la source le fournit, sauf sur ces points : les restes du site web d’où il a été copié (lignes de séparation, liens « Retournez au Début », mention d’hébergement) sont retirés ; les crochets autour des mots ajoutés par les traducteurs sont retirés ; les apostrophes, les guillemets et les espaces devant la ponctuation sont uniformisés ; les souscriptions finales de deux épîtres (2 Timothée, Tite), seules restées dans cette copie, sont omises ; le titre du Psaume 133, perdu dans la copie, est rétabli ; des fautes de frappe évidentes (un chiffre à la place d’une lettre, une lettre en trop, manquante ou intervertie, une espace ou une apostrophe oubliée) sont corrigées, chacune vérifiée contre le contexte et la Bible d’Ostervald. Les mots de Martin ne sont pas changés, et l’orthographe reste celle de la source, en partie modernisée.",
+          "Dans la copie utilisée, le chapitre 10 de l’Exode, tout le second livre des Chroniques et tout le livre de Job ne sont pas le texte de Martin : ils reproduisent une version d’Ostervald. Pour cette application, ces passages ont été transcrits de l’édition imprimée de 1744 (La Sainte Bible, revue par David Martin, nouvelle édition revue et corrigée par Pierre Roques, Bâle, Jean Rodolphe Im-Hoff, 1744), d’après l’exemplaire de l’Universitätsbibliothek Basel numérisé sur e-rara.ch (doi:10.3931/e-rara-98421) et un second exemplaire numérisé par Google (archive.org), tous deux sous la Public Domain Mark. L’orthographe y est celle du reste du texte (avoit devient avait, enfans enfants, païs pays) ; les mots sont ceux de l’imprimé, sauf quelques fautes d’impression évidentes, corrigées."
         ]
       },
       {
@@ -2086,7 +2107,7 @@
     ]
   },
   "doubts": [
-    "SOURCE: Exodus 10, all of 2 Chronicles (822 verses) and all of Job (1,070 verses) in CrossWire's FreBDM1744 are not Martin: they are word for word the Ostervald text eBible publishes as fra_fob (every verse identical after spacing and apostrophes; no other book is more than 15% identical). The edition of that Ostervald is not stated by eBible; if it is a 20th-century revision, those 1,921 verses may not be public domain. They are kept and disclosed in the credits until a Martin text for them is found. Seth's call.",
+    "SOURCE: Exodus 10, 2 Chronicles and Job (1,921 verses) are not Martin in CrossWire's FreBDM1744 (they are Ostervald's text). They are transcribed for this app from the 1744 printing (Editions/martin/1744/README.md): read from the page images of two copies by Claude (Opus 5.5) on 2026-12-09, checked word by word against two OCRs of those copies and against a second, unlicensed online Martin text (used only to find places to read again), and put into the spelling of the rest of this text by rules learned from it. No French speaker has read them.",
     "SOURCE: Psalm 69 runs its first two verses together under number 2 (verse 1 is the title alone, slot 37 empty); Psalm 102 ran the title and verse 1 together with a stray '2.' (the '2.' is removed); Psalms 108 and 140 put the title in verse 1. Numbering is left as the source has it, as the recipe asks.",
     "SOURCE: Psalm 133's title is restored from the scrambled chapter-heading text ('Cantique de serviteur, rends-moi Mahaloth, de David.') in the form Martin gives Psalms 122, 124 and 131 ('Cantique de Mahaloth, de David.'). Check against a printed Martin.",
     "SOURCE: the subscriptions after 2 Timothy 4:22 and Titus 3:15 (the only two left in this copy) are removed with the website junk; Martin printed them after every Pauline epistle. Restore all fourteen from a printed copy, or none.",

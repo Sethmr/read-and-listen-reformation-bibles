@@ -159,6 +159,9 @@
     <string name="plan_no_schedule">There is no schedule to keep. The plan counts the readings you finish, by reading or by listening, whenever you do them.</string>
     <string name="plan_paused_note">Paused. Readings are not ticked by themselves while a plan is paused; you can still tick them here.</string>
     <string name="plan_resume">Resume</string>
+    <!-- Under a reading plan's day: plays the narration of all that day's readings one after another. While it plays the row reads "Pause" or this "Resume". -->
+    <string name="plan_listen_day">Listen to these readings</string>
+    <string name="listen_resume">Resume</string>
     <string name="plan_restart">Start again</string>
     <string name="plan_restart_question">Start this plan again?</string>
     <string name="plan_restart_message">Every reading ticked in this plan is cleared.</string>
@@ -197,4 +200,131 @@
     <string name="open_settings">Open Settings</string>
     <!-- The notification channel's name in the system's settings. -->
     <string name="plan_reminder_channel">Reading plan</string>
+    <!-- The narration as a download (docs/NARRATION_DOWNLOAD.md, ui/NarrationViews.kt). The same English
+         as the iOS card and Reading settings section, except where Android differs: two packs (a
+         testament at a time, not a book at a time), Google Play, and waiting for Wi-Fi. -->
+    <string name="problem_not_downloaded">The narration of this book has not been downloaded yet.</string>
+    <string name="offers_narration_download">Offers to download the narration.</string>
+    <string name="narration_card_title">Hear the whole Bible read aloud</string>
+    <string name="narration_card_done">The narration is on this device. Press Listen on any page.</string>
+    <string name="narration_card_update">This update made the app smaller by moving the narration into a separate download of %1$s. Download it again to keep listening.</string>
+    <string name="narration_card_intro_hours">The narration, more than %1$d hours of audio, is a separate download of %2$s. It downloads in the background and stays on this device, so afterwards it plays with no internet connection.</string>
+    <string name="narration_card_intro">The narration is a separate download of %1$s. It downloads in the background and stays on this device, so afterwards it plays with no internet connection.</string>
+    <string name="narration_card_note">Reading works without it. A Wi-Fi connection is best for a download this size. You can also download it later in Reading settings, or by pressing Listen.</string>
+    <string name="narration_download_size">Download %1$s</string>
+    <string name="not_now">Not now</string>
+    <string name="narration_card_downloading">The narration is downloading. The testament you were reading comes first, and it can be played as soon as it arrives.</string>
+    <string name="narration">Narration</string>
+    <string name="narration_footer">The narration downloads once and stays on this device. Reading never needs it.</string>
+    <string name="narration_remove_question">Remove the narration from this device?</string>
+    <string name="narration_remove">Remove narration</string>
+    <string name="narration_remove_frees">This frees %1$s. You can download it again at any time.</string>
+    <string name="narration_on_this_device">On this device</string>
+    <string name="narration_stop">Stop downloading</string>
+    <string name="narration_books_on_device">Books on this device</string>
+    <string name="narration_books_count" translatable="false">%1$d / %2$d</string>
+    <string name="narration_not_downloaded">Not downloaded</string>
+    <string name="try_again">Try again</string>
+    <string name="narration_download_rest">Download the rest (%1$s)</string>
+    <string name="narration_download_all">Download narration (%1$s)</string>
+    <string name="narration_progress">%1$s of %2$s</string>
+    <string name="narration_progress_label">Narration download</string>
+    <string name="narration_progress_value">%1$d percent, %2$s of %3$s</string>
+    <string name="narration_needs_space">There is not enough free space. Free up %1$s and try again.</string>
+    <string name="narration_failed_offline">The download stopped because there is no internet connection. It will carry on when you try again.</string>
+    <string name="narration_failed_other">The download stopped. Try again in a moment.</string>
+    <string name="narration_failed_no_play">The narration downloads through Google Play, which this copy of the app cannot use. Install the app from Google Play to download it.</string>
+    <string name="narration_waiting_wifi">Waiting for Wi-Fi. The download carries on by itself once this device is on Wi-Fi.</string>
+    <string name="narration_use_mobile_data">Use mobile data</string>
+    <string name="narration_waiting_confirmation">Google Play is waiting for your yes before it downloads the narration.</string>
+    <string name="narration_confirm">Continue</string>
+    <!-- The "Today's reading" widget and the launcher's app shortcuts (widget/TodayWidget.kt,
+         shortcuts.xml). The words are the iOS widget's and App Shortcuts'. -->
+    <string name="widget_name">Today\'s Reading</string>
+    <string name="widget_description">Your next reading plan reading, or where you are reading, with a button to listen.</string>
+    <string name="widget_todays_reading">Today\'s reading</string>
+    <string name="widget_read_today">Read today</string>
+    <string name="widget_reading">Reading</string>
+    <string name="widget_continue">Continue</string>
+    <string name="widget_open">Open</string>
+    <!-- Spoken for a reading of the day that is ticked: "John 19, read". -->
+    <string name="widget_reading_read">%1$s, read</string>
+    <string name="shortcut_listen_short">Listen</string>
+    <string name="shortcut_listen_long">Continue listening</string>
+    <string name="shortcut_today_short">Today</string>
+    <string name="shortcut_today_long">Today\'s reading</string>
+    <!-- The study reminder (StudyReminders.kt, docs/STUDY_REMINDER.md): an optional notice to read, at a
+         chosen time, every day or on chosen weekdays. The same phrases as iOS (docs/REMINDERS.md). -->
+    <string name="study_reminder">Study reminder</string>
+    <string name="study_reminder_switch">Remind me to read</string>
+    <string name="study_reminder_repeat">Repeat</string>
+    <string name="study_reminder_chosen_days">Chosen days</string>
+    <string name="study_reminder_days">Days</string>
+    <!-- The row in Reading settings when it comes every day: "Every day, 7:00". -->
+    <string name="study_reminder_every_day">Every day, %1$s</string>
+    <string name="study_reminder_help">A notice on this device at this time, naming today\'s reading in your plan, or where you are reading. On the days it comes, it takes the place of a plan\'s daily reminder. None comes on a day you have already finished a plan reading.</string>
+    <!-- The notification's title, and its text when no plan is followed ("Carry on from John 3:16."). -->
+    <string name="study_reminder_title">Time to read</string>
+    <string name="study_reminder_place">Carry on from %1$s.</string>
+    <!-- Verse notifications (ScriptureNotifications.kt, docs/SCRIPTURE_NOTIFICATIONS.md): a verse on the
+         device, from the curated list or anywhere in the Bible, every day, on chosen days or through the
+         day. Reading settings. iOS's phrases (Geneva/Chrome/ScriptureNoticeView.swift), so both platforms
+         share one set of translations. Every day, Chosen days, Days and Time are the reminders' own. -->
+    <string name="scripture">Verse notifications</string>
+    <string name="scripture_switch">Send me a verse</string>
+    <string name="scripture_verses">Verses</string>
+    <string name="scripture_curated">From a chosen list</string>
+    <string name="scripture_anywhere">Anywhere in the Bible</string>
+    <string name="scripture_how_often">How often</string>
+    <string name="scripture_through_the_day">Through the day</string>
+    <string name="scripture_interval">Interval</string>
+    <string name="scripture_from">From</string>
+    <string name="scripture_until">Until</string>
+    <!-- The interval, on the page and as the row's value in Reading settings: "Every 30 minutes",
+         "Every hour", "Every 3 hours". -->
+    <string name="scripture_every_minutes">Every %1$d minutes</string>
+    <string name="scripture_every_hour">Every hour</string>
+    <string name="scripture_every_hours">Every %1$d hours</string>
+    <string name="scripture_help">A verse on this device: from a list of well-known verses, none repeated until all have come, or from anywhere in the Bible. Tap it to open the verse.</string>
+    <!-- Casting (docs/CASTING.md). The player's button, and a menu item, that opens Android's own
+         list of where the sound plays: this phone, headphones, a Bluetooth speaker. -->
+    <string name="play_on_device">Play on another device</string>
+    <!-- Reading settings: a row and its page, how to put the Bible on a TV without the TV app. -->
+    <string name="show_on_tv">Show on a TV</string>
+    <!-- The row's value and the page's first line while the read-along shows on a second screen.
+         %1$s is the name the phone gives that screen ("HDMI screen"). -->
+    <string name="showing_on">Showing on %1$s</string>
+    <string name="show_on_tv_help">With a cable (USB-C or HDMI), the TV shows the chapter in large type with the spoken word marked, and the phone stays the remote. Without one, mirror the phone\'s screen: open Quick Settings and tap Screen Cast (on some phones Smart View or Screen mirroring), then choose the TV. To send only the sound to a speaker or headphones, use Play on another device.</string>
+    <!-- Opens the system's Cast screen, which lists the TVs the phone can mirror to. -->
+    <string name="cast_screen">Cast the screen</string>
+    <string name="show_on_tv_app">On Android TV or Google TV, the app can also be installed on the TV itself, with its own read-along.</string>
+    <!-- Accessibility (docs/ACCESSIBILITY-ANDROID.md). What TalkBack reads on the page: a verse, its
+         number then its text ("continued" where it began on the page before); after it, what is
+         saved on it, joined with commas ("Bookmarked, highlighted yellow, has my note"); the
+         footer of a page ("John 3, page 2 of 9"). The same phrases as iOS's VoiceOver. -->
+    <string name="verse_label">Verse %1$d. %2$s</string>
+    <string name="verse_label_continued">Verse %1$d, continued. %2$s</string>
+    <string name="has_my_note">has my note</string>
+    <!-- %1$s is a highlight colour's name in lower case. -->
+    <string name="highlighted_color">highlighted %1$s</string>
+    <string name="page_description">%1$s, page %2$d of %3$d</string>
+    <!-- A verse's double tap, and its actions; each action says what it did. -->
+    <string name="verse_options">Verse options</string>
+    <string name="highlight_color">Highlight %1$s</string>
+    <string name="add_my_note">Add my note</string>
+    <string name="bookmark_removed">Bookmark removed</string>
+    <string name="highlight_removed">Highlight removed</string>
+    <string name="copied">Copied</string>
+    <!-- The player bar's middle as one control: its name, and its value ("Genesis 1, verse 3,
+         playing"); "playing" and "paused" in lower case. Its actions Faster and Slower. -->
+    <string name="player">Player</string>
+    <string name="player_value">%1$s, verse %2$d, %3$s</string>
+    <string name="playing_lower">playing</string>
+    <string name="paused_lower">paused</string>
+    <string name="faster">Faster</string>
+    <string name="slower">Slower</string>
+    <!-- Reading settings: a section for listening with the screen reader. -->
+    <string name="listening_with_talkback">Listening with TalkBack</string>
+    <string name="announce_chapters">Announce each new chapter</string>
+    <string name="announce_chapters_help">TalkBack says the name of each new chapter as the voice reaches it. Nothing else is said over the voice.</string>
 </resources>

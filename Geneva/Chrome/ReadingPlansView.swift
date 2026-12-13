@@ -51,16 +51,20 @@ struct ReadingPlansView: View {
 /// The name, where the reader is ("Day 42", "December 9", "Paused"), and readings done.
 private struct FollowedPlanRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let status: PlanStatus
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
+            // Side by side, the name wrapping if it must; at the accessibility sizes the date goes
+            // under the name (side by side, both were broken mid-word).
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+            layout {
                 Text(status.plan.displayName)
-                Spacer(minLength: 8)
-                Text(PlanText.place(status))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                place.fixedSize()
             }
             ProgressView(value: status.fraction)
                 .accessibilityHidden(true)
@@ -71,6 +75,12 @@ private struct FollowedPlanRow: View {
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
+    }
+
+    private var place: some View {
+        Text(PlanText.place(status))
+            .font(.footnote)
+            .foregroundStyle(.secondary)
     }
 }
 
@@ -173,6 +183,7 @@ struct PlanView: View {
             } else if let day = status.currentDay {
                 Section {
                     PlanDayReadings(status: status, day: day, close: close)
+                    PlanListenRow(plan: plan, day: day, close: close)
                 } header: {
                     Text(PlanText.dayTitle(plan, day: day))
                 } footer: {
@@ -317,6 +328,53 @@ private struct PlanDayReadings: View {
     }
 }
 
+/// "Listen to these readings": the narration plays the day's readings one after another, ticking
+/// each as it is heard to its end (`AppModel.listen(to:day:title:)`). While that day is playing
+/// the row pauses and resumes it.
+private struct PlanListenRow: View {
+    @Environment(AppModel.self) private var model
+    let plan: ReadingPlan
+    let day: Int
+    let close: () -> Void
+    @State private var problem: String?
+
+    var body: some View {
+        let listening = model.listening
+        let thisDay = listening.isActive && listening.queue?.plan == plan.id && listening.queue?.day == day
+        if model.canListen(to: plan, day: day) {
+            Button {
+                if thisDay {
+                    listening.togglePlay()
+                } else if model.listen(to: plan, day: day, title: PlanText.listeningTitle(plan, day: day)) {
+                    problem = nil
+                    close()
+                } else {
+                    problem = listening.problem?.message
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: thisDay && listening.isPlaying ? "pause.fill" : "play.fill")
+                        .accessibilityHidden(true)
+                    if thisDay {
+                        Text(listening.isPlaying ? "Pause" : "Resume")
+                    } else {
+                        Text("Listen to these readings")
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 6)
+                .frame(minHeight: chromeHitSize)
+                .contentShape(.rect)
+            }
+            if let problem {
+                Text(problem)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 /// "Exodus 11:1–12:21" with a tick circle. The text opens the reader there; the circle ticks or
 /// unticks by hand. A reading of two chapters with one done shows half a circle.
 private struct ReadingRow: View {
@@ -392,6 +450,11 @@ enum PlanText {
         if status.isFinished { return String(localized: "Finished") }
         if status.enrollment.isPaused { return String(localized: "Paused") }
         return status.currentDay.map { dayTitle(status.plan, day: $0) } ?? ""
+    }
+
+    /// What the lock screen names while a day is heard: "M'Cheyne's calendar, December 9".
+    static func listeningTitle(_ plan: ReadingPlan, day: Int) -> String {
+        "\(plan.displayName), \(dayTitle(plan, day: day))"
     }
 
     /// "212 of 1,460 readings".

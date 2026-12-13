@@ -1,0 +1,10 @@
+{
+  "_note": "The 1.2 Mac shots (capture_mac_12.sh takes them; build_set_12.py composes them): the app's own window in a laptop. callout as in shots-1.2.json.",
+  "shots": [
+    {"id": "01-listen", "scene": "listen", "why": "no callout: the Mac window is a 1x capture here (non-Retina display) and a 3x callout of it is soft"},
+    {"id": "03-spread", "scene": "spread"},
+    {"id": "05-plans", "scene": "plans"},
+    {"id": "06-search", "scene": "search"},
+    {"id": "10-words", "scene": "words", "editions": ["geneva"]}
+  ]
+}

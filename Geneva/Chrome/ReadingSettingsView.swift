@@ -6,6 +6,15 @@ struct ReadingSettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    #if DEBUG
+    /// `-genevaStudyReminderPage 1` (with `-genevaSheet settings`): opens the study reminder's page.
+    @State private var showsStudyReminder = UserDefaults.standard.bool(forKey: "genevaStudyReminderPage")
+    /// `-genevaScripturePage 1` (with `-genevaSheet settings`): opens the verse notifications' page.
+    @State private var showsScripture = UserDefaults.standard.bool(forKey: "genevaScripturePage")
+    /// `-genevaAboutPage 1` and `-genevaOldWordsPage 1`: open those pages (the accessibility tests).
+    @State private var showsAbout = UserDefaults.standard.bool(forKey: "genevaAboutPage")
+    @State private var showsOldWords = UserDefaults.standard.bool(forKey: "genevaOldWordsPage")
+    #endif
 
     var body: some View {
         @Bindable var model = model
@@ -65,6 +74,7 @@ struct ReadingSettingsView: View {
                     Picker("Right-hand page", selection: $model.settings.openLayout) {
                         ForEach(OpenLayout.allCases) { Text($0.displayName).tag($0) }
                     }
+                    .largeTextPickerStyle()
                 } header: {
                     Text("Two-page view")
                 } footer: {
@@ -72,17 +82,40 @@ struct ReadingSettingsView: View {
                 }
                 }
 
+                // Only when the narration is a download (docs/NARRATION_DOWNLOAD.md).
+                NarrationSettingsSection()
+
+                if model.listening.isAvailable {
+                    Section {
+                        Toggle("Announce each new chapter", isOn: $model.settings.announceChapters)
+                    } header: {
+                        Text("Listening with VoiceOver")
+                    } footer: {
+                        Text("VoiceOver says the name of each new chapter as the voice reaches it. Nothing else is said over the voice.")
+                    }
+                }
+
+                Section {
+                    StudyReminderRow()
+                }
+
                 Section {
                     Toggle("Keep screen on", isOn: $model.settings.keepScreenOn)
                     NavigationLink("About") { AboutView() }
                 }
             }
+            #if DEBUG
+            .navigationDestination(isPresented: $showsStudyReminder) { StudyReminderView() }
+            .navigationDestination(isPresented: $showsScripture) { ScriptureNoticeView() }
+            .navigationDestination(isPresented: $showsAbout) { AboutView() }
+            .navigationDestination(isPresented: $showsOldWords) { OldWordsView() }
+            #endif
             // The same words as the button that opens this sheet (ChromeOverlay).
             .navigationTitle("Reading settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { DoneToolbarItem { dismiss() } }
         }
-        .presentationDetents([.medium, .large])
+        .halfSheetDetents()
         .presentationBackgroundInteraction(.enabled(upThrough: .medium))
     }
 
@@ -126,39 +159,44 @@ struct ReadingSettingsView: View {
     }
 }
 
-/// The three themes as swatches of their own page and text colours. A row when it fits; a
-/// column of named rows when the text size makes the swatches too wide for one.
+/// The three themes as swatches of their own page and text colours. A row, or a column of named
+/// rows at the accessibility sizes (switched by the text size rather than ViewThatFits, whose
+/// unshown layout the accessibility audit still reads).
 private struct ThemeSwatches: View {
     @Binding var theme: Theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Grows with the text size, like the "Aa" inside it.
     @ScaledMetric(relativeTo: .body) private var swatchSize: CGFloat = 52
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 0) {
-                ForEach(Theme.allCases) { option in
-                    button(option) {
-                        VStack(spacing: 6) {
-                            swatch(option)
-                            name(option)
-                                .lineLimit(1)
-                                .fixedSize()
+        Group {
+            if !dynamicTypeSize.isAccessibilitySize {
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(Theme.allCases) { option in
+                        button(option) {
+                            VStack(spacing: 6) {
+                                swatch(option)
+                                name(option)
+                                    .lineLimit(1)
+                                    .fixedSize()
+                            }
+                            .frame(maxWidth: .infinity, minHeight: chromeHitSize)
+                            .contentShape(.rect)
                         }
-                        .frame(maxWidth: .infinity, minHeight: chromeHitSize)
-                        .contentShape(.rect)
                     }
                 }
-            }
-            VStack(spacing: 4) {
-                ForEach(Theme.allCases) { option in
-                    button(option) {
-                        HStack(spacing: 14) {
-                            swatch(option)
-                            name(option)
-                            Spacer(minLength: 0)
+            } else {
+                VStack(spacing: 4) {
+                    ForEach(Theme.allCases) { option in
+                        button(option) {
+                            HStack(spacing: 14) {
+                                swatch(option)
+                                name(option)
+                                Spacer(minLength: 0)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: chromeHitSize, alignment: .leading)
+                            .contentShape(.rect)
                         }
-                        .frame(maxWidth: .infinity, minHeight: chromeHitSize, alignment: .leading)
-                        .contentShape(.rect)
                     }
                 }
             }
@@ -171,6 +209,7 @@ private struct ThemeSwatches: View {
             .buttonStyle(.plain)
             .accessibilityLabel("\(option.displayName) theme")
             .accessibilityAddTraits(option == theme ? .isSelected : [])
+            .accessibilityIdentifier("swatch")
     }
 
     private func name(_ option: Theme) -> some View {

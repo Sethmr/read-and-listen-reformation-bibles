@@ -1,6 +1,8 @@
 package com.manugames.geneva.audio
 
+import android.content.ContentResolver
 import android.content.Context
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.media3.common.AudioAttributes
@@ -10,13 +12,21 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.manugames.geneva.core.AudioPlaying
+import java.io.File
 
 /**
- * Plays the bundled narration with Media3. The audio is in the app's assets (`audio/<file>.m4a`):
- * in a store install it arrives in the install-time asset packs, which Android merges into the
- * same asset manager, so nothing here downloads anything. Main thread only.
+ * Plays the narration with Media3. A store install has no audio inside the app: the narration is
+ * the on-demand asset packs the reader chooses to download (docs/NARRATION_DOWNLOAD.md), and
+ * `packFile` finds a recording in them (NarrationPacks.kt). A debug APK carries a few chapters in
+ * its own assets (`audio/<file>.m4a`), which are played from there. Nothing here downloads
+ * anything. Main thread only.
  */
-class AudioEngine(private val context: Context, private val album: String) : AudioPlaying {
+class AudioEngine(
+    private val context: Context,
+    private val album: String,
+    /** The file of a recording in a downloaded pack, or null when it is not on the device. */
+    private val packFile: (String) -> File? = { null },
+) : AudioPlaying {
     val player: ExoPlayer = ExoPlayer.Builder(context)
         // Spoken audio: Android pauses it for calls and other apps' sound, and when headphones
         // are unplugged.
@@ -54,16 +64,33 @@ class AudioEngine(private val context: Context, private val album: String) : Aud
         })
     }
 
-    /** Whether the recording is in this copy of the app. */
-    fun has(file: String): Boolean = file in files
+    /** True when this copy of the app carries recordings in its own assets (a debug APK). */
+    val hasAudioInApp: Boolean get() = files.isNotEmpty()
+
+    /** Whether the recording is on the device: in the app, or in a downloaded pack. */
+    fun has(file: String): Boolean = file in files || packFile(file) != null
+
+    /**
+     * A recording's bytes and length, from the app or a downloaded pack; null when it is not on
+     * the device. For the Cast prototype's local server (src/cast/, off by default).
+     */
+    fun open(file: String): Pair<java.io.InputStream, Long>? {
+        if (file in files) {
+            val fd = context.assets.openFd("audio/$file.m4a")
+            return fd.createInputStream() to fd.length
+        }
+        val path = packFile(file) ?: return null
+        return path.inputStream() to path.length()
+    }
 
     override fun load(file: String, title: String): Boolean {
-        if (!has(file)) return false
+        val uri = if (file in files) "asset:///audio/$file.m4a" else packFile(file)?.let { Uri.fromFile(it).toString() } ?: return false
         val item = MediaItem.Builder()
             .setMediaId(file)
-            .setUri("asset:///audio/$file.m4a")
+            .setUri(uri)
             .setMediaMetadata(
                 MediaMetadata.Builder().setTitle(title).setArtist(album).setAlbumTitle(album)
+                    .setArtworkUri(artwork)
                     .setMediaType(MediaMetadata.MEDIA_TYPE_AUDIO_BOOK_CHAPTER).build(),
             )
             .build()
@@ -73,6 +100,22 @@ class AudioEngine(private val context: Context, private val album: String) : Aud
         player.prepare()
         return true
     }
+
+    /**
+     * What the lock screen, the notification and the car name: "Genesis 1", or while a plan's
+     * day plays the part ("Psalm 119:1–24") with the day as its album. Changes only the loaded
+     * item's metadata; the sound goes on.
+     */
+    fun setNowPlaying(title: String, album: String?) {
+        val item = player.currentMediaItem ?: return
+        val metadata = item.mediaMetadata.buildUpon().setTitle(title).setAlbumTitle(album ?: this.album).build()
+        if (metadata == item.mediaMetadata) return
+        player.replaceMediaItem(player.currentMediaItemIndex, item.buildUpon().setMediaMetadata(metadata).build())
+    }
+
+    /** The picture the system shows beside the title (the iOS Now Playing artwork, per edition). */
+    private val artwork: Uri = Uri.Builder().scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
+        .authority(context.packageName).appendPath("drawable").appendPath("now_playing_artwork").build()
 
     override fun play(): Boolean {
         if (player.playbackState == Player.STATE_IDLE) player.prepare()

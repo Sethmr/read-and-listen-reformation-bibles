@@ -166,6 +166,21 @@ final class SpreadViewController: UIViewController {
         return pageViews.first?.accessibilityElements?.first
     }
 
+    /// The verses on this spread for VoiceOver, in reading order (a verse broken across two
+    /// pages has an element on each).
+    var verseElements: [VerseAccessibilityElement] {
+        pageViews.flatMap { ($0.accessibilityElements ?? []).compactMap { $0 as? VerseAccessibilityElement } }
+    }
+
+    /// The element of exactly this verse, or nil when it is not on the spread.
+    func verseElement(for verse: VerseRef) -> VerseAccessibilityElement? {
+        verseElements.first { $0.ref == verse }
+    }
+
+    /// What VoiceOver lands on when a rotor brings a chapter here: its heading, or the first
+    /// thing on the left page.
+    var firstElement: Any? { pageViews.first?.accessibilityElements?.first }
+
     func flash(_ verse: VerseRef, animated: Bool) {
         pageViews.first { $0.contains(verse: verse) }?.flash(verse, animated: animated)
     }

@@ -5,6 +5,7 @@ import SwiftUI
 struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var path: [String] = []
 
     var body: some View {
@@ -43,7 +44,9 @@ struct LibraryView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 132), spacing: 8)], spacing: 8) {
+            // At the accessibility sizes a name such as "1 Thessalonians" needs a whole row.
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 300 : 132), spacing: 8)],
+                      spacing: 8) {
                 ForEach(books) { book in
                     BookCell(book: book, isCurrent: book.id == model.position.book) {
                         path.append(book.id)
@@ -125,7 +128,7 @@ private struct BookCell: View {
             // Full names on up to two lines: codes such as "Sng" or "1Th" are not how readers name books.
             Text(book.name)
             .font(.callout)
-            .lineLimit(2)
+            .lineLimit(3)
             .minimumScaleFactor(0.75)
             .multilineTextAlignment(.center)
             .padding(.vertical, 4)
@@ -142,6 +145,8 @@ private struct BookCell: View {
 
 private struct ChapterGrid: View {
     @Environment(AppModel.self) private var model
+    /// Wide enough for "150" at every text size.
+    @ScaledMetric(relativeTo: .body) private var cellWidth: CGFloat = 56
     let book: BookInfo
     let close: () -> Void
     let pick: (Int) -> Void
@@ -149,7 +154,7 @@ private struct ChapterGrid: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 56), spacing: 8)], spacing: 8) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: 8)], spacing: 8) {
                     ForEach(1...max(book.chapterCount, 1), id: \.self) { n in
                         let isCurrent = book.id == model.position.book && n == model.position.chapter
                         Button { pick(n) } label: {
@@ -199,7 +204,12 @@ struct DoneToolbarItem: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .confirmationAction) {
-            Button("Done", action: action)
+            // In the text colour, not the accent: the gold on the button's grey glass measured
+            // about 4.2:1 in the dark themes, under the 4.5:1 text needs.
+            Button(action: action) {
+                Text("Done").foregroundStyle(.primary)
+            }
+            .tint(.primary)
         }
     }
 }

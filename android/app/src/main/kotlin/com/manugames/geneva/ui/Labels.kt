@@ -59,5 +59,6 @@ val ListeningProblem.label: String
         ListeningProblem.Unavailable -> R.string.problem_unavailable
         ListeningProblem.NoVoice -> R.string.problem_no_voice
         ListeningProblem.MissingAudio -> R.string.problem_missing_audio
+        ListeningProblem.NotDownloaded -> R.string.problem_not_downloaded
         ListeningProblem.CouldNotPlay -> R.string.problem_could_not_play
     })

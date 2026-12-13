@@ -102,40 +102,52 @@ struct VerseActionsView: View {
                 Text(listenProblem ?? "")
             }
         }
-        .presentationDetents([.medium, .large])
+        .halfSheetDetents()
     }
 
-    /// Listen from here, My note and Bookmark as one row of tiles, or a column of rows when
-    /// the text is too large for a row.
+    /// Listen from here, My note and Bookmark as one row of tiles, or a column of rows at the
+    /// accessibility sizes.
     private func mainActions(bookmarked: Bool, hasMyNote: Bool) -> some View {
-        let canListen = model.listening.canListen(at: ref)
+        // A book whose narration is not downloaded yet still shows the tile; it offers the download.
+        let canListen = model.listening.canListen(at: ref) || model.needsNarrationDownload(at: ref)
         // Named for what pressing it does; the filled icon and the value carry the state.
         let bookmarkTitle = bookmarked ? String(localized: "Remove bookmark") : String(localized: "Add bookmark")
         let bookmarkValue = bookmarked ? String(localized: "Bookmarked") : String(localized: "Not bookmarked")
         let bookmarkImage = bookmarked ? "bookmark.fill" : "bookmark"
         let noteImage = hasMyNote ? "note.text" : "square.and.pencil"
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                if canListen {
-                    ActionTile(title: String(localized: "Listen from here"), systemImage: "play.fill", action: listenFromHere)
+        // Switched by the text size rather than ViewThatFits, whose unshown layout the
+        // accessibility audit still reads (and finds cut short).
+        return Group {
+            if !dynamicTypeSize.isAccessibilitySize {
+                HStack(spacing: 8) {
+                    if canListen {
+                        ActionTile(title: String(localized: "Listen from here"), systemImage: "play.fill", action: listenFromHere)
+                    }
+                    ActionTile(title: String(localized: "My note"), systemImage: noteImage) { openMyNote(ref) }
+                    ActionTile(title: bookmarkTitle, systemImage: bookmarkImage) { model.toggleBookmark(ref) }
+                        .accessibilityValue(bookmarkValue)
                 }
-                ActionTile(title: String(localized: "My note"), systemImage: noteImage) { openMyNote(ref) }
-                ActionTile(title: bookmarkTitle, systemImage: bookmarkImage) { model.toggleBookmark(ref) }
-                    .accessibilityValue(bookmarkValue)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            VStack(spacing: 8) {
-                if canListen {
-                    ActionRow(title: String(localized: "Listen from here"), systemImage: "play.fill", action: listenFromHere)
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                VStack(spacing: 8) {
+                    if canListen {
+                        ActionRow(title: String(localized: "Listen from here"), systemImage: "play.fill", action: listenFromHere)
+                    }
+                    ActionRow(title: String(localized: "My note"), systemImage: noteImage) { openMyNote(ref) }
+                    ActionRow(title: bookmarkTitle, systemImage: bookmarkImage) { model.toggleBookmark(ref) }
+                        .accessibilityValue(bookmarkValue)
                 }
-                ActionRow(title: String(localized: "My note"), systemImage: noteImage) { openMyNote(ref) }
-                ActionRow(title: bookmarkTitle, systemImage: bookmarkImage) { model.toggleBookmark(ref) }
-                    .accessibilityValue(bookmarkValue)
             }
         }
     }
 
     private func listenFromHere() {
+        if model.needsNarrationDownload(at: ref) {
+            // The card replaces this sheet (RootView shows one sheet at a time).
+            model.selection = nil
+            model.narration.offer()
+            return
+        }
         if model.listening.start(at: ref) {
             dismiss()
         } else {
@@ -145,17 +157,34 @@ struct VerseActionsView: View {
 
     /// The four colours and Remove, each named in words under its swatch: the fills are close
     /// in tone (most of all in the dark themes), so colour alone does not tell them apart. A
-    /// row when it fits; a column of named rows at large text sizes.
+    /// row, or a column of named rows at the accessibility sizes.
     private func highlightRow(current: HighlightColor?) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 8) {
-                ForEach(HighlightColor.allCases) { color in
-                    highlightButton(color, selected: current == color) {
+        Group {
+            if !dynamicTypeSize.isAccessibilitySize {
+                HStack(alignment: .top, spacing: 8) {
+                    ForEach(HighlightColor.allCases) { color in
+                        highlightButton(color, selected: current == color) {
+                            VStack(spacing: 4) {
+                                swatch(color, selected: current == color)
+                                Text(color.displayName)
+                                    .font(.caption)
+                                    .fontWeight(current == color ? .semibold : .regular)
+                                    .lineLimit(1)
+                                    .fixedSize()
+                            }
+                            .frame(minWidth: chromeHitSize, minHeight: chromeHitSize)
+                            .contentShape(.rect)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    removeHighlightButton(current: current) {
                         VStack(spacing: 4) {
-                            swatch(color, selected: current == color)
-                            Text(color.displayName)
+                            Image(systemName: "xmark.circle")
+                                .font(.title2)
+                                .frame(width: swatchSize, height: swatchSize)
+                                .accessibilityHidden(true)
+                            Text("Remove")
                                 .font(.caption)
-                                .fontWeight(current == color ? .semibold : .regular)
                                 .lineLimit(1)
                                 .fixedSize()
                         }
@@ -164,44 +193,31 @@ struct VerseActionsView: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                removeHighlightButton(current: current) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "xmark.circle")
-                            .font(.title2)
-                            .frame(width: swatchSize, height: swatchSize)
-                            .accessibilityHidden(true)
-                        Text("Remove")
-                            .font(.caption)
-                            .lineLimit(1)
-                            .fixedSize()
-                    }
-                    .frame(minWidth: chromeHitSize, minHeight: chromeHitSize)
-                    .contentShape(.rect)
-                }
-                .frame(maxWidth: .infinity)
-            }
-            VStack(spacing: 8) {
-                ForEach(HighlightColor.allCases) { color in
-                    highlightButton(color, selected: current == color) {
-                        HStack(spacing: 12) {
-                            swatch(color, selected: current == color)
-                            Text(color.displayName)
-                            Spacer(minLength: 0)
-                            if current == color {
-                                Image(systemName: "checkmark")
-                                    .font(.body.weight(.semibold))
-                                    .accessibilityHidden(true)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(HighlightColor.allCases) { color in
+                        highlightButton(color, selected: current == color) {
+                            HStack(spacing: 12) {
+                                swatch(color, selected: current == color, size: min(swatchSize, 48))
+                                Text(color.displayName)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 0)
+                                if current == color {
+                                    Image(systemName: "checkmark")
+                                        .font(.body.weight(.semibold))
+                                        .accessibilityHidden(true)
+                                }
                             }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(.fill.tertiary, in: .rect(cornerRadius: 12))
+                            .contentShape(.rect)
                         }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 6)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(.fill.tertiary, in: .rect(cornerRadius: 12))
-                        .contentShape(.rect)
                     }
-                }
-                removeHighlightButton(current: current) {
-                    ActionLabel(title: String(localized: "Remove highlight"), systemImage: "xmark.circle")
+                    removeHighlightButton(current: current) {
+                        ActionLabel(title: String(localized: "Remove highlight"), systemImage: "xmark.circle")
+                    }
                 }
             }
         }
@@ -220,6 +236,8 @@ struct VerseActionsView: View {
         .accessibilityLabel("\(color.displayName) highlight")
         .accessibilityInputLabels([color.displayName, String(localized: "\(color.displayName) highlight")])
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // A coloured swatch above its name; the tests know it by this (docs/ACCESSIBILITY.md).
+        .accessibilityIdentifier("swatch")
     }
 
     private func removeHighlightButton(current: HighlightColor?, @ViewBuilder label: () -> some View) -> some View {
@@ -239,7 +257,9 @@ struct VerseActionsView: View {
     /// full strength (the same mark the page draws on a highlight): the fills alone are muted
     /// and hard to tell apart, most of all in the dark themes. The chosen colour has a check
     /// mark and a ring, so the choice shows without telling hues apart.
-    private func swatch(_ color: HighlightColor, selected: Bool) -> some View {
+    /// `size`: smaller in the rows at the accessibility sizes, so the colour's name has the
+    /// width (at AX5 a full-size swatch broke "Green" mid-word).
+    private func swatch(_ color: HighlightColor, selected: Bool, size: CGFloat? = nil) -> some View {
         let theme = model.settings.theme
         let palette = theme.palette
         let rim = Color(uiColor: color.markColor(isDark: theme.isDark))
@@ -248,8 +268,9 @@ struct VerseActionsView: View {
             .overlay { Circle().strokeBorder(rim, lineWidth: 2) }
             .overlay {
                 if selected {
+                    // Sized to the swatch, which stops growing in the rows at the largest sizes.
                     Image(systemName: "checkmark")
-                        .font(.body.weight(.bold))
+                        .font(.system(size: (size ?? swatchSize) * 0.4, weight: .bold))
                         .foregroundStyle(palette.text.color)
                 }
             }
@@ -257,7 +278,7 @@ struct VerseActionsView: View {
             .overlay {
                 if selected { Circle().strokeBorder(.primary, lineWidth: 2) }
             }
-            .frame(width: swatchSize, height: swatchSize)
+            .frame(width: size ?? swatchSize, height: size ?? swatchSize)
             .accessibilityHidden(true)
     }
 }
@@ -304,17 +325,21 @@ private struct ActionRow: View {
 private struct ActionLabel: View {
     let title: String
     let systemImage: String
+    /// The icons' column grows with the text, so a large icon never runs into its title.
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 24
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: systemImage)
-                .frame(width: 24)
+                .frame(width: iconWidth)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text(title)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14)
+        .padding(.vertical, 6)
         .frame(maxWidth: .infinity, minHeight: 48)
         .background(.fill.tertiary, in: .rect(cornerRadius: 12))
         .contentShape(.rect)

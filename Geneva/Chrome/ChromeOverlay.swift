@@ -43,6 +43,13 @@ struct ChromeOverlay: View {
 /// Minimum hit target for every control.
 let chromeHitSize: CGFloat = 44
 
+/// Marks the controls of the bars over the page, whose type stops growing at a set size and
+/// shows large in the Large Content Viewer instead (docs/ACCESSIBILITY.md, "Larger Text"). The
+/// accessibility tests tell them apart by it.
+enum BarIdentifier {
+    static let capped = "bar-capped"
+}
+
 /// A quiet line of help in the same glass as the bars.
 private struct ChromeHint: View {
     let text: String
@@ -63,6 +70,8 @@ private struct ChromeHint: View {
 private struct ChromeIconButton: View {
     let systemImage: String
     let label: String
+    /// Other names Voice Control answers to, besides `label` ("Settings" for "Reading settings").
+    var spoken: [String] = []
     let action: () -> Void
 
     var body: some View {
@@ -75,7 +84,9 @@ private struct ChromeIconButton: View {
         .buttonStyle(.plain)
         .foregroundStyle(.primary)
         .accessibilityLabel(label)
+        .accessibilityInputLabels([label] + spoken)
         .accessibilityShowsLargeContentViewer { Label(label, systemImage: systemImage) }
+        .accessibilityIdentifier(BarIdentifier.capped)
     }
 }
 
@@ -113,7 +124,7 @@ private struct TopBar: View {
                 let items = Array(routes.dropLast(folded))
                 let menu = Array(routes.suffix(folded))
                 ForEach(items, id: \.route) { item in
-                    ChromeIconButton(systemImage: item.systemImage, label: item.label) { open(item.route) }
+                    ChromeIconButton(systemImage: item.systemImage, label: item.label, spoken: item.spoken) { open(item.route) }
                         .accessibilityHint(item.hint)
                 }
                 if !menu.isEmpty {
@@ -131,6 +142,7 @@ private struct TopBar: View {
                     .foregroundStyle(.primary)
                     .accessibilityLabel("More")
                     .accessibilityShowsLargeContentViewer { Label("More", systemImage: "ellipsis") }
+                    .accessibilityIdentifier(BarIdentifier.capped)
                 }
             }
             .padding(.horizontal, 4)
@@ -146,13 +158,16 @@ private struct TopBar: View {
         let label: String
         /// What is in the sheet, where the title alone does not say. Empty for none.
         var hint = ""
+        /// Shorter names for Voice Control.
+        var spoken: [String] = []
     }
 
     private var routes: [RouteItem] {
         [RouteItem(route: .search, systemImage: "magnifyingglass", label: String(localized: "Search")),
          RouteItem(route: .saved, systemImage: "bookmark", label: String(localized: "Saved"),
                    hint: String(localized: "Bookmarks, highlights and my notes")),
-         RouteItem(route: .settings, systemImage: "textformat.size", label: String(localized: "Reading settings"))]
+         RouteItem(route: .settings, systemImage: "textformat.size", label: String(localized: "Reading settings"),
+                   spoken: [String(localized: "Settings")])]
     }
 
     private var titleButton: some View {
@@ -179,6 +194,7 @@ private struct TopBar: View {
         .accessibilityInputLabels([title, String(localized: "Books")])
         .accessibilityHint("Opens Books, to choose a book and chapter")
         .accessibilityShowsLargeContentViewer { Text(title) }
+        .accessibilityIdentifier(BarIdentifier.capped)
     }
 }
 
@@ -191,7 +207,8 @@ private struct BottomBar: View {
         let next = model.store.nextChapter(after: chapter)
         ChromeGlassContainer(spacing: 8) {
             HStack(spacing: 8) {
-                ChromeIconButton(systemImage: "chevron.left", label: String(localized: "Previous chapter")) {
+                ChromeIconButton(systemImage: "chevron.left", label: String(localized: "Previous chapter"),
+                                 spoken: [String(localized: "Previous")]) {
                     if let previous { model.go(to: previous) }
                 }
                 .disabled(previous == nil)
@@ -202,7 +219,8 @@ private struct BottomBar: View {
                     .frame(maxWidth: 420)
                     .chromeGlass(in: .capsule)
 
-                ChromeIconButton(systemImage: "chevron.right", label: String(localized: "Next chapter")) {
+                ChromeIconButton(systemImage: "chevron.right", label: String(localized: "Next chapter"),
+                                 spoken: [String(localized: "Next")]) {
                     if let next { model.go(to: next) }
                 }
                 .disabled(next == nil)
@@ -226,10 +244,18 @@ private struct ListenButton: View {
         // An open session can always be played and paused. With none open, there must be a
         // recording for the place being read (`canListen` checks the verse and its audio
         // file); without one the button is dimmed and says why, instead of failing when pressed.
-        let canUse = listening.isActive || listening.canListen(at: model.position)
-        ChromeIconButton(systemImage: playing ? "pause.fill" : "play.fill",
-                         label: listening.isActive ? (playing ? String(localized: "Pause") : String(localized: "Play")) : String(localized: "Listen")) {
-            if listening.isActive {
+        // A book whose narration is not downloaded yet keeps the button lit: pressing it offers
+        // the download (docs/NARRATION_DOWNLOAD.md).
+        let offersDownload = !listening.isActive && model.needsNarrationDownload(at: model.position)
+        let canUse = listening.isActive || offersDownload || listening.canListen(at: model.position)
+        let resumes = !listening.isActive && !offersDownload
+            && listening.resumePoint.map({ $0.verse.chapterRef == model.position.chapterRef }) == true
+        let label = listening.isActive ? (playing ? String(localized: "Pause") : String(localized: "Play"))
+            : resumes ? String(localized: "Continue listening") : String(localized: "Listen")
+        ChromeIconButton(systemImage: playing ? "pause.fill" : "play.fill", label: label) {
+            if offersDownload {
+                model.narration.offer()
+            } else if listening.isActive {
                 listening.togglePlay()
             } else if listening.resumePoint.map({ $0.verse.chapterRef == model.position.chapterRef }) == true,
                       listening.resume() {
@@ -241,13 +267,23 @@ private struct ListenButton: View {
         }
         .disabled(!canUse)
         .opacity(canUse ? 1 : 0.35)
-        .accessibilityHint(canUse ? "" : String(localized: "There is no recording for this chapter."))
+        // Where it will start, so a listener knows before pressing: "Psalm 23, verse 4".
+        .accessibilityValue(canUse && !offersDownload ? startPlace(listening, resumes: resumes) : "")
+        .accessibilityInputLabels([label, String(localized: "Listen"), String(localized: "Play")])
+        .accessibilityHint(offersDownload ? String(localized: "Offers to download the narration.")
+                           : canUse ? "" : String(localized: "There is no recording for this chapter."))
         // Still reached when playing cannot start, as during a phone call.
         .alert("Cannot listen", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(problem ?? "")
         }
+    }
+
+    private func startPlace(_ listening: ListeningModel, resumes: Bool) -> String {
+        if listening.isActive { return listening.currentVerse.map { model.spoken($0) } ?? "" }
+        if resumes, let point = listening.resumePoint { return model.spoken(point.verse) }
+        return model.spoken(report.firstWordOnPage()?.verse ?? model.position)
     }
 
     /// From the first word on the page, so a page that begins mid-verse does not start (and
@@ -290,6 +326,7 @@ private struct BookProgress: View {
         .accessibilityLabel("Chapter \(ref.chapter) of \(count) in \(book?.name ?? ref.book)")
         .accessibilityValue("\(Int((fraction * 100).rounded())) percent through the book")
         .accessibilityShowsLargeContentViewer { Text("Chapter \(ref.chapter) of \(count)") }
+        .accessibilityIdentifier(BarIdentifier.capped)
     }
 
     private func progress(ref: VerseRef, book: BookInfo?, count: Int) -> Double {

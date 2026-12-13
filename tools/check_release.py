@@ -1,7 +1,13 @@
-"""Pre-release check: is the bundle under Geneva/ fit to ship?
+"""Pre-release check: is an edition's bundle fit to ship?
 
-Run by hand before making an App Store archive:  python3 -I tools/check_release.py
-After the archive is made, check the built app too:  python3 -I tools/check_release.py --app <Geneva.app>
+Run by hand before making an App Store archive:
+    python3 -I tools/check_release.py                                   the English app (Geneva/Resources)
+    python3 -I tools/check_release.py --edition martin                  a sibling (Editions/martin/Bundle)
+After the archive is made, check the built app too:
+    python3 -I tools/check_release.py --app <Geneva.app>
+    python3 -I tools/check_release.py --edition martin --app <Martin.app>
+`--audio <dir>` reads the narration from another folder (a worktree has none: point it at the main
+checkout's Geneva/Resources/Audio or Editions/<id>/Bundle/Audio).
 It only reads. It prints one line per check and exits 1 if any check fails, 0 if all pass.
 
 Geneva/Resources/Audio is gitignored (about 1 GB of narration), so a fresh checkout has the
@@ -21,9 +27,21 @@ Checks (formats are in docs/DATA_FORMAT.md, "Voice pack"):
     2026-12-07 that the notes stay out of the store build, because their source (the CrossWire
     module) states no licence (legal ledger item 171). The app hides every notes control and
     credit when the files are absent;
-  - with `--app <path to Geneva.app>`: the built app holds every book, timing file and audio
-    file and not one notes file.
-It also reports the size of Geneva/Resources.
+  - with `--app <path to Geneva.app>`: the built app holds every book and timing file, not one
+    notes file and not one audio file (since 1.2 the narration is a download of asset packs,
+    docs/NARRATION_DOWNLOAD.md), the narration size file the first-run card reads, and the
+    NarrationDownloader extension the system downloads the packs through;
+  - narration-sizes.json lists every book's audio at the size the files in Geneva/Resources/Audio
+    have now (rebuild it with tools/build_asset_packs.py whenever the voice changes).
+For a sibling edition (`--edition <id>`, docs/SIBLINGS.md) the same checks run on
+Editions/<id>/Bundle and its Audio folder, and also:
+  - the books, chapters (one track each) and verses are the counts `expect` in
+    Editions/<id>/edition.json gives;
+  - the bundle holds no notes file at all (no sibling ships study notes);
+  - with `--app`: no audio, no notes, the narration size file, a narration downloader extension
+    (any extension declaring the Background Assets downloader point), a widget extension, the
+    Background Assets keys with the App Group `group.<bundle id>`, and one language (.lproj).
+It also reports the size of the bundle folder.
 """
 
 import concurrent.futures
@@ -36,8 +54,10 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The edition being checked; main() points these at a sibling's bundle for --edition.
 RES = os.path.join(ROOT, "Geneva", "Resources")
 AUDIO = os.path.join(RES, "Audio")
+EDITION = None  # None: the English app; else the sibling's edition.json
 PRIVACY = os.path.join(ROOT, "Geneva", "PrivacyInfo.xcprivacy")
 PROJECT = os.path.join(ROOT, "Geneva.xcodeproj", "project.pbxproj")
 HELD_OUT = "notes-*.json"  # kept out of the Release build (legal ledger item 171)
@@ -66,6 +86,12 @@ class Report:
             self.line("FAIL", f"{name}: {len(problems)} problem{'s' if len(problems) != 1 else ''}", problems)
         else:
             self.line("ok", f"{name}: {ok_text}")
+
+
+def rel(path):
+    """A path as this report names it: inside the repo, from its root."""
+    full = os.path.abspath(path)
+    return os.path.relpath(full, ROOT) if full.startswith(ROOT + os.sep) else full
 
 
 def load_json(path):
@@ -205,7 +231,7 @@ def check_audio(book_ids, timings):
     for name in sorted(listed):
         path = os.path.join(AUDIO, name)
         if not os.path.isfile(path):
-            missing.append(f"{name} is not in Geneva/Resources/Audio")
+            missing.append(f"{name} is not in {rel(AUDIO)}")
         elif os.path.getsize(path) == 0:
             missing.append(f"{name} is empty")
         else:
@@ -234,7 +260,7 @@ def check_audio(book_ids, timings):
     if os.path.isdir(AUDIO):
         for name in sorted(os.listdir(AUDIO)):
             if not name.startswith(".") and name not in listed:
-                unlisted.append(f"{name} is in Geneva/Resources/Audio but no timing file lists it")
+                unlisted.append(f"{name} is in {rel(AUDIO)} but no timing file lists it")
     return missing + repeated, lengths, unlisted, (len(listed), len(present), tool[0] if tool else None)
 
 
@@ -263,28 +289,61 @@ def check_notes_held_out():
         return [f"Geneva.xcodeproj/project.pbxproj cannot be read: {exc!r}"]
     # One configuration's settings each: the match may not run on into a second buildSettings.
     blocks = re.finditer(r"buildSettings = \{((?:(?!buildSettings = \{).)*?)\};\s*name = Release;", project, re.S)
-    release = [m.group(1) for m in blocks if "PRODUCT_BUNDLE_IDENTIFIER" in m.group(1)]
+    release = [m.group(1) for m in blocks if re.search(r"(?<![A-Z_])PRODUCT_BUNDLE_IDENTIFIER = ", m.group(1))]
     if not release:
         return ["no Release configuration of the app target found in the project file"]
     wanted = f'EXCLUDED_SOURCE_FILE_NAMES = "{HELD_OUT}";'
     whole = '"$(SRCROOT)/Geneva/Resources/*",'
+    # The read-along targets (tvOS, visionOS) leave out the whole Geneva folder, Resources included.
+    folder = '"$(SRCROOT)/Geneva/*",'
     problems = []
     found_geneva = False
+
+    def holds_out(block):
+        # One name (`= "notes-*.json";`) or a list of names (`= ( "notes-*.json", "*.m4a", );`).
+        m = re.search(r"EXCLUDED_SOURCE_FILE_NAMES = (\([^)]*\)|[^;]+);", block)
+        return bool(m) and f'"{HELD_OUT}"' in m.group(1)
+
     for block in release:
-        bundle = re.search(r"PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);", block).group(1).strip('"')
+        # A whole setting name only: DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO is not a bundle id.
+        bundle = re.search(r"(?<![A-Z_])PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);", block).group(1).strip('"')
+        if bundle.count(".") > 2:
+            # An extension inside an app (com.manugames.<app>.widgets, ….NarrationDownloader). It
+            # is built into the app's PlugIns or Extensions, so `--app` walks it with the app.
+            continue
         if bundle == "com.manugames.geneva":
             found_geneva = True
-            if wanted not in block:
+            if not holds_out(block) and folder not in block:
                 problems.append(f"the Release configuration of {bundle} lacks {wanted}")
-        elif wanted not in block and whole not in block:
+        elif not holds_out(block) and whole not in block and folder not in block:
             problems.append(f"the Release configuration of {bundle} leaves neither {HELD_OUT} nor Geneva/Resources out")
     if not found_geneva:
         problems.append("no Release configuration of com.manugames.geneva found in the project file")
     return problems
 
 
+def extension_points(app):
+    """{extension bundle name: its extension point} for the extensions inside a built app."""
+    found = {}
+    for folder in ("PlugIns", "Extensions"):
+        base = os.path.join(app, folder)
+        if not os.path.isdir(base):
+            continue
+        for name in sorted(os.listdir(base)):
+            info_path = os.path.join(base, name, "Info.plist")
+            if not name.endswith(".appex") or not os.path.isfile(info_path):
+                continue
+            with open(info_path, "rb") as fh:
+                info = plistlib.load(fh)
+            point = ((info.get("NSExtension") or {}).get("NSExtensionPointIdentifier")
+                     or (info.get("EXAppExtensionAttributes") or {}).get("EXExtensionPointIdentifier"))
+            found[f"{folder}/{name}"] = point
+    return found
+
+
 def check_built_app(app, book_ids, n_tracks):
-    """What is inside a built Geneva.app: everything the reader needs, and no notes file."""
+    """What is inside a built app: everything the reader needs, no notes file and no audio, and
+    what the narration download and the widgets need."""
     if not os.path.isfile(os.path.join(app, "Info.plist")):
         return [f"{app} is not an app bundle (no Info.plist)"]
     names = []
@@ -301,8 +360,70 @@ def check_built_app(app, book_ids, n_tracks):
         if single not in have:
             problems.append(f"{single} is missing from the built app")
     audio = sum(1 for n in names if n.endswith(".m4a"))
-    if audio != n_tracks:
-        problems.append(f"{audio:,} audio files in the built app, expected {n_tracks:,}")
+    if audio:
+        problems.append(f"{audio:,} audio files in the built app; the narration ships as asset packs")
+    if "narration-sizes.json" not in have:
+        problems.append("narration-sizes.json is missing from the built app (the first-run card states the size from it)")
+    points = extension_points(app)
+    downloaders = [n for n, p in points.items() if p == "com.apple.background-asset-downloader-extension"]
+    if not any(n.startswith("Extensions/") for n in downloaders):
+        problems.append("no narration downloader extension in the built app's Extensions folder "
+                        "(an .appex declaring com.apple.background-asset-downloader-extension)")
+    with open(os.path.join(app, "Info.plist"), "rb") as fh:
+        info = plistlib.load(fh)
+    for key in ("BAHasManagedAssetPacks", "BAUsesAppleHosting"):
+        if info.get(key) is not True:
+            problems.append(f"Info.plist {key} is not YES")
+    bundle = info.get("CFBundleIdentifier", "")
+    if info.get("BAAppGroupID") != f"group.{bundle}":
+        problems.append(f"Info.plist BAAppGroupID is {info.get('BAAppGroupID')!r}, expected 'group.{bundle}'")
+    if EDITION is not None:
+        if not any(p == "com.apple.widgetkit-extension" and n.startswith("PlugIns/") for n, p in points.items()):
+            problems.append("no widget extension in the built app's PlugIns folder")
+        languages = sorted(n for n in os.listdir(app) if n.endswith(".lproj") and n != "Base.lproj")
+        if len(languages) != 1:
+            problems.append(f"the app should carry one language, it has {len(languages)}: {', '.join(languages) or 'none'}")
+        for name, point in points.items():
+            if point == "com.apple.widgetkit-extension":
+                if not os.path.isfile(os.path.join(app, name, "widget-samples.json")):
+                    problems.append(f"{name} lacks widget-samples.json (its first-launch and gallery snapshots)")
+    return problems
+
+
+def check_counts(book_ids, timings):
+    """A sibling's books, tracks (one a chapter) and verses against `expect` in its edition.json."""
+    expect = (EDITION or {}).get("expect") or {}
+    if not expect:
+        return ["edition.json has no \"expect\" counts"]
+    tracks = sum(len(t.get("tracks", [])) for t in timings.values())
+    verses = sum(len(tr.get("verses", [])) for t in timings.values() for tr in t.get("tracks", []))
+    problems = []
+    for what, got in (("books", len(book_ids)), ("chapters", tracks), ("verses", verses)):
+        if expect.get(what) != got:
+            problems.append(f"{what}: edition.json expects {expect.get(what)}, the bundle has {got}"
+                            + (" (a track for each chapter)" if what == "chapters" else ""))
+    return problems
+
+
+def check_no_notes():
+    """No sibling ships study notes, in any build."""
+    return [f"{rel(os.path.join(RES, n))} is in the bundle; no sibling ships study notes"
+            for n in sorted(os.listdir(RES)) if re.fullmatch(r"notes-.*\.json", n)]
+
+
+def check_sizes(book_ids):
+    """narration-sizes.json against the audio files it describes."""
+    path = os.path.join(RES, "narration-sizes.json")
+    if not os.path.isfile(path):
+        return [f"{rel(path)} is missing; run tools/build_asset_packs.py"]
+    sizes = load_json(path).get("books", {})
+    problems = []
+    for book in book_ids:
+        timing = load_json(os.path.join(RES, f"timing-{book}.json"))
+        actual = sum(os.path.getsize(os.path.join(AUDIO, f"{t['file']}.m4a")) for t in timing["tracks"]
+                     if os.path.isfile(os.path.join(AUDIO, f"{t['file']}.m4a")))
+        if sizes.get(book) != actual:
+            problems.append(f"{book}: narration-sizes.json says {sizes.get(book)}, the files are {actual}")
     return problems
 
 
@@ -322,14 +443,36 @@ def megabytes(n):
     return f"{n / 1e6:,.1f} MB"
 
 
+def option(name):
+    """The value given after `name` on the command line, or None."""
+    args = sys.argv[1:]
+    if name not in args:
+        return None
+    at = args.index(name)
+    return args[at + 1] if at + 1 < len(args) else ""
+
+
 def main():
-    print("Geneva release check (reads only)")
+    global RES, AUDIO, EDITION
+    edition = option("--edition")
+    if edition:
+        path = os.path.join(ROOT, "Editions", edition, "edition.json")
+        if not os.path.isfile(path):
+            print(f"no such edition: {rel(path)}")
+            return 1
+        EDITION = load_json(path)
+        RES = os.path.join(ROOT, "Editions", edition, "Bundle")
+        AUDIO = os.path.join(RES, "Audio")
+    if option("--audio"):
+        AUDIO = os.path.abspath(option("--audio"))
+    name = EDITION["ios"]["displayName"] if EDITION else "Geneva"
+    print(f"{name} release check (reads only): {rel(RES)}, audio from {rel(AUDIO)}")
     report = Report()
 
     try:
         book_ids = [b["id"] for b in load_json(os.path.join(RES, "bible-index.json"))["books"]]
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        report.check("book index", [f"Geneva/Resources/bible-index.json cannot be read: {exc!r}"], "")
+        report.check("book index", [f"{rel(RES)}/bible-index.json cannot be read: {exc!r}"], "")
         print("RESULT: NOT SHIPPABLE (nothing else could be checked)")
         return 1
     report.check("book index", [] if len(book_ids) == EXPECT_BOOKS else [f"{len(book_ids)} books, expected {EXPECT_BOOKS}"],
@@ -341,6 +484,9 @@ def main():
 
     problems, n_verses = check_verses(book_ids, timings)
     report.check("verses in timing", problems, f"{n_verses:,} verses match the text, each word timed")
+    if EDITION is not None:
+        report.check("edition counts", check_counts(book_ids, timings),
+                     "books, chapters and verses as edition.json expects")
 
     missing, lengths, unlisted, (n_listed, n_present, tool) = check_audio(book_ids, timings)
     report.check("audio files", missing, f"all {n_listed:,} tracks have their file")
@@ -349,19 +495,23 @@ def main():
     if lengths and n_present:
         report.line("", f"({n_present:,} files measured with {tool}; tolerance {LENGTH_TOLERANCE_MS} ms)")
     report.check("unlisted audio", unlisted, "none")
+    report.check("narration sizes", check_sizes(book_ids), "narration-sizes.json matches the audio")
 
     report.check("privacy manifest", check_privacy(), "Geneva/PrivacyInfo.xcprivacy is there")
     report.check("notes held out", check_notes_held_out(), f"the Release build excludes {HELD_OUT}")
+    if EDITION is not None:
+        report.check("no notes", check_no_notes(), "the bundle has no notes file")
 
     if "--app" in sys.argv[1:]:
-        at = sys.argv.index("--app")
-        app = sys.argv[at + 1] if at + 1 < len(sys.argv) else ""
+        app = option("--app")
         report.check("built app", check_built_app(app, book_ids, n_listed),
-                     f"{os.path.basename(app.rstrip('/'))} has every book, timing and audio file and no notes file")
+                     f"{os.path.basename(app.rstrip('/'))} has every book and timing file, the downloader extension, "
+                     + ("the widgets, one language, " if EDITION is not None else "")
+                     + "and no notes or audio file")
 
     total, files = folder_size(RES)
     audio_total, audio_files = folder_size(AUDIO) if os.path.isdir(AUDIO) else (0, 0)
-    report.line("size", f"Geneva/Resources is {megabytes(total)} in {files:,} files "
+    report.line("size", f"{rel(RES)} is {megabytes(total)} in {files:,} files "
                         f"(audio {megabytes(audio_total)} in {audio_files:,} files)")
 
     if report.failed:

@@ -8,7 +8,7 @@ enum CarPlayHost {
 }
 
 /// The car screen (CarPlay Audio entitlement, granted 2026-12-09). It shows the books of the
-/// Bible and their chapters with "Resume" at the top, and the system Now Playing screen. It shows
+/// Bible and their chapters with "Continue listening" at the top, and the system Now Playing screen. It shows
 /// no Bible text, notes or settings, and nothing that needs reading while driving.
 ///
 /// It plays through the same `ListeningModel` as the phone, so the place heard in the car is the

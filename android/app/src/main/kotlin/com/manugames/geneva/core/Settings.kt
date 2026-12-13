@@ -13,7 +13,7 @@ enum class HighlightColor(val displayName: String) {
 class ThemePalette(
     val background: Int,
     val text: Int,
-    /** Verse numbers, footers: at least 4.5:1 on the background. */
+    /** Verse numbers, footers, sheet headings: at least 4.5:1 on the background and on `surface` (ContrastTests). */
     val secondary: Int,
     /** Note marks, the current selection, the active control. */
     val accent: Int,
@@ -27,7 +27,7 @@ class ThemePalette(
 
     companion object {
         val night = ThemePalette(
-            background = 0x101012, text = 0xDAD5CA, secondary = 0x85827D, accent = 0xC9A45C, rule = 0x2A2A2E,
+            background = 0x101012, text = 0xDAD5CA, secondary = 0x87847F, accent = 0xC9A45C, rule = 0x2A2A2E,
             surface = 0x1C1C1F,
             highlights = mapOf(
                 HighlightColor.yellow to 0x3B3420, HighlightColor.green to 0x22352A,
@@ -35,7 +35,7 @@ class ThemePalette(
             ),
         )
         val black = ThemePalette(
-            background = 0x000000, text = 0xC8C3B8, secondary = 0x7C7972, accent = 0xC9A45C, rule = 0x242424,
+            background = 0x000000, text = 0xC8C3B8, secondary = 0x827F78, accent = 0xC9A45C, rule = 0x242424,
             surface = 0x141414,
             highlights = mapOf(
                 HighlightColor.yellow to 0x2E2814, HighlightColor.green to 0x16291D,
@@ -109,6 +109,8 @@ data class ReaderSettings(
     val keepScreenOn: Boolean = false,
     /** A dotted line under the old words the glossary explains (only an edition with a glossary offers it). */
     val markOldWords: Boolean = true,
+    /** With TalkBack on: say each new chapter's name as the voice reaches it (docs/ACCESSIBILITY-ANDROID.md). */
+    val announceChapters: Boolean = true,
 ) {
     /** Changes exactly when the text must be typeset and paginated again. */
     val layoutKey: String

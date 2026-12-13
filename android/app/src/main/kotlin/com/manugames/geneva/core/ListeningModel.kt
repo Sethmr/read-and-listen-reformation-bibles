@@ -5,7 +5,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.abs
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonEncoder
 
 // Listening (read-along). A port of GenevaCore/Sources/GenevaCore/ListeningModel.swift, kept
 // line for line where it can be so the two apps behave the same. Main thread only.
@@ -36,12 +44,56 @@ sealed interface SleepTimer {
 
 /** Where listening is: the verse, the time in its track, and the speed. */
 @Serializable
-data class ListeningPosition(val verse: VerseRef, val ms: Int, val rate: Float? = null)
+data class ListeningPosition(
+    val verse: VerseRef,
+    val ms: Int,
+    val rate: Float? = null,
+    /** The plan's day being listened to, so play after a relaunch carries on through it. */
+    @Serializable(with = LenientQueueSerializer::class)
+    val queue: ListeningQueue? = null,
+)
+
+/**
+ * A saved field read on its own: one that does not read (another version's, or damaged) is taken
+ * as never set, and costs only itself, not the place saved beside it.
+ */
+abstract class LenientSerializer<T : Any>(
+    private val inner: KSerializer<T>,
+    private val accept: (T) -> T? = { it },
+) : KSerializer<T?> {
+    override val descriptor: SerialDescriptor = JsonElement.serializer().descriptor
+
+    override fun deserialize(decoder: Decoder): T? {
+        val element = (decoder as? JsonDecoder)?.decodeJsonElement() ?: return null
+        val value = try {
+            decoder.json.decodeFromJsonElement(inner, element)
+        } catch (_: Exception) {
+            return null
+        }
+        return accept(value)
+    }
+
+    override fun serialize(encoder: Encoder, value: T?) {
+        val json = encoder as? JsonEncoder ?: return
+        json.encodeJsonElement(value?.let { json.json.encodeToJsonElement(inner, it) } ?: JsonNull)
+    }
+}
+
+/** A queue that does not read costs the queue, not the listening place. */
+internal object LenientQueueSerializer :
+    LenientSerializer<ListeningQueue>(ListeningQueue.serializer(), { if (it.isValid) it.at(it.index) else null })
+
+/** A rating record that does not read is taken as never set; the reading place still loads. */
+internal object LenientRatingSerializer : LenientSerializer<RatingRecord>(RatingRecord.serializer(), { r ->
+    r.copy(finished = r.finished.take(RatingGate.CHAPTERS_NEEDED))
+})
 
 enum class ListeningProblem(val message: String) {
     Unavailable("Listening is not available."),
     NoVoice("This book has no recording."),
     MissingAudio("The recording for this passage is missing."),
+    /** The book's narration is a download that is not on the device yet (Narration.kt). */
+    NotDownloaded("The narration of this book has not been downloaded yet."),
     CouldNotPlay("Could not start playing. Try again when other audio has stopped."),
 }
 
@@ -82,6 +134,14 @@ class ListeningModel(
     var resumePoint by mutableStateOf(resumeFrom)
         private set
 
+    /**
+     * A plan's day being listened to, or null for ordinary listening. While it is set the
+     * narration plays its entries one after another, next and previous move between them, and it
+     * ends, paused, after the last (see `ListeningQueue`).
+     */
+    var queue by mutableStateOf<ListeningQueue?>(null)
+        private set
+
     /** The minutes option chosen for a running timed sleep timer, for the check mark. */
     val activeSleepMinutes: Int? get() = if (sleepTimer is SleepTimer.Until) chosenSleepMinutes else null
 
@@ -92,8 +152,26 @@ class ListeningModel(
     /** The narration played to the end of a chapter and on into the next (not a skip or a seek). */
     var onChapterHeard: ((ChapterRef) -> Unit)? = null
 
+    /**
+     * Called with the queue standing on an entry the narration has just played to its end (not
+     * after a skip or a seek past it). `queue` is still set when it is called.
+     */
+    var onQueueEntryHeard: ((ListeningQueue) -> Unit)? = null
+
+    /** Called when the reader closes the session (the player bar goes). */
+    var onSessionEnded: (() -> Unit)? = null
+
     /** Whether a track's audio file is in the app. The app wires it to its assets. */
     var audioFileAvailable: (String) -> Boolean = { true }
+
+    /**
+     * Whether a book's narration is on the device. AppModel sets it from `Narration`; a track of a
+     * book that is not there fails with `NotDownloaded`.
+     */
+    var bookOnDevice: (String) -> Boolean = { true }
+
+    /** Called when listening reached a book that is not downloaded (AppModel offers the download). */
+    var onNotDownloaded: ((String) -> Unit)? = null
 
     /** Loads the next book's timing off the main thread. The app wires it to a background thread. */
     var preloader: (String) -> Unit = { timing.preload(it) }
@@ -118,7 +196,7 @@ class ListeningModel(
     val isAvailable: Boolean get() = player != null && timing.isAvailable
 
     fun canListen(ref: VerseRef): Boolean {
-        if (!isAvailable || !timing.hasTiming(ref.book)) return false
+        if (!isAvailable || !timing.hasTiming(ref.book) || !bookOnDevice(ref.book)) return false
         val location = timing.locate(store.resolve(ref)) ?: return false
         return audioFileAvailable(location.file)
     }
@@ -127,10 +205,30 @@ class ListeningModel(
     val savedPosition: ListeningPosition?
         get() {
             val verse = currentVerse
-            if (!isActive || verse == null) return resumePoint?.let { ListeningPosition(it.verse, it.ms, rate) }
+            if (!isActive || verse == null) return resumePoint?.let { ListeningPosition(it.verse, it.ms, rate, it.queue) }
             val live = if (loadedFile == track?.file) player?.currentMs else null
             val ms = live ?: timing.locate(verse)?.let { seekPoint(it) } ?: 0
-            return ListeningPosition(verse, ms, rate)
+            return ListeningPosition(verse, ms, rate, queue)
+        }
+
+    /** The lock screen's title: "Genesis 1", or while a plan's day plays the part ("Psalm 119:1–24"). */
+    val nowPlayingTitle: String?
+        get() {
+            val verse = currentVerse ?: return null
+            if (!isActive) return null
+            return queue?.current?.title ?: store.format(verse.chapterRef)
+        }
+
+    /** While a plan's day plays, its name ("M'Cheyne's calendar, December 9"); else null. */
+    val nowPlayingAlbum: String? get() = if (isActive) queue?.title?.takeIf { it.isNotEmpty() } else null
+
+    /** Whether `nextChapter()` goes anywhere (the lock screen's next button). */
+    val canGoToNext: Boolean
+        get() {
+            val current = currentVerse
+            if (!isActive || current == null) return false
+            queue?.let { return it.hasNext }
+            return timing.nextChapterStart(current) != null
         }
 
     /** The length of the loaded track, for the lock screen. */
@@ -142,14 +240,56 @@ class ListeningModel(
     fun start(ref: VerseRef, word: Int? = null): Boolean {
         val verse = store.resolve(ref)
         val ms = word?.takeIf { it > 0 }?.let { timing.wordStartMs(verse, it) }
+        leaveQueue()
         return open(verse, ms)
+    }
+
+    /**
+     * Plays a plan's day (`queue`), from the start of `queue.current` or, when `from` is a saved
+     * place inside that entry, from there. Moves the audio if a session is open. Returns false
+     * (and sets `problem`) when it cannot play; the queue is then not kept.
+     */
+    fun start(queue: ListeningQueue, from: ListeningPosition? = null): Boolean {
+        var q = queue
+        var verse = entryStart(q.current) ?: q.current.first
+        var ms: Int? = null
+        val saved = from
+        if (saved != null) {
+            val i = q.entryIndex(saved.verse)
+            if (i != null && canListen(saved.verse)) {
+                q = q.at(i)
+                verse = saved.verse
+                ms = saved.ms
+            }
+        }
+        // An entry with no recording is passed over.
+        val playable = (q.index until q.entries.size).firstOrNull { i -> entryStart(q.entries[i])?.let { canListen(it) } == true }
+        if (playable == null) {
+            problem = if (timing.isAvailable && player != null) ListeningProblem.NoVoice else ListeningProblem.Unavailable
+            return false
+        }
+        if (playable != q.index) {
+            q = q.at(playable)
+            verse = entryStart(q.current) ?: q.current.first
+            ms = null
+        }
+        val before = this.queue
+        this.queue = q
+        if (!open(verse, ms) && !isActive) {
+            this.queue = before
+            return false
+        }
+        return isPlaying
     }
 
     /** Play. With no session it reopens at `resumePoint`. false when there is nothing to resume. */
     fun resume(): Boolean {
         if (!isActive) {
             val point = resumePoint ?: return false
-            return open(point.verse, point.ms)
+            queue = point.queue?.let { saved -> saved.entryIndex(point.verse)?.let { saved.at(it) } }
+            val started = open(point.verse, point.ms)
+            if (!isActive) queue = null
+            return started
         }
         val player = player ?: return false
         val track = track ?: return false
@@ -195,6 +335,10 @@ class ListeningModel(
     fun skipVerse(delta: Int) {
         val current = currentVerse
         if (!isActive || current == null || delta == 0) return
+        queue?.let {
+            skipVerseInQueue(it, current, delta)
+            return
+        }
         var target: VerseRef = current
         repeat(abs(delta)) {
             target = (if (delta > 0) timing.verseAfter(target) else timing.verseBefore(target)) ?: return@repeat
@@ -206,6 +350,14 @@ class ListeningModel(
     fun nextChapter() {
         val current = currentVerse
         if (!isActive || current == null) return
+        queue?.let { q ->
+            // In a plan's day: the start of its next part; after the last there is nothing.
+            if (!q.hasNext) return
+            val next = q.at(q.index + 1)
+            queue = next
+            jump(entryStart(next.current) ?: next.current.first)
+            return
+        }
         jump(timing.nextChapterStart(current) ?: return)
     }
 
@@ -213,6 +365,20 @@ class ListeningModel(
     fun previousChapter() {
         val current = currentVerse
         if (!isActive || current == null) return
+        queue?.let { q0 ->
+            // In a plan's day: the start of this part, or of the part before when already at its start.
+            var q = q0
+            val start = entryStart(q.current) ?: q.current.first
+            val startMs = timing.locate(start)?.startMs
+            if (q.hasPrevious && current == start && startMs != null &&
+                (player?.currentMs ?: 0) - startMs <= RESTART_CHAPTER_THRESHOLD_MS
+            ) {
+                q = q.at(q.index - 1)
+            }
+            queue = q
+            jump(entryStart(q.current) ?: q.current.first)
+            return
+        }
         val start = timing.chapterStart(current) ?: return
         var target = start
         val startMs = timing.locate(start)?.startMs
@@ -232,6 +398,13 @@ class ListeningModel(
         standingAt = null
         player.seek(ms)
         updateSpoken(ms, applySleepTimer = false)
+        // A seek out of the plan's day leaves it; ordinary listening goes on from there.
+        val q = queue
+        val verse = currentVerse
+        if (q != null && verse != null) {
+            val i = q.entryIndex(verse)
+            queue = if (i == null) null else if (i != q.index) q.at(i) else q
+        }
         if (following) followToken++
         save(immediately = true)
     }
@@ -258,6 +431,7 @@ class ListeningModel(
     fun stop() {
         if (!isActive) return
         resumePoint = savedPosition
+        queue = null
         player?.pause()
         isActive = false
         markPlaying(false)
@@ -269,6 +443,7 @@ class ListeningModel(
         standingAt = null
         lastSave = now()
         onSaveRequest?.invoke()
+        onSessionEnded?.invoke()
     }
 
     /** The reader calls it when the person turns a page by hand during a session. */
@@ -295,6 +470,10 @@ class ListeningModel(
             trackDidFinish()
             return
         }
+        if (isPlaying && queueEntryEnded(ms, track)) {
+            finishQueueEntry()
+            return
+        }
         updateSpoken(ms, applySleepTimer = isPlaying)
         val timer = sleepTimer
         if (isPlaying && timer is SleepTimer.Until && now() >= timer.deadlineMs) {
@@ -310,6 +489,14 @@ class ListeningModel(
         val track = track ?: return
         if (!isActive || !isPlaying) return
         val finishedChapter = currentVerse?.chapterRef
+        // In a plan's day, a part that ends in this track is over: go to the next part.
+        queue?.let { q ->
+            val last = lastTimedVerse(q.current)
+            if (last != null && timing.locate(last)?.track == track.id) {
+                finishQueueEntry()
+                return
+            }
+        }
         val next = timing.trackAfter(track.id)?.let { timing.track(it) }
         val first = next?.firstVerse
         if (next == null || first == null) {
@@ -350,6 +537,125 @@ class ListeningModel(
             save(immediately = true)
         }
         preloadNextBook(next)
+    }
+
+    // A plan's day
+
+    /** Ordinary listening from here on. */
+    private fun leaveQueue() {
+        if (queue != null) queue = null
+    }
+
+    /** Within a plan's day a verse skip stays in it: past the end of a part it goes to the start
+     *  of the next, before the start to the last verse of the one before. */
+    private fun skipVerseInQueue(start: ListeningQueue, current: VerseRef, delta: Int) {
+        var q = start
+        var target = current
+        for (step in 0 until abs(delta)) {
+            val entry = q.current
+            if (delta > 0) {
+                val next = timing.verseAfter(target)
+                if (next != null && entry.contains(next)) {
+                    target = next
+                } else if (q.hasNext) {
+                    q = q.at(q.index + 1)
+                    target = entryStart(q.current) ?: q.current.first
+                } else {
+                    break
+                }
+            } else {
+                val previous = timing.verseBefore(target)
+                if (previous != null && entry.contains(previous)) {
+                    target = previous
+                } else if (q.hasPrevious) {
+                    q = q.at(q.index - 1)
+                    target = lastTimedVerse(q.current) ?: q.current.first
+                } else {
+                    break
+                }
+            }
+        }
+        if (target == current && delta > 0) return
+        queue = q
+        jump(target)
+    }
+
+    /** The last verse of an entry that the voice reads (a verse may have no recording). */
+    private fun lastTimedVerse(entry: ListeningQueue.Entry): VerseRef? {
+        var verse = entry.last
+        while (timing.locate(verse) == null) {
+            if (verse.verse <= entry.first.verse) return null
+            verse = VerseRef(verse.book, verse.chapter, verse.verse - 1)
+        }
+        return verse
+    }
+
+    /** The first verse of an entry that the voice reads. */
+    private fun entryStart(entry: ListeningQueue.Entry): VerseRef? {
+        var verse = entry.first
+        while (timing.locate(verse) == null) {
+            if (verse.verse >= entry.last.verse) return null
+            verse = VerseRef(verse.book, verse.chapter, verse.verse + 1)
+        }
+        return verse
+    }
+
+    /** Whether any part of `queue` can be listened to here. */
+    fun canListen(queue: ListeningQueue): Boolean = queue.entries.any { e -> entryStart(e)?.let { canListen(it) } == true }
+
+    /**
+     * Whether the narration, playing on at `ms`, has passed the end of the queue's current entry:
+     * the next verse's lead-in has begun. An entry that ends with its track ends in
+     * `trackDidFinish` instead.
+     */
+    private fun queueEntryEnded(ms: Int, track: VoiceTrack): Boolean {
+        val q = queue ?: return false
+        val last = lastTimedVerse(q.current) ?: return false
+        val location = timing.locate(last) ?: return false
+        if (location.track != track.id) return false
+        val after = track.verses.getOrNull(location.verseIndex + 1) ?: return false
+        // Only while the place is in the entry (a seek out of it leaves the queue).
+        val verse = currentVerse ?: return false
+        if (!q.current.contains(verse) && verse != track.ref(location.verseIndex + 1)) return false
+        return after.startMs <= ms
+    }
+
+    /** The current entry was heard to its end: tick it, then play the next, or, after the last,
+     *  pause at what follows and leave the queue. */
+    private fun finishQueueEntry() {
+        val q = queue ?: return
+        val entry = q.current
+        onQueueEntryHeard?.invoke(q)
+        // A whole chapter heard out counts for the rating prompt as any chapter does.
+        if (entry.wholeChapter) onChapterHeard?.invoke(entry.chapter)
+        if (!q.hasNext) {
+            queue = null
+            val after = lastTimedVerse(entry)?.let { timing.verseAfter(it) }
+            if (after != null) {
+                // Paused first, so the move to what follows makes no sound.
+                player?.pause()
+                markPlaying(false)
+                jump(after)
+            } else {
+                // The day ended with the last verse of the voice.
+                player?.pause()
+                reachedEnd = true
+                standingAt = null
+                markPlaying(false)
+                save(immediately = true)
+            }
+            return
+        }
+        // The next part that has a recording; one without is passed over.
+        var next = q.at(q.index + 1)
+        while (entryStart(next.current)?.let { canListen(it) } != true && next.hasNext) next = next.at(next.index + 1)
+        queue = next
+        jump(entryStart(next.current) ?: next.current.first)
+        if (sleepTimer == SleepTimer.EndOfChapter) {
+            // The timer set for the end of the chapter stops between the parts.
+            sleepTimer = SleepTimer.Off
+            pause()
+        }
     }
 
     // Internals
@@ -432,6 +738,12 @@ class ListeningModel(
     private fun load(track: VoiceTrack): Boolean {
         val player = player ?: return false
         if (loadedFile != track.file) {
+            if (!bookOnDevice(track.id.book)) {
+                loadedFile = null
+                problem = ListeningProblem.NotDownloaded
+                onNotDownloaded?.invoke(track.id.book)
+                return false
+            }
             val title = track.firstVerse?.let { store.format(it.chapterRef) } ?: store.edition
             if (!audioFileAvailable(track.file) || !player.load(track.file, title)) {
                 loadedFile = null

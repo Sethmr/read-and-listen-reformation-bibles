@@ -5,6 +5,6 @@ plugins {
 assetPack {
     packName.set("narration_nt")
     dynamicDelivery {
-        deliveryType.set("install-time")
+        deliveryType.set("on-demand")
     }
 }
